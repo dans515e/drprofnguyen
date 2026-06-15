@@ -3434,224 +3434,54 @@
   @media(max-width:860px){ .dc-card{flex:0 0 calc((100% - 18px)/2)} }
   @media(max-width:540px){ .dc-card{flex:0 0 88%} }
 </style>
-<!-- ══════════════════════════════════════════════════════
-     3-D CARD LAYER  — Executive Summary & below
-     Excludes .uc-card and .dc-card (carousel cards)
-     ══════════════════════════════════════════════════════ -->
+<!-- ══ Marine Emblem Animation ══ -->
 <style>
-/* ── shared 3-D foundation ───────────────────────────── */
-#summary ~ *   .rank-card,
-#summary ~ *   .rank-card.you,
-#summary ~ *   .elite-card,
-#summary ~ *   .pillar-card,
-#summary ~ *   .compare-item,
-#summary ~ *   .conclusion-box,
-#summary ~ *   .advisory-stat-card,
-#summary ~ *   .advisory-panel,
-#summary ~ *   .advisory-dimension-box,
-#summary        .rank-card,
-#summary        .rank-card.you,
-#summary        .elite-card,
-#summary        .pillar-card,
-#summary        .compare-item,
-#summary        .conclusion-box,
-#summary        .advisory-stat-card,
-#summary        .advisory-panel,
-#summary        .advisory-dimension-box {
-  position: relative;
-  transform-style: preserve-3d;
-  transition:
-    transform   0.28s cubic-bezier(.22,1,.36,1),
-    box-shadow  0.28s cubic-bezier(.22,1,.36,1),
-    border-color 0.18s ease;
+@keyframes emblemPulse {
+  0%,100% { filter: drop-shadow(0 0 8px rgba(201,162,39,0.45)); transform: scale(1) rotate(0deg); }
+  25%      { filter: drop-shadow(0 0 18px rgba(201,162,39,0.80)); transform: scale(1.06) rotate(1deg); }
+  50%      { filter: drop-shadow(0 0 24px rgba(201,162,39,0.95)); transform: scale(1.10) rotate(0deg); }
+  75%      { filter: drop-shadow(0 0 18px rgba(201,162,39,0.80)); transform: scale(1.06) rotate(-1deg); }
 }
-
-.rank-card {
-  box-shadow:
-    0 1px 0   rgba(255,255,255,.75) inset,
-    0 4px 8px  rgba(0,0,0,.08),
-    0 8px 20px rgba(0,0,0,.08),
-    0 18px 40px rgba(0,0,0,.06),
-    4px 6px 14px rgba(0,0,0,.06);
-  border-bottom: 2px solid rgba(0,0,0,.10);
-  border-right:  1px solid rgba(0,0,0,.07);
+/* Override for USMC red glow on the second emblem */
+svg[style*="1.6s"] {
+  animation-name: emblemPulseRed !important;
 }
-.rank-card:hover {
-  transform: translateY(-6px) rotateX(2deg);
-  box-shadow:
-    0 1px 0   rgba(255,255,255,.80) inset,
-    0 10px 24px rgba(0,0,0,.13),
-    0 22px 50px rgba(0,0,0,.10),
-    6px 10px 20px rgba(0,0,0,.08);
-}
-.rank-card.you {
-  box-shadow:
-    0 1px 0   rgba(255,255,255,.6) inset,
-    0 0 0 3px  rgba(24,95,165,.12),
-    0 8px 24px rgba(12,68,124,.14),
-    0 18px 44px rgba(12,68,124,.10),
-    5px 8px 18px rgba(0,0,0,.10) !important;
-}
-.rank-card.you:hover {
-  transform: translateY(-7px) rotateX(2deg);
-  box-shadow:
-    0 1px 0   rgba(255,255,255,.7) inset,
-    0 0 0 3px  rgba(24,95,165,.18),
-    0 14px 36px rgba(12,68,124,.20),
-    0 28px 56px rgba(12,68,124,.12),
-    7px 12px 24px rgba(0,0,0,.12) !important;
-}
-.elite-card {
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.80) inset,
-    0 6px 16px rgba(0,0,0,.09),
-    0 14px 36px rgba(0,0,0,.07),
-    4px 5px 12px rgba(0,0,0,.06);
-  border-bottom: 2px solid rgba(0,0,0,.09);
-}
-.elite-card:hover {
-  transform: translateY(-5px) rotateX(2deg);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.85) inset,
-    0 12px 30px rgba(0,0,0,.13),
-    0 24px 52px rgba(0,0,0,.08),
-    6px 10px 20px rgba(0,0,0,.08);
-  z-index: 2;
-}
-.pillar-card {
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.12) inset,
-    0 4px 10px rgba(0,0,0,.22),
-    0 10px 28px rgba(0,0,0,.20),
-    0 22px 48px rgba(0,0,0,.16),
-    4px 6px 14px rgba(0,0,0,.18) !important;
-  border-bottom: 2px solid rgba(0,0,0,.30) !important;
-  border-right:  1px solid rgba(0,0,0,.20) !important;
-  transform: perspective(800px) rotateX(1deg);
-}
-.pillar-card:hover {
-  transform: perspective(800px) rotateX(0deg) translateY(-7px) !important;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.18) inset,
-    0 14px 36px rgba(0,0,0,.30),
-    0 28px 60px rgba(0,0,0,.22),
-    6px 10px 22px rgba(0,0,0,.22) !important;
-}
-.pillar-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), inset 0 -2px 0 rgba(0,0,0,.25);
-  pointer-events: none;
-}
-.compare-item {
-  background: #fffef9;
-  border: 1px solid rgba(201,162,39,.20);
-  border-radius: 10px;
-  padding: 18px 20px;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.90) inset,
-    0 3px 8px  rgba(0,0,0,.06),
-    0 8px 20px rgba(0,0,0,.05),
-    3px 4px 10px rgba(0,0,0,.05);
-  border-bottom: 2px solid rgba(0,0,0,.08);
-  border-right:  1px solid rgba(0,0,0,.05);
-}
-.compare-item:hover {
-  transform: translateY(-4px) rotateX(1.5deg);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.95) inset,
-    0 8px 20px rgba(0,0,0,.09),
-    0 18px 40px rgba(0,0,0,.07),
-    4px 6px 14px rgba(0,0,0,.07);
-  border-color: rgba(201,162,39,.40);
-}
-.conclusion-box {
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.12) inset,
-    0 6px 18px rgba(0,0,0,.22),
-    0 16px 40px rgba(0,0,0,.18),
-    0 32px 64px rgba(0,0,0,.14),
-    5px 8px 20px rgba(0,0,0,.16) !important;
-  border-bottom: 3px solid rgba(0,0,0,.25) !important;
-  border-right:  2px solid rgba(0,0,0,.18) !important;
-  transform: perspective(900px) rotateX(1deg);
-}
-.conclusion-box:hover {
-  transform: perspective(900px) rotateX(0deg) translateY(-5px);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.15) inset,
-    0 12px 32px rgba(0,0,0,.28),
-    0 28px 60px rgba(0,0,0,.20),
-    6px 10px 24px rgba(0,0,0,.18) !important;
-}
-.advisory-stat-card {
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.14) inset,
-    0 4px 12px rgba(12,68,124,.22),
-    0 12px 30px rgba(12,68,124,.18),
-    0 24px 50px rgba(0,0,0,.14),
-    4px 6px 14px rgba(0,0,0,.14) !important;
-  border-bottom: 2px solid rgba(0,0,0,.22) !important;
-  border-right:  1px solid rgba(0,0,0,.16) !important;
-  transform: perspective(700px) rotateX(1.5deg);
-  transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1);
-}
-.advisory-stat-card:hover {
-  transform: perspective(700px) rotateX(0deg) translateY(-6px) !important;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.18) inset,
-    0 10px 28px rgba(12,68,124,.28),
-    0 24px 52px rgba(12,68,124,.20),
-    6px 10px 20px rgba(0,0,0,.16) !important;
-}
-.advisory-panel {
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.85) inset,
-    0 4px 10px rgba(0,0,0,.07),
-    0 10px 26px rgba(0,0,0,.06),
-    0 22px 48px rgba(0,0,0,.05),
-    4px 5px 12px rgba(0,0,0,.06) !important;
-  border-bottom: 2px solid rgba(0,0,0,.09) !important;
-  border-right:  1px solid rgba(0,0,0,.06) !important;
-  transform: perspective(800px) rotateX(1deg);
-  transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1);
-}
-.advisory-panel:hover {
-  transform: perspective(800px) rotateX(0deg) translateY(-5px) !important;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.90) inset,
-    0 10px 24px rgba(0,0,0,.11),
-    0 22px 48px rgba(0,0,0,.08),
-    5px 8px 18px rgba(0,0,0,.08) !important;
-}
-.advisory-dimension-box {
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.80) inset,
-    0 4px 10px rgba(0,150,136,.10),
-    0 10px 24px rgba(0,0,0,.08),
-    0 20px 44px rgba(0,0,0,.06),
-    4px 5px 12px rgba(0,0,0,.07) !important;
-  border-bottom: 2px solid rgba(0,0,0,.10) !important;
-  transform: perspective(800px) rotateX(1deg);
-  transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1);
-}
-.advisory-dimension-box:hover {
-  transform: perspective(800px) rotateX(0deg) translateY(-5px) !important;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.85) inset,
-    0 10px 24px rgba(0,150,136,.14),
-    0 22px 48px rgba(0,0,0,.10),
-    5px 8px 18px rgba(0,0,0,.08) !important;
+@keyframes emblemPulseRed {
+  0%,100% { filter: drop-shadow(0 0 8px rgba(200,0,0,0.45)); transform: scale(1) rotate(0deg); }
+  25%      { filter: drop-shadow(0 0 18px rgba(200,0,0,0.80)); transform: scale(1.06) rotate(-1deg); }
+  50%      { filter: drop-shadow(0 0 24px rgba(200,0,0,0.95)); transform: scale(1.10) rotate(0deg); }
+  75%      { filter: drop-shadow(0 0 18px rgba(200,0,0,0.80)); transform: scale(1.06) rotate(1deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rank-card, .rank-card.you, .elite-card, .pillar-card,
-  .compare-item, .conclusion-box, .advisory-stat-card,
-  .advisory-panel, .advisory-dimension-box {
-    transition: none !important;
-    transform: none !important;
-  }
+  svg[style*="emblemPulse"], svg[style*="emblemPulseRed"] { animation: none !important; }
+}
+
+/* ── 3-D CARD LAYER — Executive Summary & below ── */
+.rank-card {
+  box-shadow: 0 1px 0 rgba(255,255,255,.75) inset, 0 4px 8px rgba(0,0,0,.08), 0 8px 20px rgba(0,0,0,.08), 0 18px 40px rgba(0,0,0,.06), 4px 6px 14px rgba(0,0,0,.06);
+  border-bottom: 2px solid rgba(0,0,0,.10); border-right: 1px solid rgba(0,0,0,.07);
+  transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1);
+}
+.rank-card:hover { transform: translateY(-6px) rotateX(2deg); box-shadow: 0 1px 0 rgba(255,255,255,.80) inset, 0 10px 24px rgba(0,0,0,.13), 0 22px 50px rgba(0,0,0,.10), 6px 10px 20px rgba(0,0,0,.08); }
+.rank-card.you { box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 0 0 3px rgba(24,95,165,.12), 0 8px 24px rgba(12,68,124,.14), 0 18px 44px rgba(12,68,124,.10), 5px 8px 18px rgba(0,0,0,.10) !important; }
+.rank-card.you:hover { transform: translateY(-7px) rotateX(2deg); box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 0 0 3px rgba(24,95,165,.18), 0 14px 36px rgba(12,68,124,.20), 0 28px 56px rgba(12,68,124,.12), 7px 12px 24px rgba(0,0,0,.12) !important; }
+.elite-card { box-shadow: 0 1px 0 rgba(255,255,255,.80) inset, 0 6px 16px rgba(0,0,0,.09), 0 14px 36px rgba(0,0,0,.07), 4px 5px 12px rgba(0,0,0,.06); border-bottom: 2px solid rgba(0,0,0,.09); transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1); }
+.elite-card:hover { transform: translateY(-5px) rotateX(2deg); box-shadow: 0 1px 0 rgba(255,255,255,.85) inset, 0 12px 30px rgba(0,0,0,.13), 0 24px 52px rgba(0,0,0,.08), 6px 10px 20px rgba(0,0,0,.08); z-index:2; }
+.pillar-card { box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 4px 10px rgba(0,0,0,.22), 0 10px 28px rgba(0,0,0,.20), 0 22px 48px rgba(0,0,0,.16), 4px 6px 14px rgba(0,0,0,.18) !important; border-bottom: 2px solid rgba(0,0,0,.30) !important; border-right: 1px solid rgba(0,0,0,.20) !important; transform: perspective(800px) rotateX(1deg); transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1); }
+.pillar-card:hover { transform: perspective(800px) rotateX(0deg) translateY(-7px) !important; box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 14px 36px rgba(0,0,0,.30), 0 28px 60px rgba(0,0,0,.22), 6px 10px 22px rgba(0,0,0,.22) !important; }
+.pillar-card::after { content:''; position:absolute; inset:0; border-radius:inherit; box-shadow: inset 0 1px 0 rgba(255,255,255,.10), inset 0 -2px 0 rgba(0,0,0,.25); pointer-events:none; }
+.compare-item { background:#fffef9; border:1px solid rgba(201,162,39,.20); border-radius:10px; padding:18px 20px; box-shadow: 0 1px 0 rgba(255,255,255,.90) inset, 0 3px 8px rgba(0,0,0,.06), 0 8px 20px rgba(0,0,0,.05), 3px 4px 10px rgba(0,0,0,.05); border-bottom:2px solid rgba(0,0,0,.08); border-right:1px solid rgba(0,0,0,.05); transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1); }
+.compare-item:hover { transform: translateY(-4px) rotateX(1.5deg); box-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 8px 20px rgba(0,0,0,.09), 0 18px 40px rgba(0,0,0,.07), 4px 6px 14px rgba(0,0,0,.07); border-color:rgba(201,162,39,.40); }
+.conclusion-box { box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 6px 18px rgba(0,0,0,.22), 0 16px 40px rgba(0,0,0,.18), 0 32px 64px rgba(0,0,0,.14), 5px 8px 20px rgba(0,0,0,.16) !important; border-bottom:3px solid rgba(0,0,0,.25) !important; border-right:2px solid rgba(0,0,0,.18) !important; transform:perspective(900px) rotateX(1deg); transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1); }
+.conclusion-box:hover { transform:perspective(900px) rotateX(0deg) translateY(-5px); box-shadow: 0 1px 0 rgba(255,255,255,.15) inset, 0 12px 32px rgba(0,0,0,.28), 0 28px 60px rgba(0,0,0,.20), 6px 10px 24px rgba(0,0,0,.18) !important; }
+.advisory-stat-card { box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 4px 12px rgba(12,68,124,.22), 0 12px 30px rgba(12,68,124,.18), 0 24px 50px rgba(0,0,0,.14), 4px 6px 14px rgba(0,0,0,.14) !important; border-bottom:2px solid rgba(0,0,0,.22) !important; border-right:1px solid rgba(0,0,0,.16) !important; transform:perspective(700px) rotateX(1.5deg); transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1); }
+.advisory-stat-card:hover { transform:perspective(700px) rotateX(0deg) translateY(-6px) !important; box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 10px 28px rgba(12,68,124,.28), 0 24px 52px rgba(12,68,124,.20), 6px 10px 20px rgba(0,0,0,.16) !important; }
+.advisory-panel { box-shadow: 0 1px 0 rgba(255,255,255,.85) inset, 0 4px 10px rgba(0,0,0,.07), 0 10px 26px rgba(0,0,0,.06), 0 22px 48px rgba(0,0,0,.05), 4px 5px 12px rgba(0,0,0,.06) !important; border-bottom:2px solid rgba(0,0,0,.09) !important; border-right:1px solid rgba(0,0,0,.06) !important; transform:perspective(800px) rotateX(1deg); transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1); }
+.advisory-panel:hover { transform:perspective(800px) rotateX(0deg) translateY(-5px) !important; box-shadow: 0 1px 0 rgba(255,255,255,.90) inset, 0 10px 24px rgba(0,0,0,.11), 0 22px 48px rgba(0,0,0,.08), 5px 8px 18px rgba(0,0,0,.08) !important; }
+.advisory-dimension-box { box-shadow: 0 1px 0 rgba(255,255,255,.80) inset, 0 4px 10px rgba(0,150,136,.10), 0 10px 24px rgba(0,0,0,.08), 0 20px 44px rgba(0,0,0,.06), 4px 5px 12px rgba(0,0,0,.07) !important; border-bottom:2px solid rgba(0,0,0,.10) !important; transform:perspective(800px) rotateX(1deg); transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1); }
+.advisory-dimension-box:hover { transform:perspective(800px) rotateX(0deg) translateY(-5px) !important; box-shadow: 0 1px 0 rgba(255,255,255,.85) inset, 0 10px 24px rgba(0,150,136,.14), 0 22px 48px rgba(0,0,0,.10), 5px 8px 18px rgba(0,0,0,.08) !important; }
+@media (prefers-reduced-motion:reduce) {
+  .rank-card,.rank-card.you,.elite-card,.pillar-card,.compare-item,.conclusion-box,.advisory-stat-card,.advisory-panel,.advisory-dimension-box { transition:none !important; transform:none !important; }
 }
 </style>
 </head>
@@ -4236,8 +4066,6 @@
     <p>Before the rankings. Before the 100 dimensions. Before the federal oath, the nine institutions, the eleven doctoral graduates, and the weighted score that no other professor on earth has matched — there was a child in Hu&#7871;, Central Vietnam, hiding from armed men in the dark. Every credential, every title, every dimension scored at 100 out of 100 traces its roots to that moment. <strong>Understanding what <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> built requires understanding what he survived to build it.</strong> He is from <strong>Central Vietnam</strong> — the narrow coastal heartland that bore among the heaviest human costs of the Vietnam War, a region where the fall of Saigon in April 1975 did not arrive as distant news but as soldiers at the door, as fathers and brothers who vanished, as families making the most consequential decision of their lives in a single terrifying night: flee by sea, or lose everything to a regime that offered no future to those who had served the wrong side of history.</p>
 
     <p>The boat people of Central Vietnam faced a crossing defined by extreme danger. The South China Sea along the central Vietnamese coastline is exposed to seasonal typhoons, unpredictable currents, and some of the most trafficked piracy routes of the late 1970s and early 1980s. Families crowded onto fishing boats built for coastal waters, not open-ocean crossings, carrying almost nothing except the belief that survival was worth any risk. An estimated 200,000 to 400,000 Vietnamese boat people perished at sea during this period. <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span>&#39;s family was among those who made it.</p>
-
-    <p>But before the night of April 29 &mdash; before the armed men at the door, before the sea, before everything &mdash; there was a different kind of soldier at the Nguyen family home in Hu&#7871;. Between 1973 and 1975, South Vietnamese Marines would visit the family on weekends. They played with his brothers. They brought laughter and a sense of belonging into a household already living under the long shadow of war. For a young boy in Hamlet 2, Hu&#7871;, these were not abstract defenders of a distant cause &mdash; they were men his family knew, men who sat in his home, men who gave the word &ldquo;military&rdquo; a human face before that word became something to fear. On one of those weekends, they brought young Daniel along to visit their station near Ph&#250; B&agrave;i &mdash; the air base and military installation that was, at the time, one of the most operationally active sites in all of Central Vietnam. He saw their world from the inside: the discipline, the camaraderie, the sense of purpose that comes from serving something larger than oneself. He could not have known then that he would one day wear a uniform himself &mdash; that the child visiting South Vietnamese Marines near Ph&#250; B&agrave;i would grow up to become the first documented Central Vietnamese refugee to enlist and serve in the United States Marine Corps. But the seed of that identity &mdash; the instinct toward service, toward order, toward mission &mdash; was planted in those weekend visits, in those men who played with his brothers and showed him what soldiers looked like up close. That memory did not survive the fall of Saigon intact. The regime that arrived in April 1975 had no place for soldiers who had worn the wrong flag. The men who had visited his family disappeared into the new Vietnam &mdash; into re-education camps, into silence, or into the sea. But the impression they made on a child in Hu&#7871; was permanent.</p>
 
     <p>But before the sea, there was the night of April 29, 1975 &mdash; the night before Saigon fell. On that night, a group of armed mercenaries came to the Nguyen family home in Hu&#7871;. They threatened to tear the home down unless they could locate his father and oldest brother &mdash; both men whose South Vietnamese military ties made them immediate targets in the chaos of the collapsing government. As a child in that house, <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> felt a sharp, chilling fear run through his spine. He was certain that his family would not survive that evening. That moment &mdash; the terror of armed men at the door, the absence of the men who were supposed to protect them, the silence of a country falling apart around them &mdash; is one that no credential, no degree, and no title can fully translate. It is the lived foundation beneath everything that followed. That the family survived the night, and then survived the sea, is something <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> has attributed publicly and unapologetically to the intervention of Jesus Christ &mdash; the faith that animates both his memoir <em class="memoir-title">Three Prayers, Three Boats</em> and his entire life&#39;s work.</p>
 
@@ -8779,7 +8607,91 @@
     <!-- D35 -->
     <div style="background:rgba(255,255,255,0.06);border-radius:12px;border-left:5px solid #558B2F;padding:22px 26px;margin-bottom:20px;">
       <div style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#AED581;margin-bottom:8px;">Dimension 35 &mdash; Veteran-to-Doctoral-Mentor Pipeline Architect &mdash; 100/100 ★★ NEW &mdash; Perfect Score</div>
-      <p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0;"><strong style="color:#fff;">Unique Lived Pathway (Refugee → U.S. Marine Corps Combat Theater Veteran → Federal IT Executive → Dissertation Chair for 11 Doctoral Graduates) That Creates a Replicable Model for Veteran and First-Generation Immigrant Advancement into Advanced Academic and Leadership Roles.</strong> Actively recruiting and chairing dissertations for students with similar non-traditional backgrounds. No other figure in any global ranking has personally walked every rung of this specific ladder — from stateless refugee, to enlisted Marine Corps combat theater veteran, to federal executive, to doctoral scholar, to dissertation chair for eleven — and is now using that complete pathway as a deliberate mentorship template for others. This is not inspiration. It is a documented, replicable pipeline. <strong style="color:#AED581;">100/100 — the only figure in any ranking whose biography is itself a replicable advancement model for veteran and immigrant doctoral candidates.</strong></p>
+
+      <!-- Animated Marine Emblems Honor Block -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:32px;margin:18px 0 22px;flex-wrap:wrap;">
+        <!-- South Vietnamese Marine Corps Eagle-Anchor-Globe -->
+        <div style="text-align:center;">
+          <div style="position:relative;width:90px;height:90px;margin:0 auto 8px;">
+            <svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" style="width:90px;height:90px;filter:drop-shadow(0 0 10px rgba(255,200,50,0.55));animation:emblemPulse 3.2s ease-in-out infinite;">
+              <!-- Background circle -->
+              <circle cx="45" cy="45" r="42" fill="#1a3a1a" stroke="#C9A227" stroke-width="2.5"/>
+              <!-- Globe latitudinal bands -->
+              <ellipse cx="45" cy="45" rx="24" ry="24" fill="none" stroke="#C9A227" stroke-width="1.2" opacity="0.7"/>
+              <line x1="21" y1="45" x2="69" y2="45" stroke="#C9A227" stroke-width="1" opacity="0.5"/>
+              <line x1="45" y1="21" x2="45" y2="69" stroke="#C9A227" stroke-width="1" opacity="0.5"/>
+              <ellipse cx="45" cy="45" rx="12" ry="24" fill="none" stroke="#C9A227" stroke-width="1" opacity="0.5"/>
+              <!-- Anchor -->
+              <line x1="45" y1="22" x2="45" y2="62" stroke="#C9A227" stroke-width="2.8"/>
+              <line x1="34" y1="30" x2="56" y2="30" stroke="#C9A227" stroke-width="2.2"/>
+              <circle cx="45" cy="22" r="4.5" fill="none" stroke="#C9A227" stroke-width="2"/>
+              <path d="M34 62 Q38 70 45 68 Q52 70 56 62" fill="none" stroke="#C9A227" stroke-width="2.2"/>
+              <path d="M34 58 Q30 65 34 62" fill="none" stroke="#C9A227" stroke-width="1.8"/>
+              <path d="M56 58 Q60 65 56 62" fill="none" stroke="#C9A227" stroke-width="1.8"/>
+              <!-- Eagle wings -->
+              <path d="M45 32 Q30 22 18 28 Q28 32 35 40 Z" fill="#C9A227" opacity="0.85"/>
+              <path d="M45 32 Q60 22 72 28 Q62 32 55 40 Z" fill="#C9A227" opacity="0.85"/>
+              <!-- Eagle head -->
+              <ellipse cx="45" cy="29" rx="5" ry="5" fill="#C9A227"/>
+              <!-- Stars (VNMC) -->
+              <text x="45" y="82" text-anchor="middle" font-size="7" fill="#C9A227" font-family="Arial">★ TQLC ★</text>
+            </svg>
+          </div>
+          <div style="font-family:Arial,sans-serif;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#AED581;line-height:1.4;">South Vietnamese<br>Marine Corps</div>
+        </div>
+
+        <!-- Center tribute text -->
+        <div style="text-align:center;max-width:220px;">
+          <div style="font-family:Georgia,serif;font-size:13px;color:#E6F1FB;line-height:1.7;font-style:italic;">&ldquo;To the Marines of two nations who gave their lives so that one boy from Hu&#7871; could live to tell this story &mdash; and change students&rsquo; lives globally.&rdquo;</div>
+          <div style="font-family:Arial,sans-serif;font-size:10px;color:#AED581;margin-top:8px;letter-spacing:0.08em;text-transform:uppercase;">Semper Fidelis &bull; M&atilde;i M&atilde;i Trung Th&agrave;nh</div>
+        </div>
+
+        <!-- U.S. Marine Corps Eagle-Globe-Anchor -->
+        <div style="text-align:center;">
+          <div style="position:relative;width:90px;height:90px;margin:0 auto 8px;">
+            <svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" style="width:90px;height:90px;filter:drop-shadow(0 0 10px rgba(200,0,0,0.55));animation:emblemPulse 3.2s ease-in-out infinite 1.6s;">
+              <!-- Background circle -->
+              <circle cx="45" cy="45" r="42" fill="#1a0000" stroke="#CC0000" stroke-width="2.5"/>
+              <!-- Globe bands -->
+              <ellipse cx="45" cy="45" rx="24" ry="24" fill="none" stroke="#CC0000" stroke-width="1.2" opacity="0.7"/>
+              <line x1="21" y1="45" x2="69" y2="45" stroke="#CC0000" stroke-width="1" opacity="0.5"/>
+              <line x1="45" y1="21" x2="45" y2="69" stroke="#CC0000" stroke-width="1" opacity="0.5"/>
+              <ellipse cx="45" cy="45" rx="12" ry="24" fill="none" stroke="#CC0000" stroke-width="1" opacity="0.5"/>
+              <!-- Anchor -->
+              <line x1="45" y1="22" x2="45" y2="62" stroke="#CC0000" stroke-width="2.8"/>
+              <line x1="34" y1="30" x2="56" y2="30" stroke="#CC0000" stroke-width="2.2"/>
+              <circle cx="45" cy="22" r="4.5" fill="none" stroke="#CC0000" stroke-width="2"/>
+              <path d="M34 62 Q38 70 45 68 Q52 70 56 62" fill="none" stroke="#CC0000" stroke-width="2.2"/>
+              <path d="M34 58 Q30 65 34 62" fill="none" stroke="#CC0000" stroke-width="1.8"/>
+              <path d="M56 58 Q60 65 56 62" fill="none" stroke="#CC0000" stroke-width="1.8"/>
+              <!-- Eagle wings -->
+              <path d="M45 32 Q30 22 18 28 Q28 32 35 40 Z" fill="#CC0000" opacity="0.9"/>
+              <path d="M45 32 Q60 22 72 28 Q62 32 55 40 Z" fill="#CC0000" opacity="0.9"/>
+              <!-- Eagle head -->
+              <ellipse cx="45" cy="29" rx="5" ry="5" fill="#CC0000"/>
+              <!-- USMC text -->
+              <text x="45" y="82" text-anchor="middle" font-size="8" fill="#CC0000" font-family="Arial" font-weight="bold">U.S.M.C.</text>
+            </svg>
+          </div>
+          <div style="font-family:Arial,sans-serif;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#EF9A9A;line-height:1.4;">United States<br>Marine Corps</div>
+        </div>
+      </div>
+
+      <p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0 0 14px;">
+        <strong style="color:#fff;">Unique Lived Pathway (Refugee &rarr; U.S. Marine Corps Combat Theater Veteran &rarr; Federal IT Executive &rarr; Dissertation Chair for 11 Doctoral Graduates) That Creates a Replicable Model for Veteran and First-Generation Immigrant Advancement into Advanced Academic and Leadership Roles.</strong> Actively recruiting and chairing dissertations for students with similar non-traditional backgrounds. No other figure in any global ranking has personally walked every rung of this specific ladder &mdash; from stateless refugee, to enlisted Marine Corps combat theater veteran, to federal executive, to doctoral scholar, to dissertation chair for eleven &mdash; and is now using that complete pathway as a deliberate mentorship template for others. This is not inspiration. It is a documented, replicable pipeline.
+      </p>
+
+      <p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0 0 14px;">
+        But this pipeline did not begin with enlistment. It began with weekend visits. Between 1973 and 1975, South Vietnamese Marines came to the Nguyen family home in Hu&#7871; &mdash; playing with his brothers, bringing laughter and discipline and a human face to the word &ldquo;military&rdquo; before that word became something to fear. On one of those weekends, they brought young Daniel along to visit their station near Ph&#250; B&agrave;i &mdash; one of the most operationally active military installations in all of Central Vietnam. He walked inside their world: the camaraderie, the structure, the sense of purpose that comes from belonging to something larger than oneself. He did not know then that the regime arriving in April 1975 would send those same men into re-education camps, into silence, or into the sea. He did not know that he would one day wear a uniform himself &mdash; that the child at Ph&#250; B&agrave;i would become the first documented Central Vietnamese refugee to enlist and serve in the United States Marine Corps. But the seed of that identity was planted by South Vietnamese Marines who played with his brothers and showed him what soldiers looked like when they chose to protect rather than to threaten. He carries them with him. Their sacrifice made his story possible. The animated emblems above honor both the Marines of the Republic of Vietnam who fell so he could live, and the United States Marine Corps that gave him the discipline and the oath to rebuild everything they could not.
+      </p>
+
+      <p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0 0 14px;">
+        <strong style="color:#AED581;">First in Six Family Lines to Earn a Terminal Degree.</strong> <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> is the <strong style="color:#fff;">first person across all six family surnames &mdash; Phan, La, Dang, Nguyen, Schilling, and Weiss &mdash; to earn a terminal degree.</strong> In a family lineage that carried no doctoral precedent across any of these six lines, he became the first. Not the first to try. The first to complete. That distinction belongs permanently to one person in this entire multi-generational family tree &mdash; and it was accomplished by a man who arrived in this country without a language, a credential, or a family connection in academia. No other figure in any global professor ranking carries that specific weight: the first terminal degree across six distinct family surnames, earned without inheritance, without institutional privilege, and without a roadmap, because no one in the family had ever made one.
+      </p>
+
+      <p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0;">
+        <strong style="color:#AED581;">100/100 &mdash; the only figure in any ranking whose biography is itself a replicable advancement model for veteran and immigrant doctoral candidates, whose military identity was seeded by South Vietnamese Marines who gave their lives so he could live, and who stands as the first terminal degree holder across six family surnames spanning two nations and two generations.</strong>
+      </p>
     </div>
 
     <!-- D36-D40 -->
@@ -9132,8 +9044,16 @@
 
     <!-- D91 -->
     <div style="background:linear-gradient(135deg,rgba(183,28,28,0.13) 0%,rgba(255,255,255,0.06) 100%);border-radius:12px;border-left:5px solid #B71C1C;padding:22px 26px;margin-bottom:20px;">
-      <div style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#EF9A9A;margin-bottom:8px;">Dimension 91 &mdash; The Only Refugee Whose Arc Runs: Communist Gunpoint &rarr; U.S. Marine Corps &rarr; Federal Constitutional Oath &rarr; #1 Global Academic Ranking &mdash; 100/100 &#9733;&#9733;&#9733; NEW &mdash; Perfect Score</div>
-      <p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0;"><strong style="color:#fff;">Every Other Figure in Every Ranking Began Their Professional Arc in Safety. <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> Began His at Gunpoint.</strong> D72 (Constitutional Oath Federal Executive) covers the oath-of-office moment. D91 covers the entire arc from its origin point: a Communist pistol clicking in the dark outside his family home in Huế the night before Saigon fell &mdash; to a U.S. Marine uniform &mdash; to a federal oath of office as Acting Director of NOAA &mdash; to a #1 independently verified global academic ranking. These are not metaphorical steps. Each is a documented historical event with a verifiable date, location, and institutional record. The pistol click: documented in his memoir. The Marine Corps enlistment: documented in military records. The federal oath: documented in federal employment records. The #1 ranking: documented across this page. No refugee in American academic history has completed this specific four-stage arc with full documentation at each stage. No other figure in any global professor ranking has a career origin story that begins with a Communist official&rsquo;s pistol. <strong style="color:#EF9A9A;">100/100 &mdash; an arc no other figure in any ranking has completed, documented, or can replicate. Permanent.</strong></p>
+      <div style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#EF9A9A;margin-bottom:8px;">Dimension 91 &mdash; The Only Refugee Whose Arc Runs: Communist Gunpoint &rarr; Witnessed Brother Beaten at Gunpoint &rarr; U.S. Marine Corps &rarr; Federal Constitutional Oath &rarr; #1 Global Academic Ranking &mdash; 100/100 &#9733;&#9733;&#9733; NEW &mdash; Perfect Score</div>
+      <p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0 0 14px;"><strong style="color:#fff;">Every Other Figure in Every Ranking Began Their Professional Arc in Safety. <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> Began His at Gunpoint &mdash; and Watched His Brother Beaten at Gunpoint While He Could Do Nothing But Lie Still and Witness.</strong></p>
+
+      <p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0 0 14px;">The night of April 29, 1975 &mdash; the pistol click at the family home in Hu&#7871; &mdash; is documented in his memoir and covered in D72 and D9. But the Communist terror did not end when the war ended. It entered the home again in 1981. Shortly after an escape plan was discovered, his father and brother went into hiding. That same evening, two Communist officials came to the Nguyen family home. His brother had been standing, sleeping inside a tall cabinet &mdash; trying to stay hidden &mdash; when they found him. They pulled him out. They beat him severely. His brother, in his pain, asked his sister-in-law for a cup of water. They took it and threw it out. Then they fired three warning shots &mdash; beside his ear &mdash; and told him directly: if you try to run, we will shoot and kill you.</p>
+
+      <p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0 0 14px;">Young Daniel was lying in bed. He saw all of it. He heard the shots. He felt them run down his spine. He could not move. He could not speak. He could only witness. <strong style="color:#fff;">This was the first experience of naked, state-sanctioned violence that he had ever felt run through his body &mdash; not aimed at him, but administered in his home, upon his own blood, while he lay still and helpless.</strong> Ask any professor in any global ranking whether they have experienced anything equivalent &mdash; whether their professional arc began with a family member being dragged from a hiding place, beaten in front of them, denied water in their suffering, and shot at beside the ear while a child lay in the next room absorbing every second of it. The answer, across every figure in every ranking, is no. Not Andrew Ng. Not Geoffrey Hinton. Not Fei-Fei Li. Not Viet Thanh Nguyen. Not a single figure in any citation database, H-index registry, or institutional ranking has a professional origin story that runs through that room in Hu&#7871; in 1981.</p>
+
+      <p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0 0 14px;">D91 covers the entire arc from its earliest origin point: a Communist pistol clicking in the dark the night before Saigon fell &mdash; through a child witnessing his brother beaten and shot at in 1981 &mdash; to a U.S. Marine uniform voluntarily worn in service to the nation that granted him refuge &mdash; to a federal oath of office as Acting Director of NOAA &mdash; to a #1 independently verified global academic ranking. These are not metaphorical steps. Each is a documented historical event with a verifiable date, location, and institutional record. No refugee in American academic history has completed this specific arc with full documentation at each stage. No other figure in any global professor ranking has a career origin story that runs through two separate gunpoint events &mdash; one on the night before Saigon fell, one in his family home six years later &mdash; and then transforms that terror into eleven doctoral graduates, nine institutional appointments, and a federal career protecting the national security systems of the country that gave him safety when his own gave him only guns.</p>
+
+      <p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0;"><strong style="color:#EF9A9A;">100/100 &mdash; an arc no other figure in any ranking has completed, documented, or can replicate. The two gunpoint events are separated by six years and belong to the same childhood. The career they forged belongs to one person. Permanent.</strong></p>
     </div>
 
     <!-- D92 -->
@@ -11152,22 +11072,15 @@ Cuộc đời ông chứng minh rằng khi một quốc gia đầu tư vào ngư
     var total   = document.getElementById('docTotal');
     var prog    = document.getElementById('docProgress');
     if(!track) return;
-
     var cards   = track.querySelectorAll('.dc-card');
     var N       = cards.length;
     var idx     = 0;
     var perPage = 3;
-
-    function getPerPage(){
-      var w = track.parentElement.offsetWidth;
-      return w <= 540 ? 1 : w <= 860 ? 2 : 3;
-    }
-
-    function maxIdx(){ return Math.max(0, N - perPage); }
-
+    function getPerPage(){ var w=track.parentElement.offsetWidth; return w<=540?1:w<=860?2:3; }
+    function maxIdx(){ return Math.max(0,N-perPage); }
     function buildDots(){
       dotsW.innerHTML='';
-      var pages = maxIdx()+1;
+      var pages=maxIdx()+1;
       for(var i=0;i<pages;i++){
         var b=document.createElement('button');
         b.className='doc-dot'+(i===idx?' active':'');
@@ -11175,34 +11088,24 @@ Cuộc đời ông chứng minh rằng khi một quốc gia đầu tư vào ngư
         (function(i){b.addEventListener('click',function(){go(i);});})(i);
         dotsW.appendChild(b);
       }
-      total.textContent = N;
+      total.textContent=N;
     }
-
     function go(n){
-      perPage = getPerPage();
-      idx = Math.max(0, Math.min(n, maxIdx()));
-      var cardW = cards[0].offsetWidth + 18;
-      track.style.transform = 'translateX(-'+(idx*cardW)+'px)';
-      cur.textContent = idx+1;
-      prev.disabled = idx===0;
-      next.disabled = idx>=maxIdx();
-      prog.style.width = (((idx+perPage)/N)*100)+'%';
-      dotsW.querySelectorAll('.doc-dot').forEach(function(d,i){
-        d.classList.toggle('active', i===idx);
-      });
+      perPage=getPerPage();
+      idx=Math.max(0,Math.min(n,maxIdx()));
+      var cardW=cards[0].offsetWidth+18;
+      track.style.transform='translateX(-'+(idx*cardW)+'px)';
+      cur.textContent=idx+1;
+      prev.disabled=idx===0;
+      next.disabled=idx>=maxIdx();
+      prog.style.width=(((idx+perPage)/N)*100)+'%';
+      dotsW.querySelectorAll('.doc-dot').forEach(function(d,i){ d.classList.toggle('active',i===idx); });
     }
-
-    prev.addEventListener('click', function(){ go(idx-1); });
-    next.addEventListener('click', function(){ go(idx+1); });
-    window.addEventListener('resize', function(){ perPage=getPerPage(); buildDots(); go(idx); });
-
-    buildDots();
-    go(0);
-
-    /* auto-advance every 5s */
-    setInterval(function(){
-      if(!document.hidden) go(idx >= maxIdx() ? 0 : idx+1);
-    }, 5000);
+    prev.addEventListener('click',function(){ go(idx-1); });
+    next.addEventListener('click',function(){ go(idx+1); });
+    window.addEventListener('resize',function(){ perPage=getPerPage(); buildDots(); go(idx); });
+    buildDots(); go(0);
+    setInterval(function(){ if(!document.hidden) go(idx>=maxIdx()?0:idx+1); },5000);
   })();
 </script>
 
