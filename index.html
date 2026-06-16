@@ -3473,6 +3473,159 @@
   @media(max-width:860px){ .dc-card{flex:0 0 calc((100% - 18px)/2)} }
   @media(max-width:540px){ .dc-card{flex:0 0 88%} }
 </style>
+<!-- ══ EXECUTIVE SUMMARY ANIMATIONS ══ -->
+<style>
+
+/* ── 1. IDENTITY RIBBON — cinematic entrance from below ── */
+.exec-ribbon {
+  opacity: 0;
+  transform: translateY(36px) scale(0.98);
+  transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1),
+              transform 0.75s cubic-bezier(0.16,1,0.3,1);
+}
+.exec-ribbon.es-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ── 2. IDENTITY RIBBON gold-border left sweep ── */
+.exec-ribbon::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 5px;
+  height: 0;
+  background: linear-gradient(180deg, #f5c842 0%, #c9a227 100%);
+  border-radius: 4px 0 0 4px;
+  transition: height 0.9s cubic-bezier(0.16,1,0.3,1) 0.25s;
+}
+.exec-ribbon { position: relative; }
+.exec-ribbon.es-visible::after {
+  height: 100%;
+}
+
+/* ── 3. BADGE SHIMMER on the #1 gold badge ── */
+@keyframes badgeShimmerSweep {
+  0%   { background-position: -200% center; }
+  100% { background-position:  300% center; }
+}
+.exec-badge-gold {
+  position: relative;
+  overflow: hidden;
+}
+.exec-badge-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg,
+    transparent 30%,
+    rgba(255,255,255,0.35) 50%,
+    transparent 70%);
+  background-size: 200% 100%;
+  animation: badgeShimmerSweep 2.8s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ── 4. QUICK-FACTS TABLE ROWS — cascade from left ── */
+.exec-table-row {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition: opacity 0.55s cubic-bezier(0.16,1,0.3,1),
+              transform 0.55s cubic-bezier(0.16,1,0.3,1);
+}
+.exec-table-row.es-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── 5. TEN PILLARS TITLE — letter-spacing unfurl ── */
+@keyframes pillarsUnfurl {
+  0%   { letter-spacing: -0.04em; opacity: 0; filter: blur(4px); }
+  60%  { opacity: 1; filter: blur(0); }
+  100% { letter-spacing: 0.02em; opacity: 1; filter: blur(0); }
+}
+.pillars-section-title {
+  animation: none;
+  opacity: 0;
+}
+.pillars-section-title.es-visible {
+  animation: pillarsUnfurl 0.9s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ── 6. PILLAR CARDS — 3-D fan in from below, staggered ── */
+@keyframes pillarCardIn {
+  0%   { opacity: 0; transform: perspective(600px) rotateX(22deg) translateY(40px) scale(0.95); }
+  100% { opacity: 1; transform: perspective(600px) rotateX(0deg)  translateY(0)    scale(1);    }
+}
+.pillar-card {
+  opacity: 0;
+}
+.pillar-card.es-visible {
+  animation: pillarCardIn 0.65s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ── 7. PILLAR CARD hover — lift + gold rim glow ── */
+.pillar-card {
+  transition: transform 0.28s cubic-bezier(0.22,1,0.36,1),
+              box-shadow 0.28s cubic-bezier(0.22,1,0.36,1);
+  cursor: default;
+}
+.pillar-card:hover {
+  transform: translateY(-6px) scale(1.025);
+  box-shadow: 0 0 0 2px rgba(201,162,39,0.55),
+              0 12px 32px rgba(0,0,0,0.35),
+              0 0 40px rgba(201,162,39,0.18) !important;
+}
+
+/* ── 8. PROFILE-TABLE — row highlight on hover ── */
+.profile-table tr {
+  transition: background 0.2s ease;
+}
+.profile-table tr:hover td {
+  background: rgba(201,162,39,0.06) !important;
+}
+.profile-table td:first-child {
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.profile-table tr:hover td:first-child {
+  background: linear-gradient(135deg, #ddeeff 0%, #cce4ff 100%) !important;
+  color: #0a2d52 !important;
+}
+
+/* ── 9. SEC-LABEL ("Profile overview") — fade-slide in ── */
+.exec-sec-label {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.exec-sec-label.es-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── 10. SEC-TITLE ("Executive Summary") — gold underline draw ── */
+@keyframes goldLineDraw {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+.exec-sec-title {
+  position: relative;
+}
+.exec-sec-title::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--gold, #c9a227);
+  transition: width 0.9s cubic-bezier(0.16,1,0.3,1) 0.35s;
+}
+.exec-sec-title.es-visible::after {
+  width: 100%;
+}
+
+</style>
 <!-- ══ ENHANCED ANIMATIONS, 3-D LAYER & MARINE EMBLEMS ══ -->
 <style>
 @keyframes heroNamePulse {
@@ -3934,13 +4087,13 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
 <div class="container">
   <section class="section" id="summary">
-    <p class="sec-label">Profile overview</p>
-    <span class="sec-title">Executive Summary</span>
+    <p class="sec-label exec-sec-label">Profile overview</p>
+    <span class="sec-title exec-sec-title">Executive Summary</span>
 
     <!-- ═══ IDENTITY RIBBON ═══ -->
-    <div style="background:linear-gradient(135deg,#071e38 0%,#0c2d4f 60%,#0f3a66 100%);border-radius:12px;padding:28px 32px 24px;margin-bottom:28px;border-left:5px solid #c9a227;box-shadow:0 8px 32px rgba(0,0,0,0.18);">
+    <div class="exec-ribbon" style="background:linear-gradient(135deg,#071e38 0%,#0c2d4f 60%,#0f3a66 100%);border-radius:12px;padding:28px 32px 24px;margin-bottom:28px;border-left:5px solid #c9a227;box-shadow:0 8px 32px rgba(0,0,0,0.18);">
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
-        <span style="background:rgba(201,162,39,0.18);border:1px solid rgba(201,162,39,0.5);color:#f5c842;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🥇 #1 Global Academic Ranking — 100 of 100 Dimensions</span>
+        <span class="exec-badge-gold" style="background:rgba(201,162,39,0.18);border:1px solid rgba(201,162,39,0.5);color:#f5c842;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🥇 #1 Global Academic Ranking — 100 of 100 Dimensions</span>
         <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#B5D4F4;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🇺🇸 U.S. Marine Corps Veteran</span>
         <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#B5D4F4;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🎓 PhD · DTM · Associate Professor</span>
         <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#B5D4F4;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🏛️ Federal IT Executive — NOAA</span>
@@ -3952,19 +4105,19 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
     <!-- ═══ QUICK-FACTS TABLE ═══ -->
     <table class="profile-table" style="margin-bottom:28px;">
-      <tr><td>Full Name</td><td><span class="nguyen-name">Dr. Daniel S.W. Nguyen, PhD, DTM</span></td></tr>
-      <tr><td>Current Position</td><td>IT Supervisor &amp; Acting Director — National Logistics Support Center (NLSC), NOAA</td></tr>
-      <tr><td>Doctoral Degree</td><td>PhD, Management — Information Systems Management Specialization, Walden University</td></tr>
-      <tr><td>Active Certifications</td><td>CompTIA Security+ (exp. 2027) &nbsp;|&nbsp; SSCP &nbsp;|&nbsp; CAIP (CertNexus) &nbsp;|&nbsp; CDSP (CertNexus) &nbsp;|&nbsp; ISC2 Certified in Cybersecurity &nbsp;|&nbsp; IBM Cybersecurity Analyst &nbsp;|&nbsp; IBM Project Manager Professional &nbsp;|&nbsp; RPA Specialist (UiPath/Coursera) &nbsp;|&nbsp; NIST CSF/RMF/800-171 &nbsp;|&nbsp; Managing Cybersecurity (Univ. System of Georgia) &nbsp;|&nbsp; <strong>Red Hat Enterprise Linux (RHEL) Administration</strong> &nbsp;|&nbsp; <strong>Windows Server Enterprise Administration</strong></td></tr>
-      <tr><td>Federal Service</td><td>22+ years total: 4 years as contractor (DISA &amp; Dept. of the Army) + 18+ years federal service (NOAA/NLSC &amp; Defense Finance &amp; Accounting Service)</td></tr>
-      <tr><td>Academic Appointments</td><td>University of Maryland Global Campus &nbsp;|&nbsp; <strong>DBA Research Chair &amp; Dissertation Chair, Indiana Wesleyan University</strong> &nbsp;|&nbsp; <strong>Lead Faculty, Dissertation Chair &amp; Peer Reviewer, Aspen University</strong> &nbsp;|&nbsp; <strong style="color:#c9a227;">Prominent Book Author — Recognized by Aspen University (AU)</strong> &nbsp;|&nbsp; Purdue University Global &nbsp;|&nbsp; Grand Canyon University &nbsp;|&nbsp; <strong>Associate Professor, Colorado Technical University</strong> &nbsp;|&nbsp; CSU Global &nbsp;|&nbsp; Saudi Electronic University &nbsp;|&nbsp; Ivy Tech Community College</td></tr>
-      <tr><td>Origin</td><td>Vietnamese Refugee — Post-Fall of Saigon, 1975–1979 wave, South China Sea &nbsp;·&nbsp; Hamlet 2, Huế, Central Vietnam &nbsp;·&nbsp; Arrived U.S. 1983</td></tr>
-      <tr><td>Military Distinction</td><td><strong>First Documented Central Vietnamese Refugee to Serve in the U.S. Marine Corps</strong> — No other Central Vietnamese refugee who arrived post-1975 has been publicly documented as having enlisted and served in the U.S. Marine Corps. Extensive research across U.S. military records, Vietnamese-American community archives, and public biographical databases yielded no comparable precedent.</td></tr>
+      <tr class="exec-table-row"><td>Full Name</td><td><span class="nguyen-name">Dr. Daniel S.W. Nguyen, PhD, DTM</span></td></tr>
+      <tr class="exec-table-row"><td>Current Position</td><td>IT Supervisor &amp; Acting Director — National Logistics Support Center (NLSC), NOAA</td></tr>
+      <tr class="exec-table-row"><td>Doctoral Degree</td><td>PhD, Management — Information Systems Management Specialization, Walden University</td></tr>
+      <tr class="exec-table-row"><td>Active Certifications</td><td>CompTIA Security+ (exp. 2027) &nbsp;|&nbsp; SSCP &nbsp;|&nbsp; CAIP (CertNexus) &nbsp;|&nbsp; CDSP (CertNexus) &nbsp;|&nbsp; ISC2 Certified in Cybersecurity &nbsp;|&nbsp; IBM Cybersecurity Analyst &nbsp;|&nbsp; IBM Project Manager Professional &nbsp;|&nbsp; RPA Specialist (UiPath/Coursera) &nbsp;|&nbsp; NIST CSF/RMF/800-171 &nbsp;|&nbsp; Managing Cybersecurity (Univ. System of Georgia) &nbsp;|&nbsp; <strong>Red Hat Enterprise Linux (RHEL) Administration</strong> &nbsp;|&nbsp; <strong>Windows Server Enterprise Administration</strong></td></tr>
+      <tr class="exec-table-row"><td>Federal Service</td><td>22+ years total: 4 years as contractor (DISA &amp; Dept. of the Army) + 18+ years federal service (NOAA/NLSC &amp; Defense Finance &amp; Accounting Service)</td></tr>
+      <tr class="exec-table-row"><td>Academic Appointments</td><td>University of Maryland Global Campus &nbsp;|&nbsp; <strong>DBA Research Chair &amp; Dissertation Chair, Indiana Wesleyan University</strong> &nbsp;|&nbsp; <strong>Lead Faculty, Dissertation Chair &amp; Peer Reviewer, Aspen University</strong> &nbsp;|&nbsp; <strong style="color:#c9a227;">Prominent Book Author — Recognized by Aspen University (AU)</strong> &nbsp;|&nbsp; Purdue University Global &nbsp;|&nbsp; Grand Canyon University &nbsp;|&nbsp; <strong>Associate Professor, Colorado Technical University</strong> &nbsp;|&nbsp; CSU Global &nbsp;|&nbsp; Saudi Electronic University &nbsp;|&nbsp; Ivy Tech Community College</td></tr>
+      <tr class="exec-table-row"><td>Origin</td><td>Vietnamese Refugee — Post-Fall of Saigon, 1975–1979 wave, South China Sea &nbsp;·&nbsp; Hamlet 2, Huế, Central Vietnam &nbsp;·&nbsp; Arrived U.S. 1983</td></tr>
+      <tr class="exec-table-row"><td>Military Distinction</td><td><strong>First Documented Central Vietnamese Refugee to Serve in the U.S. Marine Corps</strong> — No other Central Vietnamese refugee who arrived post-1975 has been publicly documented as having enlisted and served in the U.S. Marine Corps. Extensive research across U.S. military records, Vietnamese-American community archives, and public biographical databases yielded no comparable precedent.</td></tr>
     </table>
 
     <!-- ═══ NINE PILLARS ═══ -->
     <div style="margin-bottom:28px;">
-      <div style="font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:900;letter-spacing:0.02em;color:#FFD700;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #c9a227;text-shadow:0 1px 0 #b8860b,0 2px 0 #a07800,0 3px 0 #8a6500,0 4px 8px rgba(0,0,0,0.55),0 0 16px rgba(255,215,0,0.50),0 0 32px rgba(255,200,0,0.25);">The Ten Pillars of an Unreplicable Career</div>
+      <div class="pillars-section-title" style="font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:900;letter-spacing:0.02em;color:#FFD700;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #c9a227;text-shadow:0 1px 0 #b8860b,0 2px 0 #a07800,0 3px 0 #8a6500,0 4px 8px rgba(0,0,0,0.55),0 0 16px rgba(255,215,0,0.50),0 0 32px rgba(255,200,0,0.25);">The Ten Pillars of an Unreplicable Career</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
 
         <div class="pillar-card" style="background:linear-gradient(135deg,#071e38 0%,#0c2d52 100%);border-radius:10px;padding:20px 18px;border-top:3px solid #c9a227;">
@@ -11003,6 +11156,90 @@ Cuộc đời ông chứng minh rằng khi một quốc gia đầu tư vào ngư
     if(heroTag) {
       heroTag.style.display = 'block';
     }
+
+    /* ══════════════════════════════════════════════════════
+       EXECUTIVE SUMMARY — SCROLL-DRIVEN ENTRANCE ANIMATIONS
+    ══════════════════════════════════════════════════════ */
+    (function() {
+      if (!('IntersectionObserver' in window)) {
+        // Fallback: make everything visible immediately
+        document.querySelectorAll('.exec-ribbon,.exec-sec-label,.exec-sec-title,.exec-table-row,.pillars-section-title,.pillar-card').forEach(function(el){ el.classList.add('es-visible'); });
+        return;
+      }
+
+      /* ── sec-label + sec-title: fire as soon as #summary enters view ── */
+      var summarySection = document.getElementById('summary');
+      if (summarySection) {
+        var headerIO = new IntersectionObserver(function(entries, obs) {
+          if (entries[0].isIntersecting) {
+            var label = summarySection.querySelector('.exec-sec-label');
+            var title = summarySection.querySelector('.exec-sec-title');
+            if (label) label.classList.add('es-visible');
+            setTimeout(function() {
+              if (title) title.classList.add('es-visible');
+            }, 120);
+            obs.disconnect();
+          }
+        }, { threshold: 0.05 });
+        headerIO.observe(summarySection);
+      }
+
+      /* ── Identity ribbon ── */
+      var ribbon = document.querySelector('.exec-ribbon');
+      if (ribbon) {
+        var ribbonIO = new IntersectionObserver(function(entries, obs) {
+          if (entries[0].isIntersecting) {
+            setTimeout(function(){ ribbon.classList.add('es-visible'); }, 180);
+            obs.disconnect();
+          }
+        }, { threshold: 0.1 });
+        ribbonIO.observe(ribbon);
+      }
+
+      /* ── Profile table rows — staggered cascade ── */
+      var tableRows = document.querySelectorAll('.exec-table-row');
+      if (tableRows.length) {
+        var tableIO = new IntersectionObserver(function(entries, obs) {
+          if (entries[0].isIntersecting) {
+            tableRows.forEach(function(row, i) {
+              setTimeout(function(){ row.classList.add('es-visible'); }, i * 90);
+            });
+            obs.disconnect();
+          }
+        }, { threshold: 0.05 });
+        tableIO.observe(tableRows[0].closest('table') || tableRows[0]);
+      }
+
+      /* ── Ten Pillars title ── */
+      var pillarsTitle = document.querySelector('.pillars-section-title');
+      if (pillarsTitle) {
+        var titleIO = new IntersectionObserver(function(entries, obs) {
+          if (entries[0].isIntersecting) {
+            pillarsTitle.classList.add('es-visible');
+            obs.disconnect();
+          }
+        }, { threshold: 0.2 });
+        titleIO.observe(pillarsTitle);
+      }
+
+      /* ── Pillar cards — staggered 3D fan-in ── */
+      var pillarCards = document.querySelectorAll('.pillar-card');
+      if (pillarCards.length) {
+        var pillarContainerIO = new IntersectionObserver(function(entries, obs) {
+          if (entries[0].isIntersecting) {
+            pillarCards.forEach(function(card, i) {
+              setTimeout(function(){
+                card.style.animationDelay = '0ms';
+                card.classList.add('es-visible');
+              }, i * 70);
+            });
+            obs.disconnect();
+          }
+        }, { threshold: 0.05 });
+        pillarContainerIO.observe(pillarCards[0].parentElement || pillarCards[0]);
+      }
+
+    })();
 
   })();
   </script>
