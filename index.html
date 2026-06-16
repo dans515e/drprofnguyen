@@ -3473,9 +3473,265 @@
   @media(max-width:860px){ .dc-card{flex:0 0 calc((100% - 18px)/2)} }
   @media(max-width:540px){ .dc-card{flex:0 0 88%} }
 </style>
-<!-- ══ EXECUTIVE SUMMARY ANIMATIONS ══ -->
+<!-- ══ BREAKING GROUND SECTION ANIMATIONS ══ -->
 <style>
 
+/* ════════════════════════════════════════════════════════════
+   1. FIRSTS BLOCK — scroll-entrance + staggered list items
+   ════════════════════════════════════════════════════════════ */
+.firsts-block {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+              transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.firsts-block.bg-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Firsts list items stagger in from the left */
+.firsts-list li {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.55s cubic-bezier(0.16,1,0.3,1),
+              transform 0.55s cubic-bezier(0.16,1,0.3,1);
+}
+.firsts-list li.bg-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* First-icon bounce on enter */
+@keyframes firstIconBounce {
+  0%   { transform: scale(0.4) rotate(-20deg); opacity: 0; }
+  60%  { transform: scale(1.25) rotate(6deg);  opacity: 1; }
+  80%  { transform: scale(0.92) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg);     opacity: 1; }
+}
+.firsts-list li.bg-visible .first-icon {
+  animation: firstIconBounce 0.65s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+/* ════════════════════════════════════════════════════════════
+   2. INCIDENT-1981 — red pulse border + shake-on-enter
+   ════════════════════════════════════════════════════════════ */
+@keyframes incidentBorderPulse {
+  0%,100% { box-shadow: 0 6px 28px rgba(180,0,0,0.18), 0 0 0 0 rgba(192,57,43,0); }
+  50%     { box-shadow: 0 6px 28px rgba(180,0,0,0.35), 0 0 0 8px rgba(192,57,43,0); }
+}
+@keyframes incidentEnter {
+  0%   { opacity: 0; transform: scale(0.97) translateY(24px); filter: brightness(0.6); }
+  60%  { opacity: 1; filter: brightness(1.08); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1); }
+}
+@keyframes gunIconDrift {
+  0%,100% { transform: rotate(-8deg) scale(1);    opacity: 0.15; }
+  50%     { transform: rotate(8deg)  scale(1.12); opacity: 0.22; }
+}
+@keyframes yearBadgePulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(192,57,43,0.6); }
+  50%     { box-shadow: 0 0 0 8px rgba(192,57,43,0); }
+}
+
+.incident-1981 {
+  opacity: 0;
+}
+.incident-1981.bg-visible {
+  animation: incidentEnter 0.85s cubic-bezier(0.16,1,0.3,1) both;
+}
+.incident-1981.bg-visible {
+  animation: incidentEnter 0.85s cubic-bezier(0.16,1,0.3,1) both,
+             incidentBorderPulse 3.5s ease-in-out 1s infinite;
+}
+.incident-1981 .gun-icon {
+  animation: gunIconDrift 4s ease-in-out infinite;
+}
+.incident-1981.bg-visible .incident-year-badge {
+  animation: yearBadgePulse 2.8s ease-in-out infinite;
+}
+/* Incident paragraphs — stagger in */
+.incident-1981 p {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.incident-1981.bg-visible p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ════════════════════════════════════════════════════════════
+   3. SVNMC DARK BLUE BLOCK — animated top stripe + slide-in
+   ════════════════════════════════════════════════════════════ */
+@keyframes marinesBlockEnter {
+  0%   { opacity: 0; transform: perspective(700px) rotateX(10deg) translateY(30px); }
+  100% { opacity: 1; transform: perspective(700px) rotateX(0deg)  translateY(0); }
+}
+@keyframes marinesTopStripe {
+  0%   { background-position: 0% 50%; opacity: 0.7; }
+  50%  { background-position: 100% 50%; opacity: 1; }
+  100% { background-position: 0% 50%; opacity: 0.7; }
+}
+.marines-block-animate {
+  opacity: 0;
+}
+.marines-block-animate.bg-visible {
+  animation: marinesBlockEnter 0.8s cubic-bezier(0.16,1,0.3,1) both;
+}
+/* The helmet watermark — slow dramatic drift */
+.marines-block-animate .marines-helmet-bg {
+  animation: gunIconDrift 6s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════════════════════════════
+   4. BLOCKQUOTES — fade + left-border draw
+   ════════════════════════════════════════════════════════════ */
+@keyframes blockquoteEnter {
+  0%   { opacity: 0; transform: translateX(-20px); border-left-width: 0px; }
+  100% { opacity: 1; transform: translateX(0);     border-left-width: 3px; }
+}
+blockquote {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateX(-20px);
+}
+blockquote.bg-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ════════════════════════════════════════════════════════════
+   5. "WHAT THE SACRIFICE PRODUCED" BOX — cinematic entrance
+   ════════════════════════════════════════════════════════════ */
+@keyframes sacrificeBoxEnter {
+  0%   { opacity: 0; transform: scale(0.96) translateY(28px); }
+  100% { opacity: 1; transform: scale(1)    translateY(0); }
+}
+@keyframes sacrificeGoldTextPulse {
+  0%,100% { text-shadow: 0 0 10px rgba(201,162,39,0.4); }
+  50%     { text-shadow: 0 0 28px rgba(255,215,0,0.9), 0 0 50px rgba(255,200,0,0.4); }
+}
+.sacrifice-box-animate {
+  opacity: 0;
+}
+.sacrifice-box-animate.bg-visible {
+  animation: sacrificeBoxEnter 0.85s cubic-bezier(0.16,1,0.3,1) both;
+}
+.sacrifice-box-animate.bg-visible p:last-child strong {
+  animation: sacrificeGoldTextPulse 3s ease-in-out 0.8s infinite;
+}
+
+/* ════════════════════════════════════════════════════════════
+   6. COMPARE ITEMS — stagger from below
+   ════════════════════════════════════════════════════════════ */
+.compare-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s cubic-bezier(0.16,1,0.3,1),
+              transform 0.55s cubic-bezier(0.16,1,0.3,1);
+}
+.compare-item.bg-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ════════════════════════════════════════════════════════════
+   7. H2H TABLE ROWS — alternating left/right reveal
+   ════════════════════════════════════════════════════════════ */
+.h2h-row {
+  opacity: 0;
+  transform: translateX(-18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.h2h-row:nth-child(even) {
+  transform: translateX(18px);
+}
+.h2h-row.bg-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+/* H2H gold "you" cells — subtle living glow */
+@keyframes h2hYouCellGlow {
+  0%,100% { background: rgba(201,162,39,0.07); }
+  50%     { background: rgba(201,162,39,0.15); }
+}
+.h2h-cell.you-cell {
+  animation: h2hYouCellGlow 3.5s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════════════════════════════
+   8. ELITE CARDS — 3-D flip-up on scroll
+   ════════════════════════════════════════════════════════════ */
+@keyframes eliteCardFlipIn {
+  0%   { opacity: 0; transform: perspective(800px) rotateY(-18deg) translateX(-30px); }
+  100% { opacity: 1; transform: perspective(800px) rotateY(0deg)   translateX(0); }
+}
+.elite-card {
+  opacity: 0;
+}
+.elite-card.bg-visible {
+  animation: eliteCardFlipIn 0.7s cubic-bezier(0.16,1,0.3,1) both;
+}
+/* Elite facts — stagger in */
+.elite-fact {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.elite-card.bg-visible .elite-fact {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ════════════════════════════════════════════════════════════
+   9. RANKING CARDS (.rc) — dramatic scale-up entrance
+   ════════════════════════════════════════════════════════════ */
+@keyframes rcCardIn {
+  0%   { opacity: 0; transform: scale(0.88) translateY(36px); }
+  70%  { opacity: 1; transform: scale(1.03) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1)    translateY(0); }
+}
+.rc {
+  opacity: 0;
+}
+.rc.bg-visible {
+  animation: rcCardIn 0.75s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ════════════════════════════════════════════════════════════
+   10. CONCLUSION BOX — spotlight enter
+   ════════════════════════════════════════════════════════════ */
+@keyframes conclusionSpotlight {
+  0%   { opacity: 0; box-shadow: 0 0 0 0 rgba(201,162,39,0); transform: perspective(900px) rotateX(3deg) scale(0.97); }
+  60%  { opacity: 1; box-shadow: 0 0 60px 8px rgba(201,162,39,0.15); }
+  100% { opacity: 1; transform: perspective(900px) rotateX(1deg) scale(1); }
+}
+.conclusion-box {
+  opacity: 0;
+}
+.conclusion-box.bg-visible {
+  animation: conclusionSpotlight 1s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ════════════════════════════════════════════════════════════
+   PREFERS-REDUCED-MOTION safety net
+   ════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .firsts-block, .firsts-list li, .incident-1981, .marines-block-animate,
+  blockquote, .sacrifice-box-animate, .compare-item, .h2h-row,
+  .elite-card, .elite-fact, .rc, .conclusion-box {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+</style>
+
+<!-- ══ EXECUTIVE SUMMARY ANIMATIONS ══ -->
+<style>
 /* ── 1. IDENTITY RIBBON — cinematic entrance from below ── */
 .exec-ribbon {
   opacity: 0;
@@ -4293,7 +4549,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     <p>The boat people of Central Vietnam faced a crossing defined by extreme danger. The South China Sea along the central Vietnamese coastline is exposed to seasonal typhoons, unpredictable currents, and some of the most trafficked piracy routes of the late 1970s and early 1980s. Families crowded onto fishing boats built for coastal waters, not open-ocean crossings, carrying almost nothing except the belief that survival was worth any risk. An estimated 200,000 to 400,000 Vietnamese boat people perished at sea during this period. <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span>&#39;s family was among those who made it.</p>
 
     <!-- ── 1973–1975: SOUTH VIETNAMESE MARINES AT HOME ── -->
-    <div style="position:relative;background:linear-gradient(135deg,#071e38 0%,#0c2a50 100%);border-left:4px solid #c9a227;border-radius:10px;padding:28px 32px 24px 32px;margin:32px 0;box-shadow:0 6px 28px rgba(12,68,124,0.22);overflow:hidden;">
+    <div class="marines-block-animate" style="position:relative;background:linear-gradient(135deg,#071e38 0%,#0c2a50 100%);border-left:4px solid #c9a227;border-radius:10px;padding:28px 32px 24px 32px;margin:32px 0;box-shadow:0 6px 28px rgba(12,68,124,0.22);overflow:hidden;">
       <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#c9a227,#f5c842,#c9a227);"></div>
       <div style="position:absolute;top:18px;right:24px;font-size:30px;opacity:0.12;" aria-hidden="true">🪖</div>
       <div style="display:inline-block;background:linear-gradient(90deg,#c9a227,#f5c842);color:#071e38;font-family:'DM Sans',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:3px 12px;border-radius:20px;margin-bottom:12px;">1973 – 1975 · Before the Fall</div>
@@ -4336,7 +4592,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
     <p>Arriving in the United States as a refugee from Central Vietnam &mdash; without institutional networks, professional credentials, language fluency, or financial resources &mdash; <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> built his career entirely through merit, discipline, and an unrelenting commitment to honoring the sacrifice that made his arrival possible. His trajectory from refugee to federal IT executive, doctoral scholar, and graduate professor at nine institutions worldwide is one of the most complete realizations of the American Dream produced by the Central Vietnamese refugee generation &mdash; and the most completely documented.</p>
 
-    <div style="background:linear-gradient(135deg,#071e38 0%,#0c447c 100%);border-radius:10px;padding:28px 32px;margin:28px 0;box-shadow:0 6px 24px rgba(0,0,0,0.13);">
+    <div class="sacrifice-box-animate" style="background:linear-gradient(135deg,#071e38 0%,#0c447c 100%);border-radius:10px;padding:28px 32px;margin:28px 0;box-shadow:0 6px 24px rgba(0,0,0,0.13);">
       <p style="font-family:'Playfair Display',Georgia,serif;font-size:17px;font-weight:700;color:#c9a227;margin-bottom:14px;">What the Sacrifice Produced — Verified, Scored, and Ranked</p>
       <p style="font-family:Arial,sans-serif;font-size:14.5px;color:#D0E5F8;line-height:1.8;margin-bottom:14px;">The distance from Hamlet 2, Huế to a #1 global ranking is not measured in miles. It is measured in three open-ocean escapes, one Communist pistol click in the dark, a self-funded doctorate, 22+ years of federal service, and a lifetime of showing up every single day. That distance has been independently verified: <strong style="color:#fff;">the only university professor in this cohort to lead outright on 100 of 100 independently scored dimensions simultaneously</strong> — weighted score of <strong style="color:#c9a227;">99.7 out of 100</strong></strong> (recalibrated across all 100 dimensions) — a margin no other figure in any global professor ranking approaches.</p>
       <p style="font-family:Arial,sans-serif;font-size:14.5px;color:#D0E5F8;line-height:1.8;margin-bottom:14px;">Across all 100 dimensions — Multi-Institution Simultaneity (100/100), Doctoral Scholar Mentorship (100/100), Field Demand Alignment (100/100), Generational Legacy &amp; Compounding Impact (100/100), Service to Country/Federal (100/100), Adversity Depth (100/100), Refugee-to-Scholar Pipeline (100/100), Crisis-Forged Leadership (100/100), First-of-Kind Historical Distinction (100/100), and Real-Time Global Reach Per Day (100/100) — his is the only profile in the global cohort that scores at or above 95 on every single one of all 100 dimensions simultaneously — a breadth of elite-level achievement no other figure in any global professor ranking approaches across even half the dimensions. No other refugee in American history has converted a boat people escape into a ranked, documented, #1 global academic leadership record of this breadth.</p>
@@ -11238,6 +11494,131 @@ Cuộc đời ông chứng minh rằng khi một quốc gia đầu tư vào ngư
         }, { threshold: 0.05 });
         pillarContainerIO.observe(pillarCards[0].parentElement || pillarCards[0]);
       }
+
+    })();
+
+    /* ══════════════════════════════════════════════════════════════
+       BREAKING GROUND SECTIONS — SCROLL-DRIVEN ENTRANCE ANIMATIONS
+    ══════════════════════════════════════════════════════════════ */
+    (function() {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.firsts-block,.firsts-list li,.incident-1981,.marines-block-animate,blockquote,.sacrifice-box-animate,.compare-item,.h2h-row,.elite-card,.elite-fact,.rc,.conclusion-box').forEach(function(el){ el.classList.add('bg-visible'); });
+        return;
+      }
+
+      function makeObserver(threshold, callback) {
+        return new IntersectionObserver(function(entries, obs) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              callback(entry.target, obs);
+            }
+          });
+        }, { threshold: threshold || 0.1 });
+      }
+
+      /* ── 1. Firsts block ── */
+      var firstsBlock = document.querySelector('.firsts-block');
+      if (firstsBlock) {
+        makeObserver(0.1, function(el, obs) {
+          el.classList.add('bg-visible');
+          var items = el.querySelectorAll('.firsts-list li');
+          items.forEach(function(li, i) {
+            setTimeout(function(){ li.classList.add('bg-visible'); }, 200 + i * 130);
+          });
+          obs.disconnect();
+        }).observe(firstsBlock);
+      }
+
+      /* ── 2. Incident-1981 ── */
+      var incident = document.querySelector('.incident-1981');
+      if (incident) {
+        makeObserver(0.1, function(el, obs) {
+          el.classList.add('bg-visible');
+          var paras = el.querySelectorAll('p');
+          paras.forEach(function(p, i) {
+            p.style.transitionDelay = (0.3 + i * 0.15) + 's';
+          });
+          obs.disconnect();
+        }).observe(incident);
+      }
+
+      /* ── 3. Marines block ── */
+      var marinesBlock = document.querySelector('.marines-block-animate');
+      if (marinesBlock) {
+        makeObserver(0.1, function(el, obs) {
+          el.classList.add('bg-visible');
+          obs.disconnect();
+        }).observe(marinesBlock);
+      }
+
+      /* ── 4. Blockquotes ── */
+      document.querySelectorAll('blockquote').forEach(function(bq) {
+        makeObserver(0.15, function(el, obs) {
+          el.classList.add('bg-visible');
+          obs.disconnect();
+        }).observe(bq);
+      });
+
+      /* ── 5. Sacrifice box ── */
+      var sacrificeBox = document.querySelector('.sacrifice-box-animate');
+      if (sacrificeBox) {
+        makeObserver(0.1, function(el, obs) {
+          el.classList.add('bg-visible');
+          obs.disconnect();
+        }).observe(sacrificeBox);
+      }
+
+      /* ── 6. Compare items — staggered ── */
+      var compareItems = document.querySelectorAll('.compare-item');
+      if (compareItems.length) {
+        makeObserver(0.05, function(el, obs) {
+          compareItems.forEach(function(item, i) {
+            setTimeout(function(){ item.classList.add('bg-visible'); }, i * 110);
+          });
+          obs.disconnect();
+        }).observe(compareItems[0].closest('.compare') || compareItems[0]);
+      }
+
+      /* ── 7. H2H rows — staggered ── */
+      var h2hRows = document.querySelectorAll('.h2h-row');
+      if (h2hRows.length) {
+        makeObserver(0.05, function(el, obs) {
+          h2hRows.forEach(function(row, i) {
+            setTimeout(function(){ row.classList.add('bg-visible'); }, i * 80);
+          });
+          obs.disconnect();
+        }).observe(h2hRows[0].closest('.h2h-wrap') || h2hRows[0]);
+      }
+
+      /* ── 8. Elite cards ── */
+      var eliteCards = document.querySelectorAll('.elite-card');
+      eliteCards.forEach(function(card) {
+        makeObserver(0.1, function(el, obs) {
+          el.classList.add('bg-visible');
+          var facts = el.querySelectorAll('.elite-fact');
+          facts.forEach(function(f, i) {
+            f.style.transitionDelay = (0.25 + i * 0.07) + 's';
+          });
+          obs.disconnect();
+        }).observe(card);
+      });
+
+      /* ── 9. RC ranking cards ── */
+      var rcCards = document.querySelectorAll('.rc');
+      rcCards.forEach(function(card, i) {
+        makeObserver(0.1, function(el, obs) {
+          setTimeout(function(){ el.classList.add('bg-visible'); }, i * 120);
+          obs.disconnect();
+        }).observe(card);
+      });
+
+      /* ── 10. Conclusion boxes ── */
+      document.querySelectorAll('.conclusion-box').forEach(function(box) {
+        makeObserver(0.15, function(el, obs) {
+          el.classList.add('bg-visible');
+          obs.disconnect();
+        }).observe(box);
+      });
 
     })();
 
