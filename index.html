@@ -3744,6 +3744,179 @@ blockquote.bg-visible {
   transform: translateY(0) scale(1);
 }
 
+/* ── 1c. RIBBON ORBIT — affiliations/universities flying around a center monogram ── */
+.ribbon-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.ribbon-flex-text { flex: 1 1 380px; min-width: 0; }
+.ribbon-orbit-wrap {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex-shrink: 0;
+  margin: 8px 12px;
+}
+.ribbon-orbit-core {
+  position: absolute;
+  inset: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#c9a227 0%,#f5e87a 35%,#c9a227 55%,#fff8c0 70%,#c9a227 100%);
+  box-shadow: 0 0 0 2px rgba(245,200,66,0.45), 0 0 14px rgba(245,200,66,0.55), 0 0 28px rgba(201,162,39,0.25);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 3;
+}
+.ribbon-orbit-core span {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: 900;
+  color: #071e38;
+  letter-spacing: 0.02em;
+}
+.ribbon-orbit-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(201,162,39,0.4);
+  animation: ribbon-orbit-spin 32s linear infinite;
+  z-index: 1;
+}
+.ribbon-orbit-track.ribbon-orbit-inner {
+  inset: 16px;
+  border-style: dotted;
+  border-color: rgba(245,200,66,0.3);
+  animation: ribbon-orbit-spin-rev 22s linear infinite;
+}
+@keyframes ribbon-orbit-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes ribbon-orbit-spin-rev {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+.ribbon-orbit-badge {
+  position: absolute;
+  top: -10px;
+  left: calc(50% - 24px);
+  width: 48px;
+  height: 20px;
+  z-index: 2;
+}
+.ribbon-orbit-badge-pill {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: #0d2044;
+  border: 1.3px solid #c9a227;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 6px rgba(201,162,39,0.4);
+  animation: ribbon-orbit-counter 32s linear infinite;
+}
+.ribbon-orbit-badge-pill span {
+  font-family: Arial, sans-serif;
+  font-size: 6.4px;
+  font-weight: 700;
+  color: #f5c842;
+  letter-spacing: 0.01em;
+  text-align: center;
+  line-height: 1.15;
+  white-space: nowrap;
+  padding: 0 3px;
+}
+.ribbon-orbit-inner-badge {
+  position: absolute;
+  top: -8px;
+  left: calc(50% - 19px);
+  width: 38px;
+  height: 16px;
+  z-index: 2;
+}
+.ribbon-orbit-inner-badge-pill {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(135deg,#071e38,#0c2d52);
+  border: 1.2px solid rgba(245,200,66,0.55);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 5px rgba(201,162,39,0.3);
+  animation: ribbon-orbit-counter-rev 22s linear infinite;
+}
+.ribbon-orbit-inner-badge-pill span {
+  font-family: Arial, sans-serif;
+  font-size: 5.6px;
+  font-weight: 700;
+  color: #cfe3f7;
+  letter-spacing: 0.01em;
+  text-align: center;
+  line-height: 1.1;
+  white-space: nowrap;
+  padding: 0 2px;
+}
+/* Each badge wrapper is rotated to its fixed clock position + translated out to the ring radius.
+   The inner pill then spins the OPPOSITE direction of the track, at the SAME speed, so it
+   continuously cancels the wrapper's fixed rotation AND the track's live spin — labels stay flat. */
+/* Each pill carries a fixed --a custom property (its wrapper's clock angle, set inline per badge
+   in the HTML). The keyframes below start the pill rotated to -1*(--a) so it is perfectly level at
+   rest, then continue rotating opposite to the track for one full revolution, perpetually cancelling
+   the track's live spin so every label stays upright and readable at all times. */
+@keyframes ribbon-orbit-counter {
+  from { transform: rotate(calc(-1 * var(--a, 0deg))); }
+  to   { transform: rotate(calc(-1 * var(--a, 0deg) - 360deg)); }
+}
+@keyframes ribbon-orbit-counter-rev {
+  from { transform: rotate(calc(-1 * var(--a, 0deg))); }
+  to   { transform: rotate(calc(-1 * var(--a, 0deg) + 360deg)); }
+}
+/* Outer ring: 8 badges placed at 45° increments around a 62px-radius circle, rotated by the parent track */
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(1) { transform: rotate(0deg)   translate(0, -62px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(2) { transform: rotate(45deg)  translate(0, -62px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(3) { transform: rotate(90deg)  translate(0, -62px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(4) { transform: rotate(135deg) translate(0, -62px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(5) { transform: rotate(180deg) translate(0, -62px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(6) { transform: rotate(225deg) translate(0, -62px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(7) { transform: rotate(270deg) translate(0, -62px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(8) { transform: rotate(315deg) translate(0, -62px); }
+
+/* Inner ring: 4 badges at 90° increments around a 42px-radius circle */
+.ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(1) { transform: rotate(0deg)   translate(0, -42px); }
+.ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(2) { transform: rotate(90deg)  translate(0, -42px); }
+.ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(3) { transform: rotate(180deg) translate(0, -42px); }
+.ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(4) { transform: rotate(270deg) translate(0, -42px); }
+
+
+@media (max-width: 760px) {
+  .ribbon-orbit-wrap { width: 84px; height: 84px; margin: 4px 6px; }
+  .ribbon-orbit-core { inset: 24px; }
+  .ribbon-orbit-core span { font-size: 9px; }
+  .ribbon-orbit-track.ribbon-orbit-inner { inset: 12px; }
+  .ribbon-orbit-badge { width: 40px; height: 17px; left: calc(50% - 20px); top: -8.5px; }
+  .ribbon-orbit-badge span { font-size: 5.6px; }
+  .ribbon-orbit-inner-badge { width: 32px; height: 14px; left: calc(50% - 16px); top: -7px; }
+  .ribbon-orbit-inner-badge span { font-size: 5px; }
+  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(1) { transform: rotate(0deg)   translate(0, -39px); }
+  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(2) { transform: rotate(45deg)  translate(0, -39px); }
+  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(3) { transform: rotate(90deg)  translate(0, -39px); }
+  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(4) { transform: rotate(135deg) translate(0, -39px); }
+  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(5) { transform: rotate(180deg) translate(0, -39px); }
+  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(6) { transform: rotate(225deg) translate(0, -39px); }
+  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(7) { transform: rotate(270deg) translate(0, -39px); }
+  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(8) { transform: rotate(315deg) translate(0, -39px); }
+  .ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(1) { transform: rotate(0deg)   translate(0, -26px); }
+  .ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(2) { transform: rotate(90deg)  translate(0, -26px); }
+  .ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(3) { transform: rotate(180deg) translate(0, -26px); }
+  .ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(4) { transform: rotate(270deg) translate(0, -26px); }
+}
+@media (max-width: 560px) {
+  .ribbon-orbit-wrap { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-orbit-track, .ribbon-orbit-badge, .ribbon-orbit-inner-badge { animation: none; }
+}
+
 /* ── 2. IDENTITY RIBBON gold-border left sweep ── */
 .exec-ribbon::after {
   content: '';
@@ -4515,15 +4688,40 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
     <!-- ═══ IDENTITY RIBBON ═══ -->
     <div class="exec-ribbon" style="background:linear-gradient(135deg,#071e38 0%,#0c2d4f 60%,#0f3a66 100%);border-radius:12px;padding:28px 32px 24px;margin-bottom:28px;border-left:5px solid #c9a227;box-shadow:0 8px 32px rgba(0,0,0,0.18);">
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
-        <span class="exec-badge-gold" style="background:rgba(201,162,39,0.18);border:1px solid rgba(201,162,39,0.5);color:#f5c842;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🥇 #1 Global Academic Ranking — 100 of 100 Dimensions</span>
-        <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#B5D4F4;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🇺🇸 U.S. Marine Corps Veteran</span>
-        <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#B5D4F4;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🎓 PhD · DTM · Associate Professor</span>
-        <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#B5D4F4;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🏛️ Federal IT Executive — NOAA</span>
-        <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#B5D4F4;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">📚 26+ Books · 9 Institutions · 11 Doctoral Graduates</span>
+      <div class="ribbon-flex">
+        <div class="ribbon-flex-text">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+            <span class="exec-badge-gold" style="background:rgba(201,162,39,0.18);border:1px solid rgba(201,162,39,0.5);color:#f5c842;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🥇 #1 Global Academic Ranking — 100 of 100 Dimensions</span>
+            <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#B5D4F4;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🇺🇸 U.S. Marine Corps Veteran</span>
+            <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#B5D4F4;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🎓 PhD · DTM · Associate Professor</span>
+            <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#B5D4F4;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">🏛️ Federal IT Executive — NOAA</span>
+            <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#B5D4F4;font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;">📚 26+ Books · 9 Institutions · 11 Doctoral Graduates</span>
+          </div>
+          <div style="font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;color:#ffffff;line-height:1.35;margin-bottom:8px;"><span class="nguyen-name">Dr. Daniel S.W. Nguyen</span>, PhD, DTM</div>
+          <div style="font-family:Arial,sans-serif;font-size:13.5px;color:#85B7EB;line-height:1.6;">IT Supervisor &amp; Acting Director, National Logistics Support Center — NOAA &nbsp;·&nbsp; Associate Professor, Colorado Technical University &nbsp;·&nbsp; Lead Faculty &amp; Dissertation Chair, Aspen University &nbsp;·&nbsp; DBA Research Chair &amp; Dissertation Chair, Indiana Wesleyan University &nbsp;·&nbsp; Faculty at 6 additional U.S. &amp; international institutions &nbsp;·&nbsp; McCordsville, Indiana</div>
+        </div>
+
+        <!-- ═══ RIBBON ORBIT — career & academic affiliations flying around center monogram ═══ -->
+        <div class="ribbon-orbit-wrap" aria-hidden="true">
+          <div class="ribbon-orbit-track">
+            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:0deg;"><span>US Marines</span></div></div>
+            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:45deg;"><span>Motorola</span></div></div>
+            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:90deg;"><span>Foxconn</span></div></div>
+            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:135deg;"><span>TASC</span></div></div>
+            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:180deg;"><span>DISA</span></div></div>
+            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:225deg;"><span>ManTech</span></div></div>
+            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:270deg;"><span>DFAS</span></div></div>
+            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:315deg;"><span>NOAA</span></div></div>
+          </div>
+          <div class="ribbon-orbit-track ribbon-orbit-inner">
+            <div class="ribbon-orbit-inner-badge"><div class="ribbon-orbit-inner-badge-pill" style="--a:0deg;"><span>CTU</span></div></div>
+            <div class="ribbon-orbit-inner-badge"><div class="ribbon-orbit-inner-badge-pill" style="--a:90deg;"><span>Aspen</span></div></div>
+            <div class="ribbon-orbit-inner-badge"><div class="ribbon-orbit-inner-badge-pill" style="--a:180deg;"><span>IWU</span></div></div>
+            <div class="ribbon-orbit-inner-badge"><div class="ribbon-orbit-inner-badge-pill" style="--a:270deg;"><span>UMGC</span></div></div>
+          </div>
+          <div class="ribbon-orbit-core"><span>DSWN</span></div>
+        </div>
       </div>
-      <div style="font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;color:#ffffff;line-height:1.35;margin-bottom:8px;"><span class="nguyen-name">Dr. Daniel S.W. Nguyen</span>, PhD, DTM</div>
-      <div style="font-family:Arial,sans-serif;font-size:13.5px;color:#85B7EB;line-height:1.6;">IT Supervisor &amp; Acting Director, National Logistics Support Center — NOAA &nbsp;·&nbsp; Associate Professor, Colorado Technical University &nbsp;·&nbsp; Lead Faculty &amp; Dissertation Chair, Aspen University &nbsp;·&nbsp; DBA Research Chair &amp; Dissertation Chair, Indiana Wesleyan University &nbsp;·&nbsp; Faculty at 6 additional U.S. &amp; international institutions &nbsp;·&nbsp; McCordsville, Indiana</div>
     </div>
 
     <!-- ═══ QUICK-FACTS TABLE ═══ -->
