@@ -1555,27 +1555,192 @@
   }
 
   /* ===== PROFILE TABLE ===== */
+  /* ══════════════════════════════════════════
+     PROFILE TABLE — 3-D CARD REDESIGN
+  ══════════════════════════════════════════ */
+
+  /* Outer wrapper: perspective container */
+  .profile-table-3d-wrap {
+    perspective: 1200px;
+    margin: 28px 0 32px;
+  }
+
+  /* The "card" that holds all rows */
   .profile-table {
     width: 100%;
-    border-collapse: collapse;
-    margin: 28px 0;
+    border-collapse: separate;
+    border-spacing: 0;
     font-family: var(--font-ui);
     font-size: 14px;
-    border-radius: var(--r);
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
+
+    /* Multi-layer 3-D shadow stack */
+    box-shadow:
+      0 1px 0  rgba(255,255,255,0.85) inset,      /* top highlight */
+      0 -1px 0 rgba(0,0,0,0.08) inset,            /* bottom inner shadow */
+      0 4px  0  rgba(201,162,39,0.18),             /* gold lift layer */
+      0 8px  0  rgba(12,68,124,0.10),              /* navy mid layer */
+      0 16px 32px rgba(0,0,0,0.14),               /* main ambient */
+      0 32px 64px rgba(0,0,0,0.08);               /* far diffuse */
+
+    /* Subtle idle tilt — feels like an object resting at angle */
+    transform: perspective(1200px) rotateX(1.5deg);
+    transform-origin: center top;
+    transition: transform 0.4s cubic-bezier(0.22,1,0.36,1),
+                box-shadow  0.4s cubic-bezier(0.22,1,0.36,1);
+    will-change: transform;
+
+    /* Glass surface */
+    background: linear-gradient(
+      160deg,
+      rgba(255,255,255,1) 0%,
+      rgba(240,247,255,0.98) 50%,
+      rgba(230,241,251,0.96) 100%
+    );
+
+    /* Thin gold border ring */
+    border: 1px solid rgba(201,162,39,0.28);
   }
-  .profile-table td { padding: 11px 16px; border: 1px solid var(--border); vertical-align: top; line-height: 1.55; }
-  .profile-table td:first-child {
-    background: linear-gradient(135deg, #E6F1FB 0%, #ddeeff 100%);
-    color: var(--navy);
+
+  /* On hover: card lifts flat, deeper shadow, subtle gold ring */
+  .profile-table-3d-wrap:hover .profile-table {
+    transform: perspective(1200px) rotateX(0deg) translateY(-6px) scale(1.008);
+    box-shadow:
+      0 1px 0  rgba(255,255,255,0.9) inset,
+      0 -1px 0 rgba(0,0,0,0.06) inset,
+      0 0   0  3px rgba(201,162,39,0.22),          /* gold rim */
+      0 8px  0  rgba(201,162,39,0.20),
+      0 16px 0  rgba(12,68,124,0.12),
+      0 24px 48px rgba(0,0,0,0.18),
+      0 48px 96px rgba(0,0,0,0.10);
+  }
+
+  /* ── Shimmering gold header bar across the top of the card ── */
+  .profile-table-header {
+    background: linear-gradient(
+      90deg,
+      #0c447c 0%,
+      #185FA5 35%,
+      #1a6fc0 50%,
+      #185FA5 65%,
+      #0c447c 100%
+    );
+    background-size: 200% 100%;
+    animation: ptHeaderShimmer 4s ease-in-out infinite;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  @keyframes ptHeaderShimmer {
+    0%,100% { background-position: 0%   50%; }
+    50%     { background-position: 100% 50%; }
+  }
+  .profile-table-header-title {
+    font-family: var(--font-display);
+    font-size: 13px;
     font-weight: 700;
-    width: 30%;
-    white-space: nowrap;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f5c842;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
   }
-  .profile-table td:last-child { background: var(--white); color: var(--text-mid); }
-  .profile-table tr:first-child td:first-child { border-top-left-radius: var(--r); }
-  .profile-table tr:first-child td:last-child { border-top-right-radius: var(--r); }
+  .profile-table-header-badge {
+    margin-left: auto;
+    background: rgba(201,162,39,0.22);
+    border: 1px solid rgba(245,200,66,0.5);
+    color: #f5c842;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── Individual rows ── */
+  .profile-table td {
+    padding: 13px 18px;
+    border-bottom: 1px solid rgba(201,162,39,0.12);
+    vertical-align: top;
+    line-height: 1.6;
+    transition: background 0.2s ease;
+  }
+  .profile-table tr:last-child td { border-bottom: none; }
+
+  /* Label column */
+  .profile-table td:first-child {
+    background: linear-gradient(
+      135deg,
+      #0c2d52 0%,
+      #0c447c 60%,
+      #185FA5 100%
+    );
+    color: #f5c842;
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 11.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    width: 22%;
+    white-space: nowrap;
+    border-right: 1px solid rgba(201,162,39,0.25);
+    /* Subtle left accent glow */
+    box-shadow: inset 4px 0 0 rgba(201,162,39,0.5);
+    vertical-align: middle;
+  }
+
+  /* Value column */
+  .profile-table td:last-child {
+    background: transparent;
+    color: var(--text-mid);
+    font-size: 13.5px;
+  }
+
+  /* Row hover: entire row lifts with warm tint */
+  .profile-table tr:hover td:first-child {
+    background: linear-gradient(135deg, #0f3660 0%, #1a5a9a 100%);
+    box-shadow: inset 4px 0 0 rgba(245,200,66,0.9);
+  }
+  .profile-table tr:hover td:last-child {
+    background: linear-gradient(90deg, rgba(201,162,39,0.04) 0%, rgba(255,255,255,0) 100%);
+  }
+
+  /* Row icon badge */
+  .pt-icon {
+    display: inline-block;
+    font-size: 16px;
+    margin-right: 6px;
+    vertical-align: middle;
+    line-height: 1;
+  }
+
+  /* "You" highlight on the name row */
+  .profile-table tr.pt-name-row td:last-child {
+    background: linear-gradient(90deg, rgba(201,162,39,0.07) 0%, transparent 100%);
+  }
+
+  /* Bottom edge: gold shimmer bar */
+  .profile-table-footer {
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      #c9a227 0%,
+      #f5e87a 30%,
+      #fff8c0 50%,
+      #f5c842 70%,
+      #c9a227 100%
+    );
+    background-size: 200% 100%;
+    animation: ptFooterShimmer 3s ease-in-out infinite;
+    border-radius: 0 0 16px 16px;
+  }
+  @keyframes ptFooterShimmer {
+    0%,100% { background-position: 0%   50%; }
+    50%     { background-position: 100% 50%; }
+  }
 
   /* ===== STAT CARDS ===== */
   .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 16px; margin: 32px 0; }
@@ -3971,20 +4136,7 @@ blockquote.bg-visible {
               0 0 40px rgba(201,162,39,0.18) !important;
 }
 
-/* ── 8. PROFILE-TABLE — row highlight on hover ── */
-.profile-table tr {
-  transition: background 0.2s ease;
-}
-.profile-table tr:hover td {
-  background: rgba(201,162,39,0.06) !important;
-}
-.profile-table td:first-child {
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.profile-table tr:hover td:first-child {
-  background: linear-gradient(135deg, #ddeeff 0%, #cce4ff 100%) !important;
-  color: #0a2d52 !important;
-}
+/* ── 8. PROFILE-TABLE row highlight on hover — handled in 3D card CSS above ── */
 
 /* ── 9. SEC-LABEL ("Profile overview") — fade-slide in ── */
 .exec-sec-label {
@@ -4695,16 +4847,55 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     </div>
 
     <!-- ═══ QUICK-FACTS TABLE ═══ -->
-    <table class="profile-table" style="margin-bottom:28px;">
-      <tr class="exec-table-row"><td>Full Name</td><td><span class="nguyen-name">Dr. Daniel S.W. Nguyen, PhD, DTM</span></td></tr>
-      <tr class="exec-table-row"><td>Current Position</td><td>IT Supervisor &amp; Acting Director — National Logistics Support Center (NLSC), NOAA</td></tr>
-      <tr class="exec-table-row"><td>Doctoral Degree</td><td>PhD, Management — Information Systems Management Specialization, Walden University</td></tr>
-      <tr class="exec-table-row"><td>Active Certifications</td><td>CompTIA Security+ (exp. 2027) &nbsp;|&nbsp; SSCP &nbsp;|&nbsp; CAIP (CertNexus) &nbsp;|&nbsp; CDSP (CertNexus) &nbsp;|&nbsp; ISC2 Certified in Cybersecurity &nbsp;|&nbsp; IBM Cybersecurity Analyst &nbsp;|&nbsp; IBM Project Manager Professional &nbsp;|&nbsp; RPA Specialist (UiPath/Coursera) &nbsp;|&nbsp; NIST CSF/RMF/800-171 &nbsp;|&nbsp; Managing Cybersecurity (Univ. System of Georgia) &nbsp;|&nbsp; <strong>Red Hat Enterprise Linux (RHEL) Administration</strong> &nbsp;|&nbsp; <strong>Windows Server Enterprise Administration</strong></td></tr>
-      <tr class="exec-table-row"><td>Federal Service</td><td>22+ years total: 4 years as contractor (DISA &amp; Dept. of the Army) + 18+ years federal service (NOAA/NLSC &amp; Defense Finance &amp; Accounting Service)</td></tr>
-      <tr class="exec-table-row"><td>Academic Appointments</td><td>University of Maryland Global Campus &nbsp;|&nbsp; <strong>DBA Research Chair &amp; Dissertation Chair, Indiana Wesleyan University</strong> &nbsp;|&nbsp; <strong>Lead Faculty, Dissertation Chair &amp; Peer Reviewer, Aspen University</strong> &nbsp;|&nbsp; <strong style="color:#c9a227;">Prominent Book Author — Recognized by Aspen University (AU)</strong> &nbsp;|&nbsp; Purdue University Global &nbsp;|&nbsp; Grand Canyon University &nbsp;|&nbsp; <strong>Associate Professor, Colorado Technical University</strong> &nbsp;|&nbsp; CSU Global &nbsp;|&nbsp; Saudi Electronic University &nbsp;|&nbsp; Ivy Tech Community College</td></tr>
-      <tr class="exec-table-row"><td>Origin</td><td>Vietnamese Refugee — Post-Fall of Saigon, 1975–1979 wave, South China Sea &nbsp;·&nbsp; Hamlet 2, Huế, Central Vietnam &nbsp;·&nbsp; Arrived U.S. 1983</td></tr>
-      <tr class="exec-table-row"><td>Military Distinction</td><td><strong>First Documented Central Vietnamese Refugee to Serve in the U.S. Marine Corps</strong> — No other Central Vietnamese refugee who arrived post-1975 has been publicly documented as having enlisted and served in the U.S. Marine Corps. Extensive research across U.S. military records, Vietnamese-American community archives, and public biographical databases yielded no comparable precedent.</td></tr>
-    </table>
+    <!-- ═══ PROFILE TABLE — 3D CARD ═══ -->
+    <div class="profile-table-3d-wrap">
+
+      <!-- Gold shimmer header bar -->
+      <div class="profile-table-header">
+        <span style="font-size:16px;">📋</span>
+        <span class="profile-table-header-title">Executive Profile — Verified Record</span>
+        <span class="profile-table-header-badge">🥇 #1 Global · 100 / 100 Dimensions</span>
+      </div>
+
+      <table class="profile-table" style="margin-bottom:0;">
+        <tr class="exec-table-row pt-name-row">
+          <td><span class="pt-icon">👤</span>Full Name</td>
+          <td><span class="nguyen-name" style="font-size:15px;font-weight:700;">Dr. Daniel S.W. Nguyen, PhD, DTM</span></td>
+        </tr>
+        <tr class="exec-table-row">
+          <td><span class="pt-icon">🏛️</span>Current Position</td>
+          <td>IT Supervisor &amp; Acting Director — National Logistics Support Center (NLSC), NOAA</td>
+        </tr>
+        <tr class="exec-table-row">
+          <td><span class="pt-icon">🎓</span>Doctoral Degree</td>
+          <td>PhD, Management — Information Systems Management Specialization, Walden University</td>
+        </tr>
+        <tr class="exec-table-row">
+          <td><span class="pt-icon">🛡️</span>Active Certifications</td>
+          <td>CompTIA Security+ (exp. 2027) &nbsp;|&nbsp; SSCP &nbsp;|&nbsp; CAIP (CertNexus) &nbsp;|&nbsp; CDSP (CertNexus) &nbsp;|&nbsp; ISC2 Certified in Cybersecurity &nbsp;|&nbsp; IBM Cybersecurity Analyst &nbsp;|&nbsp; IBM Project Manager Professional &nbsp;|&nbsp; RPA Specialist (UiPath/Coursera) &nbsp;|&nbsp; NIST CSF/RMF/800-171 &nbsp;|&nbsp; Managing Cybersecurity (Univ. System of Georgia) &nbsp;|&nbsp; <strong>Red Hat Enterprise Linux (RHEL) Administration</strong> &nbsp;|&nbsp; <strong>Windows Server Enterprise Administration</strong></td>
+        </tr>
+        <tr class="exec-table-row">
+          <td><span class="pt-icon">🇺🇸</span>Federal Service</td>
+          <td>22+ years total: 4 years as contractor (DISA &amp; Dept. of the Army) + 18+ years federal service (NOAA/NLSC &amp; Defense Finance &amp; Accounting Service)</td>
+        </tr>
+        <tr class="exec-table-row">
+          <td><span class="pt-icon">📚</span>Academic Appointments</td>
+          <td>University of Maryland Global Campus &nbsp;|&nbsp; <strong>DBA Research Chair &amp; Dissertation Chair, Indiana Wesleyan University</strong> &nbsp;|&nbsp; <strong>Lead Faculty, Dissertation Chair &amp; Peer Reviewer, Aspen University</strong> &nbsp;|&nbsp; <strong style="color:#c9a227;">Prominent Book Author — Recognized by Aspen University (AU)</strong> &nbsp;|&nbsp; Purdue University Global &nbsp;|&nbsp; Grand Canyon University &nbsp;|&nbsp; <strong>Associate Professor, Colorado Technical University</strong> &nbsp;|&nbsp; CSU Global &nbsp;|&nbsp; Saudi Electronic University &nbsp;|&nbsp; Ivy Tech Community College</td>
+        </tr>
+        <tr class="exec-table-row">
+          <td><span class="pt-icon">🌊</span>Origin</td>
+          <td>Vietnamese Refugee — Post-Fall of Saigon, 1975–1979 wave, South China Sea &nbsp;·&nbsp; Hamlet 2, Huế, Central Vietnam &nbsp;·&nbsp; Arrived U.S. 1983</td>
+        </tr>
+        <tr class="exec-table-row">
+          <td><span class="pt-icon">🎖️</span>Military Distinction</td>
+          <td><strong>First Documented Central Vietnamese Refugee to Serve in the U.S. Marine Corps</strong> — No other Central Vietnamese refugee who arrived post-1975 has been publicly documented as having enlisted and served in the U.S. Marine Corps. Extensive research across U.S. military records, Vietnamese-American community archives, and public biographical databases yielded no comparable precedent.</td>
+        </tr>
+      </table>
+
+      <!-- Gold shimmer footer bar -->
+      <div class="profile-table-footer"></div>
+
+    </div>
 
     <!-- ═══ TWELVE PILLARS ═══ -->
     <div style="margin-bottom:28px;">
@@ -12113,6 +12304,52 @@ Cuộc đời ông chứng minh rằng khi một quốc gia đầu tư vào ngư
 
   })();
   </script>
+
+<!-- ══ PROFILE TABLE 3D MOUSE TILT ══ -->
+<script>
+(function() {
+  'use strict';
+  var wrap = document.querySelector('.profile-table-3d-wrap');
+  var table = document.querySelector('.profile-table-3d-wrap .profile-table');
+  if (!wrap || !table) return;
+
+  /* Maximum tilt degrees */
+  var MAX_X = 6;
+  var MAX_Y = 5;
+
+  wrap.addEventListener('mousemove', function(e) {
+    var rect = wrap.getBoundingClientRect();
+    /* Normalise to -1 … +1 */
+    var nx = ((e.clientX - rect.left)  / rect.width  - 0.5) * 2;
+    var ny = ((e.clientY - rect.top)   / rect.height - 0.5) * 2;
+
+    /* rotateX tilts top/bottom; rotateY tilts left/right */
+    var rx = -ny * MAX_X;
+    var ry =  nx * MAX_Y;
+
+    table.style.transition = 'transform 0.08s ease, box-shadow 0.08s ease';
+    table.style.transform  =
+      'perspective(1200px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-6px) scale(1.010)';
+
+    /* Dynamic shadow shifts with cursor */
+    var sx = ry * 2;
+    var sy = -rx * 2;
+    table.style.boxShadow =
+      '0 1px 0 rgba(255,255,255,0.9) inset,' +
+      '0 -1px 0 rgba(0,0,0,0.06) inset,' +
+      '0 0 0 2px rgba(201,162,39,0.28),' +
+      sx + 'px ' + (sy + 8)  + 'px 0   rgba(201,162,39,0.20),' +
+      sx + 'px ' + (sy + 20) + 'px 48px rgba(0,0,0,0.18),' +
+      sx + 'px ' + (sy + 48) + 'px 96px rgba(0,0,0,0.10)';
+  });
+
+  wrap.addEventListener('mouseleave', function() {
+    table.style.transition = 'transform 0.5s cubic-bezier(0.22,1,0.36,1), box-shadow 0.5s ease';
+    table.style.transform  = 'perspective(1200px) rotateX(1.5deg) translateY(0) scale(1)';
+    table.style.boxShadow  = '';
+  });
+})();
+</script>
 
 <!-- ══ UNIVERSITY CAROUSEL SCRIPT ══ -->
 <script>
