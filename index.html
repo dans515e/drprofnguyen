@@ -3755,19 +3755,20 @@ blockquote.bg-visible {
 .ribbon-flex-text { flex: 1 1 380px; min-width: 0; }
 .ribbon-orbit-wrap {
   position: relative;
-  width: 132px;
-  height: 132px;
+  width: 216px;
+  height: 216px;
   flex-shrink: 0;
-  margin: 8px 12px;
+  margin: 12px 18px;
 }
 .ribbon-orbit-core {
   position: absolute;
-  inset: 38px;
+  inset: 84px;
   border-radius: 50%;
   background: linear-gradient(135deg,#c9a227 0%,#f5e87a 35%,#c9a227 55%,#fff8c0 70%,#c9a227 100%);
   box-shadow: 0 0 0 2px rgba(245,200,66,0.45), 0 0 14px rgba(245,200,66,0.55), 0 0 28px rgba(201,162,39,0.25);
   display: flex; align-items: center; justify-content: center;
   z-index: 3;
+  animation: ribbon-core-pulse 4s ease-in-out infinite;
 }
 .ribbon-orbit-core span {
   font-family: 'Courier New', monospace;
@@ -3776,86 +3777,69 @@ blockquote.bg-visible {
   color: #071e38;
   letter-spacing: 0.02em;
 }
+@keyframes ribbon-core-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(245,200,66,0.45), 0 0 14px rgba(245,200,66,0.55), 0 0 28px rgba(201,162,39,0.25); transform: scale(1); }
+  50%      { box-shadow: 0 0 0 4px rgba(245,200,66,0.3),  0 0 22px rgba(245,200,66,0.8),  0 0 40px rgba(201,162,39,0.4); transform: scale(1.06); }
+}
+/* Pulse wrapper handles the breathing in/out scale; the track inside it handles rotation only —
+   keeping the two transforms on separate elements avoids fragile multi-animation transform conflicts. */
+.ribbon-orbit-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: ribbon-ring-pulse 4s ease-in-out infinite;
+}
+@keyframes ribbon-ring-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
 .ribbon-orbit-track {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1.5px dashed rgba(201,162,39,0.4);
-  animation: ribbon-orbit-spin 32s linear infinite;
+  border: 1.5px dashed rgba(201,162,39,0.35);
+  animation: ribbon-orbit-spin 60s linear infinite;
   z-index: 1;
-}
-.ribbon-orbit-track.ribbon-orbit-inner {
-  inset: 16px;
-  border-style: dotted;
-  border-color: rgba(245,200,66,0.3);
-  animation: ribbon-orbit-spin-rev 22s linear infinite;
 }
 @keyframes ribbon-orbit-spin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
 }
-@keyframes ribbon-orbit-spin-rev {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(-360deg); }
-}
 .ribbon-orbit-badge {
   position: absolute;
-  top: -10px;
-  left: calc(50% - 24px);
-  width: 48px;
-  height: 20px;
+  top: -9px;
+  left: calc(50% - 19px);
+  width: 38px;
+  height: 18px;
   z-index: 2;
 }
 .ribbon-orbit-badge-pill {
   width: 100%;
   height: 100%;
-  border-radius: 10px;
+  border-radius: 9px;
   background: #0d2044;
-  border: 1.3px solid #c9a227;
+  border: 1.2px solid #c9a227;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 0 6px rgba(201,162,39,0.4);
-  animation: ribbon-orbit-counter 32s linear infinite;
+  animation: ribbon-orbit-counter 60s linear infinite;
+}
+.ribbon-orbit-badge-pill.ribbon-badge-edu {
+  background: linear-gradient(135deg,#071e38,#0c2d52);
+  border: 1px solid rgba(245,200,66,0.55);
+  box-shadow: 0 0 5px rgba(201,162,39,0.3);
 }
 .ribbon-orbit-badge-pill span {
   font-family: Arial, sans-serif;
-  font-size: 6.4px;
+  font-size: 4.5px;
   font-weight: 700;
   color: #f5c842;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-align: center;
-  line-height: 1.15;
+  line-height: 1;
   white-space: nowrap;
-  padding: 0 3px;
+  padding: 0 1px;
 }
-.ribbon-orbit-inner-badge {
-  position: absolute;
-  top: -8px;
-  left: calc(50% - 19px);
-  width: 38px;
-  height: 16px;
-  z-index: 2;
-}
-.ribbon-orbit-inner-badge-pill {
-  width: 100%;
-  height: 100%;
-  border-radius: 8px;
-  background: linear-gradient(135deg,#071e38,#0c2d52);
-  border: 1.2px solid rgba(245,200,66,0.55);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 5px rgba(201,162,39,0.3);
-  animation: ribbon-orbit-counter-rev 22s linear infinite;
-}
-.ribbon-orbit-inner-badge-pill span {
-  font-family: Arial, sans-serif;
-  font-size: 5.6px;
-  font-weight: 700;
-  color: #cfe3f7;
-  letter-spacing: 0.01em;
-  text-align: center;
-  line-height: 1.1;
-  white-space: nowrap;
-  padding: 0 2px;
-}
+.ribbon-orbit-badge-pill.ribbon-badge-edu span { color: #cfe3f7; }
 /* Each badge wrapper is rotated to its fixed clock position + translated out to the ring radius.
    The inner pill then spins the OPPOSITE direction of the track, at the SAME speed, so it
    continuously cancels the wrapper's fixed rotation AND the track's live spin — labels stay flat. */
@@ -3867,54 +3851,34 @@ blockquote.bg-visible {
   from { transform: rotate(calc(-1 * var(--a, 0deg))); }
   to   { transform: rotate(calc(-1 * var(--a, 0deg) - 360deg)); }
 }
-@keyframes ribbon-orbit-counter-rev {
-  from { transform: rotate(calc(-1 * var(--a, 0deg))); }
-  to   { transform: rotate(calc(-1 * var(--a, 0deg) + 360deg)); }
+/* Single ring: 18 badges at 20° increments around a 92px-radius circle, rotated by the parent track */
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(1)  { transform: rotate(0deg)   translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(2)  { transform: rotate(20deg)  translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(3)  { transform: rotate(40deg)  translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(4)  { transform: rotate(60deg)  translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(5)  { transform: rotate(80deg)  translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(6)  { transform: rotate(100deg) translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(7)  { transform: rotate(120deg) translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(8)  { transform: rotate(140deg) translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(9)  { transform: rotate(160deg) translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(10) { transform: rotate(180deg) translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(11) { transform: rotate(200deg) translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(12) { transform: rotate(220deg) translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(13) { transform: rotate(240deg) translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(14) { transform: rotate(260deg) translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(15) { transform: rotate(280deg) translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(16) { transform: rotate(300deg) translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(17) { transform: rotate(320deg) translate(0, -106px); }
+.ribbon-orbit-track .ribbon-orbit-badge:nth-child(18) { transform: rotate(340deg) translate(0, -106px); }
+
+@media (max-width: 900px) {
+  .ribbon-orbit-wrap { display: none; }
 }
-/* Outer ring: 8 badges placed at 45° increments around a 62px-radius circle, rotated by the parent track */
-.ribbon-orbit-track .ribbon-orbit-badge:nth-child(1) { transform: rotate(0deg)   translate(0, -62px); }
-.ribbon-orbit-track .ribbon-orbit-badge:nth-child(2) { transform: rotate(45deg)  translate(0, -62px); }
-.ribbon-orbit-track .ribbon-orbit-badge:nth-child(3) { transform: rotate(90deg)  translate(0, -62px); }
-.ribbon-orbit-track .ribbon-orbit-badge:nth-child(4) { transform: rotate(135deg) translate(0, -62px); }
-.ribbon-orbit-track .ribbon-orbit-badge:nth-child(5) { transform: rotate(180deg) translate(0, -62px); }
-.ribbon-orbit-track .ribbon-orbit-badge:nth-child(6) { transform: rotate(225deg) translate(0, -62px); }
-.ribbon-orbit-track .ribbon-orbit-badge:nth-child(7) { transform: rotate(270deg) translate(0, -62px); }
-.ribbon-orbit-track .ribbon-orbit-badge:nth-child(8) { transform: rotate(315deg) translate(0, -62px); }
-
-/* Inner ring: 4 badges at 90° increments around a 42px-radius circle */
-.ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(1) { transform: rotate(0deg)   translate(0, -42px); }
-.ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(2) { transform: rotate(90deg)  translate(0, -42px); }
-.ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(3) { transform: rotate(180deg) translate(0, -42px); }
-.ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(4) { transform: rotate(270deg) translate(0, -42px); }
-
-
-@media (max-width: 760px) {
-  .ribbon-orbit-wrap { width: 84px; height: 84px; margin: 4px 6px; }
-  .ribbon-orbit-core { inset: 24px; }
-  .ribbon-orbit-core span { font-size: 9px; }
-  .ribbon-orbit-track.ribbon-orbit-inner { inset: 12px; }
-  .ribbon-orbit-badge { width: 40px; height: 17px; left: calc(50% - 20px); top: -8.5px; }
-  .ribbon-orbit-badge span { font-size: 5.6px; }
-  .ribbon-orbit-inner-badge { width: 32px; height: 14px; left: calc(50% - 16px); top: -7px; }
-  .ribbon-orbit-inner-badge span { font-size: 5px; }
-  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(1) { transform: rotate(0deg)   translate(0, -39px); }
-  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(2) { transform: rotate(45deg)  translate(0, -39px); }
-  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(3) { transform: rotate(90deg)  translate(0, -39px); }
-  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(4) { transform: rotate(135deg) translate(0, -39px); }
-  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(5) { transform: rotate(180deg) translate(0, -39px); }
-  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(6) { transform: rotate(225deg) translate(0, -39px); }
-  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(7) { transform: rotate(270deg) translate(0, -39px); }
-  .ribbon-orbit-track .ribbon-orbit-badge:nth-child(8) { transform: rotate(315deg) translate(0, -39px); }
-  .ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(1) { transform: rotate(0deg)   translate(0, -26px); }
-  .ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(2) { transform: rotate(90deg)  translate(0, -26px); }
-  .ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(3) { transform: rotate(180deg) translate(0, -26px); }
-  .ribbon-orbit-inner .ribbon-orbit-inner-badge:nth-child(4) { transform: rotate(270deg) translate(0, -26px); }
-}
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .ribbon-orbit-wrap { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ribbon-orbit-track, .ribbon-orbit-badge, .ribbon-orbit-inner-badge { animation: none; }
+  .ribbon-orbit-track, .ribbon-orbit-pulse, .ribbon-orbit-core, .ribbon-orbit-badge-pill { animation: none; }
 }
 
 /* ── 2. IDENTITY RIBBON gold-border left sweep ── */
@@ -4703,21 +4667,27 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
         <!-- ═══ RIBBON ORBIT — career & academic affiliations flying around center monogram ═══ -->
         <div class="ribbon-orbit-wrap" aria-hidden="true">
-          <div class="ribbon-orbit-track">
-            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:0deg;"><span>US Marines</span></div></div>
-            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:45deg;"><span>Motorola</span></div></div>
-            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:90deg;"><span>Foxconn</span></div></div>
-            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:135deg;"><span>TASC</span></div></div>
-            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:180deg;"><span>DISA</span></div></div>
-            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:225deg;"><span>ManTech</span></div></div>
-            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:270deg;"><span>DFAS</span></div></div>
-            <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:315deg;"><span>NOAA</span></div></div>
-          </div>
-          <div class="ribbon-orbit-track ribbon-orbit-inner">
-            <div class="ribbon-orbit-inner-badge"><div class="ribbon-orbit-inner-badge-pill" style="--a:0deg;"><span>CTU</span></div></div>
-            <div class="ribbon-orbit-inner-badge"><div class="ribbon-orbit-inner-badge-pill" style="--a:90deg;"><span>Aspen</span></div></div>
-            <div class="ribbon-orbit-inner-badge"><div class="ribbon-orbit-inner-badge-pill" style="--a:180deg;"><span>IWU</span></div></div>
-            <div class="ribbon-orbit-inner-badge"><div class="ribbon-orbit-inner-badge-pill" style="--a:270deg;"><span>UMGC</span></div></div>
+          <div class="ribbon-orbit-pulse">
+            <div class="ribbon-orbit-track">
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:0deg;"><span>US Marines</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:20deg;"><span>Motorola</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:40deg;"><span>Foxconn</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:60deg;"><span>TASC</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:80deg;"><span>DISA</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:100deg;"><span>ManTech</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:120deg;"><span>DFAS</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:140deg;"><span>NOAA</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill" style="--a:160deg;"><span>EF Johnson</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill ribbon-badge-edu" style="--a:180deg;"><span>CTU</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill ribbon-badge-edu" style="--a:200deg;"><span>Aspen</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill ribbon-badge-edu" style="--a:220deg;"><span>IWU</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill ribbon-badge-edu" style="--a:240deg;"><span>UMGC</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill ribbon-badge-edu" style="--a:260deg;"><span>GCU</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill ribbon-badge-edu" style="--a:280deg;"><span>CSU Global</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill ribbon-badge-edu" style="--a:300deg;"><span>Purdue Global</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill ribbon-badge-edu" style="--a:320deg;"><span>Ivy Tech</span></div></div>
+              <div class="ribbon-orbit-badge"><div class="ribbon-orbit-badge-pill ribbon-badge-edu" style="--a:340deg;"><span>SEU</span></div></div>
+            </div>
           </div>
           <div class="ribbon-orbit-core"><span>DSWN</span></div>
         </div>
