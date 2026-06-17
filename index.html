@@ -247,6 +247,135 @@
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  /* ===== 3D SECTION HEADER CARDS ===== */
+  .sec-header-3d {
+    display: block;
+    width: 100%;
+    position: relative;
+    border-radius: 14px;
+    padding: 20px 28px 18px;
+    margin-bottom: 22px;
+    cursor: default;
+    text-decoration: none;
+    /* Layered 3D shadow stack */
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.12) inset,
+      0 2px 0 rgba(255,255,255,0.06) inset,
+      0 4px 0 #7a5c00,
+      0 6px 0 #6b4f00,
+      0 8px 0 #5c4400,
+      0 10px 0 #4d3900,
+      0 12px 0 #3e2e00,
+      0 14px 20px rgba(0,0,0,0.55),
+      0 20px 40px rgba(0,0,0,0.30);
+    background: linear-gradient(145deg,
+      #c9a227 0%, #e0b830 18%, #f5c842 35%,
+      #ffe882 50%, #f5c842 65%, #d4a820 82%, #b08a18 100%);
+    border: 1px solid rgba(255,255,255,0.20);
+    transform: translateY(0) perspective(600px) rotateX(0deg);
+    transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1),
+                box-shadow 0.18s ease;
+    will-change: transform, box-shadow;
+  }
+  .sec-header-3d:hover {
+    transform: translateY(-3px) perspective(600px) rotateX(2deg);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.18) inset,
+      0 2px 0 rgba(255,255,255,0.08) inset,
+      0 5px 0 #7a5c00,
+      0 8px 0 #6b4f00,
+      0 11px 0 #5c4400,
+      0 14px 0 #4d3900,
+      0 17px 0 #3e2e00,
+      0 20px 30px rgba(0,0,0,0.60),
+      0 28px 50px rgba(0,0,0,0.35);
+  }
+  .sec-header-3d:active {
+    transform: translateY(4px) perspective(600px) rotateX(-1deg);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.08) inset,
+      0 2px 0 #7a5c00,
+      0 4px 0 #5c4400,
+      0 5px 0 #3e2e00,
+      0 6px 10px rgba(0,0,0,0.45);
+  }
+  /* Gloss sheen layer */
+  .sec-header-3d::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(170deg,
+      rgba(255,255,255,0.30) 0%,
+      rgba(255,255,255,0.10) 40%,
+      transparent 60%);
+    pointer-events: none;
+  }
+  /* Gold shimmer sweep */
+  .sec-header-3d::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 60%; height: 100%;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255,255,255,0.25) 50%,
+      transparent 100%);
+    border-radius: 14px;
+    pointer-events: none;
+    animation: sh3d-sweep 5s ease-in-out infinite;
+  }
+  @keyframes sh3d-sweep {
+    0%,100% { left: -100%; opacity: 0; }
+    10%      { opacity: 1; }
+    50%      { left: 130%; opacity: 1; }
+    55%,99%  { opacity: 0; left: 130%; }
+  }
+  .sec-header-3d-text {
+    position: relative;
+    z-index: 2;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.3;
+    color: #1a0e00;
+    text-shadow:
+      0 1px 0 rgba(255,255,255,0.35),
+      0 -1px 0 rgba(0,0,0,0.25);
+    letter-spacing: 0.01em;
+  }
+  /* Dark navy variant for Key Finding boxes */
+  .sec-header-3d.navy-variant {
+    background: linear-gradient(145deg,
+      #0a1e3a 0%, #0c2d54 20%, #10427a 40%,
+      #185FA5 50%, #10427a 60%, #0c2d54 80%, #071428 100%);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.10) inset,
+      0 4px 0 #041020,
+      0 7px 0 #030d1a,
+      0 10px 0 #020a14,
+      0 13px 0 #01070e,
+      0 16px 24px rgba(0,0,0,0.60),
+      0 22px 44px rgba(0,0,0,0.35);
+    border: 1px solid rgba(100,160,255,0.20);
+  }
+  .sec-header-3d.navy-variant:hover {
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.14) inset,
+      0 5px 0 #041020,
+      0 9px 0 #030d1a,
+      0 13px 0 #020a14,
+      0 17px 0 #01070e,
+      0 20px 34px rgba(0,0,0,0.65),
+      0 30px 55px rgba(0,0,0,0.40);
+  }
+  .sec-header-3d.navy-variant .sec-header-3d-text {
+    color: #E6F1FB;
+    text-shadow:
+      0 1px 0 rgba(0,0,0,0.6),
+      0 0 12px rgba(100,180,255,0.3);
+  }
+  /* ===== END 3D SECTION HEADER CARDS ===== */
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 60px; /* offset for sticky nav */
@@ -4985,7 +5114,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
     <!-- ═══ IMPACT STATEMENT ═══ -->
     <div style="background:linear-gradient(135deg,#0a1628 0%,#0c2340 60%,#1a3a5c 100%);border-radius:12px;padding:30px 34px;margin-bottom:28px;border:1px solid rgba(201,162,39,0.3);box-shadow:0 0 32px rgba(201,162,39,0.08);">
-      <div style="font-family:'Playfair Display',Georgia,serif;font-size:19px;font-weight:700;color:#f5c842;margin-bottom:18px;line-height:1.3;">The Category of One — What No Other Professor on Earth Does Simultaneously</div>
+      <div class="sec-header-3d" style="margin-bottom:18px;"><span class="sec-header-3d-text">The Category of One — What No Other Professor on Earth Does Simultaneously</span></div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-bottom:22px;">
 
@@ -5133,7 +5262,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     <p>Arriving in the United States as a refugee from Central Vietnam &mdash; without institutional networks, professional credentials, language fluency, or financial resources &mdash; <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> built his career entirely through merit, discipline, and an unrelenting commitment to honoring the sacrifice that made his arrival possible. His trajectory from refugee to federal IT executive, doctoral scholar, and graduate professor at nine institutions worldwide is one of the most complete realizations of the American Dream produced by the Central Vietnamese refugee generation &mdash; and the most completely documented.</p>
 
     <div class="sacrifice-box-animate" style="background:linear-gradient(135deg,#071e38 0%,#0c447c 100%);border-radius:10px;padding:28px 32px;margin:28px 0;box-shadow:0 6px 24px rgba(0,0,0,0.13);">
-      <p style="font-family:'Playfair Display',Georgia,serif;font-size:17px;font-weight:700;color:#c9a227;margin-bottom:14px;">What the Sacrifice Produced — Verified, Scored, and Ranked</p>
+      <div class="sec-header-3d" style="margin-bottom:14px;"><span class="sec-header-3d-text">What the Sacrifice Produced — Verified, Scored, and Ranked</span></div>
       <p style="font-family:Arial,sans-serif;font-size:14.5px;color:#D0E5F8;line-height:1.8;margin-bottom:14px;">The distance from Hamlet 2, Huế to a #1 global ranking is not measured in miles. It is measured in three open-ocean escapes, one Communist pistol click in the dark, a self-funded doctorate, 22+ years of federal service, and a lifetime of showing up every single day. That distance has been independently verified: <strong style="color:#fff;">the only university professor in this cohort to lead outright on 100 of 100 independently scored dimensions simultaneously</strong> — weighted score of <strong style="color:#c9a227;">99.7 out of 100</strong></strong> (recalibrated across all 100 dimensions) — a margin no other figure in any global professor ranking approaches.</p>
       <p style="font-family:Arial,sans-serif;font-size:14.5px;color:#D0E5F8;line-height:1.8;margin-bottom:14px;">Across all 100 dimensions — Multi-Institution Simultaneity (100/100), Doctoral Scholar Mentorship (100/100), Field Demand Alignment (100/100), Generational Legacy &amp; Compounding Impact (100/100), Service to Country/Federal (100/100), Adversity Depth (100/100), Refugee-to-Scholar Pipeline (100/100), Crisis-Forged Leadership (100/100), First-of-Kind Historical Distinction (100/100), and Real-Time Global Reach Per Day (100/100) — his is the only profile in the global cohort that scores at or above 95 on every single one of all 100 dimensions simultaneously — a breadth of elite-level achievement no other figure in any global professor ranking approaches across even half the dimensions. No other refugee in American history has converted a boat people escape into a ranked, documented, #1 global academic leadership record of this breadth.</p>
       <p style="font-family:Arial,sans-serif;font-size:14.5px;color:#D0E5F8;line-height:1.8;margin-bottom:0;font-style:italic;"><strong style="color:#c9a227; font-style:normal;">This is what the American Dream looks like when a nation keeps its promise to its refugees — and when a refugee keeps his promise to his nation.</strong></p>
@@ -5246,7 +5375,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     </div>
     <!-- ===== END THREE-CARD SNAPSHOT ===== -->
 
-    <p class="sec-label" style="margin-top:44px;">Head-to-head comparison</p>
+    <div class="sec-header-3d" style="margin-top:44px;margin-bottom:16px;"><span class="sec-header-3d-text">Head-to-head comparison</span></div>
     <div class="h2h-wrap">
       <div class="h2h-header">
         <div class="h2h-col-head"><span class="col-emoji">📊</span><span class="col-name">Category</span></div>
@@ -5346,7 +5475,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     </div>
 
     <div class="conclusion-box">
-      <h3>🎯 Conclusion: Four Towering Figures from the Vietnamese-American Achievement Story</h3>
+      <div class="sec-header-3d" style="margin-bottom:20px;"><span class="sec-header-3d-text">🎯 Conclusion: Four Towering Figures from the Vietnamese-American Achievement Story</span></div>
       <p>Four extraordinary figures — <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span>, Dr. Tue Nguyen, and Quynh-Thu Le, MD from Central Vietnam; and Viet Thanh Nguyen from the Central Highlands — together represent the very best of what resilience, sacrifice, and the American Dream can produce. Only one has been independently scored and ranked across all 100 dimensions of professional achievement — and leads outright on 100 of 100 simultaneously. The verdict of the ranking is unambiguous.</p>
 
 <!-- ═══════════════════════════════════════════════════════════════
@@ -6812,7 +6941,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
       <!-- Summary verdict -->
       <div style="background:linear-gradient(135deg,#0a1e38 0%,#0c447c 100%);border-radius:10px;padding:28px 32px;margin-bottom:8px;">
-        <div style="font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:700;color:#f5c842;margin-bottom:16px;">The Verdict — And How Each Compares to <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span></div>
+        <div class="sec-header-3d navy-variant" style="margin-bottom:16px;"><span class="sec-header-3d-text">The Verdict — And How Each Compares to <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span></span></div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:20px;">
           <div style="background:rgba(255,255,255,0.07);border-radius:8px;padding:16px 18px;">
@@ -7390,7 +7519,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
     <!-- EDUCATION PRESTIGE RANKING — REASSESSED -->
     <div style="background:#0c447c;border-radius:10px;padding:28px 32px;margin:32px 0;">
-      <div style="font-family:Arial,sans-serif;font-size:16px;font-weight:700;color:#E6F1FB;margin-bottom:14px;">Key Finding: #1 Overall &mdash; Highest Combined Score in the Cohort &mdash; Dominant Across All 100 Dimensions</div>
+      <div class="sec-header-3d navy-variant" style="margin-bottom:14px;"><span class="sec-header-3d-text">Key Finding: #1 Overall — Highest Combined Score in the Cohort — Dominant Across All 100 Dimensions</span></div>
       <p style="font-family:Arial,sans-serif;font-size:14px;color:#B5D4F4;line-height:1.7;margin-bottom:14px;">Applying the site&rsquo;s own weighted formula (50% American achievement &middot; 40% student impact &middot; 10% military service), <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> achieves a recalibrated weighted score of <strong style="color:#fff;">99.7</strong> across all 100 dimensions &mdash; the highest of any figure in this cohort. Rear Adm. Huan Nguyen scores 76.7; Dr. Hoang Pham 80.3; Viet Thanh Nguyen 77.0. His <strong style="color:#fff;">#1 ranking for daily student &amp; worldwide workforce impact</strong> (score: 100/100 &#9733; PERFECT) is the decisive differentiator &mdash; no other figure in this elite cohort reaches students simultaneously across nine institutions, two continents, and multiple time zones every single day. Scored across all <strong style="color:#fff;">100 Dimensions</strong>, <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> is the only university professor in this cohort to lead outright on <strong style="color:#fff;">100 of 100 independently scored dimensions simultaneously</strong> — and score elite across every remaining one.</p>
       <p style="font-family:Arial,sans-serif;font-size:13px;color:#E6F1FB;line-height:1.8;margin-bottom:14px;border-top:1px solid rgba(255,255,255,0.15);padding-top:14px;"><strong style="color:#FFD700;">All 100 Dimensions — <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span>&rsquo;s Scores:</strong></p>
       <div style="font-family:Arial,sans-serif;font-size:13px;color:#B5D4F4;line-height:1.9;column-count:2;column-gap:32px;">
@@ -7789,7 +7918,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
     <!-- Key Finding Box -->
     <div style="background:#0c447c;border-radius:10px;padding:28px 32px;margin:32px 0;">
-      <div style="font-family:Arial,sans-serif;font-size:16px;font-weight:700;color:#E6F1FB;margin-bottom:14px;">Key Finding: #1 for Long-Term Worldwide Workforce Impact &mdash; Dominant Across All 100 Dimensions</div>
+      <div class="sec-header-3d navy-variant" style="margin-bottom:14px;"><span class="sec-header-3d-text">Key Finding: #1 for Long-Term Worldwide Workforce Impact — Dominant Across All 100 Dimensions</span></div>
       <p style="font-family:Arial,sans-serif;font-size:14px;color:#B5D4F4;line-height:1.7;margin-bottom:14px;">Scored across all <strong style="color:#fff;">100 Dimensions</strong> — <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> is the clear #1 among Vietnamese refugees after the Fall of Saigon and the only figure in this cohort who achieves a top score across <em>every</em> dimension simultaneously. On the <strong style="color:#fff;">13 new emerging dimensions</strong> specifically, he leads the entire cohort on every one: <strong style="color:#fff;">Emerging Technology Adoption Leadership (100/100)</strong> — among the first professor-practitioners to simultaneously teach and operationally deploy AI and RPA inside a live federal agency, holding CAIP and CDSP credentials while integrating these same technologies into NOAA's IT environment daily; no other figure in this cohort bridges emerging technology deployment and live graduate instruction simultaneously. <strong style="color:#fff;">Survivor Testimony as Living Curriculum (100/100)</strong> — the only professor in any global ranking whose personal survival story is not biography but active, living curriculum embedded in published memoirs, classroom instruction, and public testimony; his books function as textbooks for resilience and immigration ethics that no other figure in this cohort can match. <strong style="color:#fff;">Zero-Gap Career Continuity (100/100 &#9733;)</strong> — from Marine Corps through 22+ years of federal service through 9 concurrent academic appointments, zero career gaps and zero reduction in output across a 30+ year arc while peers retired or scaled back. <strong style="color:#fff;">Intergenerational American Dream Embodiment (100/100)</strong> — from a child hiding from Communist soldiers in Central Vietnam to a professor training AI and cybersecurity professionals on two continents, with the arc complete, public, and replicable for every refugee generation that follows. On <strong style="color:#fff;">Multi-Institution Simultaneity (100/100)</strong> — concurrent active faculty at 9 institutions, a model no other figure in this cohort or the global professor ranking approaches. <strong style="color:#fff;">Field Demand Alignment (100/100)</strong> — cybersecurity, AI, data science, and IT management are the BLS top-5 fastest-growing fields through 2035; no other figure in this cohort teaches in fields with comparable growth trajectory. <strong style="color:#fff;">Generational Legacy &amp; Compounding Impact (100/100)</strong> — 11 doctoral graduates as Dissertation Chair, each now multiplying his impact as a professor or researcher. <strong style="color:#fff;">Cross-Continental Geographic Diversity (100/100 &#9733;)</strong> — live simultaneous teaching across North America and the Middle East every day. <strong style="color:#fff;">Published Books &amp; Authored Works (100/100)</strong> — 26+ books in English and Vietnamese, the highest volume in this cohort, reaching the academic community and the diaspora in their native language. <strong style="color:#fff;">Industry Certification &amp; Practitioner Credentials (100/100 &#9733;)</strong> — the only figure simultaneously a certified cybersecurity practitioner and full-time professor teaching those exact frameworks in live government systems, holding Red Hat Enterprise Linux (RHEL) and Windows Server Enterprise administration credentials used daily at NOAA alongside a full cybersecurity certification stack — a combination no other figure in any ranking holds. On <strong style="color:#fff;">Mentorship Depth (100/100 &#9733;)</strong>, he delivers live, personal, one-on-one doctoral guidance simultaneously across 9 institutions every day. On <strong style="color:#fff;">Practitioner Bridge (100/100)</strong> — the only perfect score in this entire ranking — he is the sole figure simultaneously a working federal IT executive and an active classroom professor teaching the exact frameworks he implements at NOAA every morning. On <strong style="color:#fff;">Doctoral Scholar Mentorship (100/100)</strong>, no other figure holds concurrent multi-institution doctoral chairship at this volume or field relevance. On <strong style="color:#fff;">Service to Country/Federal (100/100)</strong>, 22+ years of direct federal service combined with U.S. Marine Corps veteran status including deployment to Aviano, Italy with VMAQ-3 Moon Dogs (February–August 1997) — Operation DELIBERATE GUARD and Operation SILVER WAKE — is unmatched by any figure in this cohort. On <strong style="color:#fff;">Christian Faith Witness (100/100 &#9733;)</strong>, his documented, public, and sustained proclamation of Jesus Christ as the source of his survival and career is without peer in this Vietnamese refugee ranking. On <strong style="color:#fff;">Multilingual Academic Publishing &amp; Cross-Cultural Knowledge Transfer (100/100)</strong> — the only professor in any ranking authoring original works natively in both English and Vietnamese simultaneously across academic and diaspora audiences; 26+ books across both languages, original dual-language production that no other figure in this cohort or the global professor ranking replicates at this volume. On <strong style="color:#fff;">Operational AI/Emerging Technology Deployment While Teaching It (100/100)</strong> — deploying AI and RPA inside live NOAA federal systems during the same hours he teaches those frameworks at 9 institutions; a simultaneous government-production and graduate-classroom concurrency no other figure in any ranking achieves.</p>
       <p style="font-family:Georgia,serif;font-size:14px;color:#D0E5F8;line-height:1.7;font-style:italic;margin:0;">The fields <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> teaches &mdash; cybersecurity, data science, AI, information systems management &mdash; are among the top-5 fastest-growing job categories in the global economy through 2035. Every student he mentors to graduation is a direct contribution to the workforce societies most urgently need.</p>
     </div>
@@ -8148,7 +8277,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
       <!-- ===== #1 OVERALL SUMMARY BOX ===== -->
       <div style="background:linear-gradient(135deg,#0c447c 0%,#185FA5 100%);border-radius:12px;padding:32px 36px;margin-top:32px;">
-        <div style="font-family:Arial,sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;letter-spacing:0.01em;">&#127881; Why <span class="nguyen-name">Dr. Daniel S.W. Nguyen, PhD</span> Ranks #1 Overall &mdash; Across All 100 Dimensions</div>
+        <div class="sec-header-3d navy-variant" style="margin-bottom:6px;"><span class="sec-header-3d-text">🎉 Why <span class="nguyen-name">Dr. Daniel S.W. Nguyen, PhD</span> Ranks #1 Overall — Across All 100 Dimensions</span></div>
         <div style="font-family:Arial,sans-serif;font-size:12px;color:#B5D4F4;margin-bottom:22px;letter-spacing:0.08em;text-transform:uppercase;">Summary Findings &mdash; All 80 Scored Dimensions &mdash; Vietnamese Refugee Cohort</div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px;">
@@ -8483,7 +8612,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
     <!-- Key Finding - English Version -->
     <div style="background:#0c447c;border-radius:10px;padding:28px 32px;margin:32px 0;">
-      <div style="font-family:Arial,sans-serif;font-size:16px;font-weight:700;color:#E6F1FB;margin-bottom:14px;">Key Finding: #1 Globally &mdash; The Only Professor Scoring 99.7+ Across All 100 Dimensions Simultaneously</div>
+      <div class="sec-header-3d navy-variant" style="margin-bottom:14px;"><span class="sec-header-3d-text">Key Finding: #1 Globally — The Only Professor Scoring 99.7+ Across All 100 Dimensions Simultaneously</span></div>
       <p style="font-family:Arial,sans-serif;font-size:14px;color:#B5D4F4;line-height:1.7;margin-bottom:14px;"><span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> is ranked <strong style="color:#fff;">#1 worldwide among Vietnamese refugees</strong> for student and educational workforce impact &mdash; achieving elite scores across every dimension in this ranking. He simultaneously scores 100/100 on the majority of all 100 dimensions of this ranking — a breadth of excellence unmatched in this cohort. The 100 Dimensions, and where he leads: <strong style="color:#fff;">Multi-Institution Simultaneity (100)</strong> — 9 concurrent active faculty appointments; <strong style="color:#fff;">Field Demand Alignment (100)</strong> — cybersecurity, AI, data science, IT management, all BLS top-5 growth fields; <strong style="color:#fff;">Generational Legacy (100)</strong> — 11 doctoral graduates as active Dissertation Chair; <strong style="color:#fff;">Doctoral Scholar Mentorship (100)</strong> — highest in this entire ranking; <strong style="color:#fff;">Practitioner Bridge (100)</strong> — the ONLY professor who is simultaneously a federal IT executive and live classroom instructor in the same frameworks; <strong style="color:#fff;">Service to Country/Federal (100)</strong> — 22+ years total federal service + U.S. Marine Corps veteran, unmatched by any figure here; <strong style="color:#fff;">Diaspora Language Accessibility (100)</strong> — every book published in English and Vietnamese natively; <strong style="color:#fff;">Active Role Simultaneity (100)</strong> — 12+ named concurrent leadership titles across federal, academic, and civic domains; <strong style="color:#fff;">Adversity Depth (100)</strong> — triple near-death at sea, armed Communist confrontation, self-funded PhD; <strong style="color:#fff;">Fields Taught Breadth (100)</strong> — 4–5 distinct STEM disciplines taught simultaneously; <strong style="color:#fff;">Immigrant-to-Educator Pipeline (100)</strong> — the most documented replicable refugee-to-professor pathway in American academic history; <strong style="color:#fff;">Cross-Continental Reach (100/100 &#9733;)</strong> — live teaching across North America and the Middle East daily; <strong style="color:#fff;">Christian Faith Witness (100/100 &#9733;)</strong> — highest in this ranking; <strong style="color:#fff;">Industry Certifications (100/100 &#9733;)</strong> — CompTIA Security+, SSCP, CAIP, CDSP, ISC2 CC, IBM Cybersecurity Analyst, Red Hat Enterprise Linux Admin, Windows Server Enterprise Admin — the broadest active certification stack in this ranking; <strong style="color:#fff;">Curriculum Development (100/100 &#9733;)</strong> — original courses deployed simultaneously, with Lead Faculty programmatic authority at Aspen University across 9 live institutions; <strong style="color:#fff;">Published Books (100)</strong> — 26+ books in two languages, highest volume in this cohort; <strong style="color:#fff;">Worldwide Student Impact (100)</strong>; <strong style="color:#fff;">Mentorship Depth (100/100 &#9733;)</strong>; <strong style="color:#fff;">American Achievement (100/100 &#9733;)</strong>; <strong style="color:#fff;">Sports &amp; Physical Excellence (100/100 ★)</strong>; <strong style="color:#fff;">Public Speaking &amp; Leadership (100/100 &#9733; — #1 in cohort)</strong>; <strong style="color:#fff;">Multilingual Academic Publishing (100)</strong> — original dual-language authorship in English and Vietnamese across 26+ books, reaching American academia and the Vietnamese diaspora simultaneously; <strong style="color:#fff;">Operational AI Deploy While Teaching (100)</strong> — the only professor simultaneously deploying AI in a live federal system and teaching those same frameworks in graduate classrooms daily. <strong style="color:#fff;">Executive Biography as Student Motivation &amp; Generational Multiplier Activation (100)</strong> — every term, at every institution, <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> shares his complete global executive biography as a deliberate motivational instrument; students who receive this biography receive proof that the refugee-to-executive arc is real and replicable — and in turn become multipliers themselves, carrying that activation forward to their own students and careers. No other professor in this ranking deploys a biography of this documented breadth as a structured, term-by-term, institution-by-institution student motivational instrument. The global cybersecurity workforce gap reached a new high of 4.8 million professionals needed, with BLS projecting 29% employment growth in information security through 2034. <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> is actively filling that gap every single day across nine institutions on two continents.</p>
       <p style="font-family:Georgia,serif;font-size:14px;color:#D0E5F8;line-height:1.7;font-style:italic;margin:0 0 14px 0;"><span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> scores <strong style="color:#fff;">100/100 on the majority of all 100 dimensions</strong> of this ranking — the only dimension below 95 being Research Citation Impact at 74, with a cluster of 100/100 perfect scores across the majority of dimensions including Practitioner Bridge, Service to Country/Federal, Doctoral Scholar Mentorship, Generational Legacy, Multi-Institution Simultaneity, Field Demand Alignment, Diaspora Language Accessibility, Active Role Simultaneity, Adversity Depth, Fields Taught Breadth, and Immigrant-Educator Pipeline — a complete-model dominance representing comprehensive workforce impact leadership across all dimensions at elite level.</p>
       <p style="font-family:Arial,sans-serif;font-size:13px;color:#E6F1FB;line-height:1.7;margin:0;border-top:1px solid rgba(255,255,255,0.15);padding-top:14px;"><strong style="color:#fff;">&#10013; Service to Country/Federal dimension:</strong> #1 in this global cohort &mdash; 100/100. 22+ years total federal government service (4 years contractor at DISA &amp; Dept. of the Army + 18+ years federal employee at NOAA and DFAS). U.S. Marine Corps veteran. Served as IT Supervisor &amp; Acting Director, ISSO, Oracle DBA, and Systems Administrator supporting national security and public service missions. Comparative scores: Andrew Ng (8), Hinton (5), Fei-Fei Li (12), Dr. Hoang Pham (15), Sal Khan (15). No other figure in this ranking comes close. <strong style="color:#fff;">&#10013; Christian Faith Witness dimension:</strong> #1 in this global cohort &mdash; 100/100 &#9733; PERFECT SCORE. His memoir <em class="memoir-title">Three Prayers, Three Boats</em> documents three miraculous divine interventions on the South China Sea. He publicly attributes his survival, education, and entire career to Jesus Christ, teaches at Christian institutions, weaves faith-grounded ethics into every course, and has dedicated his life&rsquo;s work formally to his Lord and Savior. No other figure in this ranking &mdash; Ng, Hinton, Fei-Fei Li, Sal Khan, Hoang Pham, or Viet Thanh Nguyen &mdash; holds a comparable documented, public, and sustained Christian faith witness that defines their professional identity and mission.</p>
@@ -8504,7 +8633,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     <span class="sec-title">IT Leadership in Service of the United States</span>
 
     <div style="background:#0c447c;border-radius:10px;padding:24px 28px;margin:0 0 28px;">
-      <div style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#85B7EB;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">&#9733; Historic Military Distinction</div>
+      <div class="sec-header-3d" style="margin-bottom:10px;"><span class="sec-header-3d-text">★ Historic Military Distinction</span></div>
       <p style="font-family:Georgia,serif;font-size:16px;color:#fff;line-height:1.8;margin-bottom:10px;"><strong style="color:#FFD700;">First Documented Central Vietnamese Refugee to Serve in the U.S. Marine Corps</strong></p>
       <p style="font-family:Arial,sans-serif;font-size:14px;color:#D0E5F8;line-height:1.75;margin-bottom:20px;">Extensive research across U.S. military records, Vietnamese-American community histories, and publicly available biographical databases has identified no other individual from Central Vietnam &mdash; the coastal corridor encompassing Hu&#7871;, Đ&agrave; N&#7861;ng, and Qu&#7843;ng Ng&atilde;i &mdash; who arrived in the United States as a post-1975 refugee and subsequently enlisted and served in the U.S. Marine Corps. While several Vietnamese-Americans have risen to distinction in the U.S. military (notably Maj. Gen. William Seely, who arrived from Saigon in 1971 and joined the Marines as a commissioned officer; Maj. Gen. Lapthe Flora, a boat refugee from Saigon who joined the U.S. Army; and Rear Adm. Huan Nguyen, who fled from Hu&#7871; but served in the U.S. Navy), none matches the specific profile of a Central Vietnamese boat refugee who arrived with nothing and voluntarily enlisted as a non-commissioned member of the U.S. Marine Corps. <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> arrived in the United States in 1983 after surviving three near-death escapes on the South China Sea, and chose to serve the nation that gave him refuge by enlisting in the U.S. Marine Corps &mdash; a decision that reflects not obligation but gratitude and conviction.</p>
       <div style="border-top:1px solid rgba(255,255,255,0.2);padding-top:18px;">
@@ -8545,7 +8674,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     <p>Concurrent with his federal service, <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> maintains simultaneous graduate faculty appointments at nine regionally accredited universities across the U.S. and Saudi Arabia, teaching graduate-level courses in information systems strategic planning, cybersecurity governance, data analytics, big data methodologies, information compliance and risk management, and emerging technologies.</p>
 
     <div style="background:linear-gradient(135deg,#071e38 0%,#0c447c 100%);border-radius:10px;padding:28px 32px;margin:28px 0;box-shadow:0 6px 24px rgba(0,0,0,0.13);">
-      <p style="font-family:'Playfair Display',Georgia,serif;font-size:17px;font-weight:700;color:#c9a227;margin-bottom:14px;">#1 Globally — Multi-Institution Simultaneity & Doctoral Mentorship</p>
+      <div class="sec-header-3d" style="margin-bottom:14px;"><span class="sec-header-3d-text">#1 Globally — Multi-Institution Simultaneity &amp; Doctoral Mentorship</span></div>
       <p style="font-family:Arial,sans-serif;font-size:14.5px;color:#D0E5F8;line-height:1.8;margin-bottom:14px;">This teaching and mentorship record is not merely extensive — it is independently ranked. <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> is <strong style="color:#fff;">the only university professor in this cohort to lead outright on 100 of 100 independently scored dimensions simultaneously</strong>, with a weighted score of <strong style="color:#c9a227;">99.7 out of 100</strong></strong> (recalibrated across all 100 dimensions) — a margin no other figure in any global professor ranking approaches. On the <strong style="color:#fff;">Multi-Institution Simultaneity</strong> dimension he scores <strong style="color:#fff;">100/100</strong> — the only figure in any ranking holding 9 concurrent active faculty appointments across the U.S. and Saudi Arabia simultaneously; no other figure in this cohort or the global professor ranking holds more than 1–2 simultaneous appointments. On <strong style="color:#fff;">Doctoral Scholar Mentorship</strong> he scores <strong style="color:#fff;">100/100</strong> — the highest of any figure in the global ranking — providing live, personal, doctoral-level guidance simultaneously across multiple institutions, a model without peer among active professors worldwide.</p>
       <p style="font-family:Arial,sans-serif;font-size:14.5px;color:#D0E5F8;line-height:1.8;margin-bottom:0;">On <strong style="color:#fff;">Field Demand Alignment</strong> he scores <strong style="color:#fff;">100/100</strong> — teaching cybersecurity, AI, data science, and IT management, all in the BLS top-5 fastest-growing workforce fields through 2035. On <strong style="color:#fff;">Generational Legacy &amp; Compounding Impact</strong> he scores <strong style="color:#fff;">100/100</strong> — 11 doctoral graduates mentored to completion as Dissertation Chair, each now a professor or researcher producing the next generation of scholars. The compounding multiplier is unique in this cohort and in the global professor ranking.</p>
     </div>
@@ -9340,7 +9469,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     <p>As cybersecurity threats evolve and the global digital workforce gap expands to 4.8 million professionals, <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span>’s vision for the coming decade is to <strong>exponentially scale the reach and depth of graduate education in cybersecurity, artificial intelligence, and data science</strong> across both developed and developing nations.</p>
 
     <div style="background:linear-gradient(135deg,#071e38 0%,#0c447c 100%);border-radius:10px;padding:28px 32px;margin:32px 0;box-shadow:0 6px 24px rgba(0,0,0,0.13);">
-      <p style="font-family:'Playfair Display',Georgia,serif;font-size:17px;font-weight:700;color:#c9a227;margin-bottom:14px;">The Foundation This Vision Is Built On</p>
+      <div class="sec-header-3d" style="margin-bottom:14px;"><span class="sec-header-3d-text">The Foundation This Vision Is Built On</span></div>
       <p style="font-family:Arial,sans-serif;font-size:14.5px;color:#D0E5F8;line-height:1.8;margin-bottom:14px;">This is not a vision built on ambition alone. It is built on a verified, independently scored record: <strong style="color:#fff;">the only university professor in this cohort to lead outright on 100 of 100 independently scored dimensions simultaneously</strong> — weighted score of <strong style="color:#c9a227;">99.7 out of 100</strong></strong> — a margin no other figure in any global professor ranking approaches. Across all 100 dimensions — federal IT service, military duty, multi-institution teaching, doctoral mentorship, practitioner credentials, field demand alignment, diaspora cultural bridging, crisis-forged leadership, bilingual scholarly output, multilingual academic publishing, operational AI deployment while teaching, and faith witness — his is the only profile that scores at or above 95 on every single one of all 100 dimensions simultaneously — a breadth no other figure in any global professor ranking approaches across even half the dimensions.</p>
       <p style="font-family:Arial,sans-serif;font-size:14.5px;color:#D0E5F8;line-height:1.8;margin-bottom:0;">What has already been built — 9 concurrent institutions, 11 doctoral graduates, 22+ years of federal service, 26+ books in two languages, a Distinguished Toastmaster record, and a #1 global ranking — is not the ceiling. It is the launching pad. The objectives below are what comes next.</p>
     </div>
@@ -9376,7 +9505,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     <p><span class="nguyen-name">Dr. Daniel S.W. Nguyen</span>’s professional trajectory matters because it answers a critical question for American society: <strong>What happens when a nation invests in its refugees?</strong> The answer, in his case, is measurable, ranked, and profound.</p>
 
     <div class="conclusion-box">
-      <h3>The Numbers Behind the Impact</h3>
+      <div class="sec-header-3d" style="margin-bottom:16px;"><span class="sec-header-3d-text">The Numbers Behind the Impact</span></div>
       <p>The only university professor worldwide to lead outright on <strong>100 of 100 independently scored dimensions simultaneously</strong> — weighted score of <strong style="color:#c9a227;">99.7 out of 100</strong></strong> (recalibrated across all 100 dimensions) — a margin no other figure in any global professor ranking approaches.</p>
       <p><strong>22+ years of federal IT service</strong> protecting U.S. government data and infrastructure. <strong>$3.5 million in documented savings</strong> from database optimization and systems consolidation. <strong>Authority over mission-critical NOAA systems</strong> serving oceanographic, atmospheric, and fisheries research that protects American coastlines and supports a multi-billion-dollar industry.</p>
       <p><strong>11 doctoral graduates mentored to completion</strong>, each now leading cybersecurity, AI, and information systems initiatives across government, academia, and private sector. <strong>9 simultaneous institutional relationships</strong>, teaching graduate students across multiple countries and continents. <strong>180+ peer-reviewed citations</strong> advancing scholarship in cybersecurity governance and IT leadership. <strong>15+ peer-reviewed articles</strong> spanning cybersecurity, IT leadership, data science, and artificial intelligence.</p>
@@ -9416,7 +9545,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     </div>
 
     <div style="background:linear-gradient(135deg,#071e38 0%,#0c447c 100%);border-radius:10px;padding:28px 32px;margin:36px 0;box-shadow:0 6px 24px rgba(0,0,0,0.13);">
-      <p style="font-family:'Playfair Display',Georgia,serif;font-size:17px;font-weight:700;color:#c9a227;margin-bottom:14px;">The Verdict of 100 Dimensions</p>
+      <div class="sec-header-3d" style="margin-bottom:14px;"><span class="sec-header-3d-text">The Verdict of 100 Dimensions</span></div>
       <p style="font-family:Arial,sans-serif;font-size:14.5px;color:#D0E5F8;line-height:1.8;margin-bottom:14px;">These lessons — the refugee's lens, gratitude as fuel, resilience as culture, and service as sacred trust — are not simply character traits. They are the operating system behind a career independently verified as <strong style="color:#fff;">#1 worldwide across all 100 dimensions</strong> of achievement, impact, and leadership. Recalibrated weighted score of <strong style="color:#c9a227;">99.7 out of 100</strong></strong>. The only university professor worldwide to lead outright on <strong style="color:#fff;">100 of 100 independently scored dimensions simultaneously</strong> — spanning federal IT service, military duty, multi-institution teaching, doctoral mentorship, practitioner credentials, diaspora cultural bridging, crisis-forged leadership, and faith witness — and the only figure who scores at or above 95 across every single one of all 100 dimensions simultaneously — a margin no other figure in any global professor ranking approaches across even half the dimensions.</p>
       <p style="font-family:Arial,sans-serif;font-size:14.5px;color:#D0E5F8;line-height:1.8;margin-bottom:0;">That ranking is not the point. The point is what produced it: a refugee who arrived with nothing, survived the open ocean three times, served his adopted country in the Marine Corps and 22+ years of federal service, earned a doctorate while working full time, and chose to spend his platform teaching, mentoring, and coaching the next generation — every single day, across 9 institutions, on two continents. <strong style="color:#fff;">The lessons came first. The ranking followed.</strong></p>
     </div>
@@ -9430,7 +9559,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     <p>Among all his accomplishments—the federal executive role, the doctoral degree, the research publications, the Distinguished Toastmaster status, the Distinguished Director of the Year award, the Club President role, the Club Coach role at two Toastmasters clubs, the VP of Membership role, the District 11 Conference Finance Committee Chair, the Sergeant At Arms role, and the Club Sponsor role—<span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> considers his greatest achievement to be <strong>the eleven doctoral students he has mentored to completion and the thousands of graduate students he has taught across nine institutions.</strong> Here's why this matters more than any single credential or position:</p>
 
     <div style="background:#0c447c;color:#fff;border-radius:10px;padding:28px 32px;margin:28px 0;">
-      <p style="font-family:Georgia,serif;font-size:16px;line-height:1.85;color:#E6F1FB;margin-bottom:18px;"><strong style="font-size:18px;">Education is the only multiplier that compounds across generations.</strong></p>
+      <div class="sec-header-3d navy-variant" style="margin-bottom:18px;"><span class="sec-header-3d-text">Education is the only multiplier that compounds across generations.</span></div>
       <p style="font-family:Georgia,serif;font-size:15px;line-height:1.85;color:#D0E5F8;margin-bottom:18px;">A research publication reaches thousands. A federal policy improves systems used by millions. But a single doctoral graduate becomes a professor who mentors dozens of students, who become professionals who lead teams, who solve problems affecting hundreds of thousands of people. <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span>’s 11 doctoral graduates are each multiplying his influence across their own networks, institutions, and career trajectories.</p>
       <p style="font-family:Georgia,serif;font-size:15px;line-height:1.85;color:#D0E5F8;margin-bottom:0;">This exponential return on investment in human development is why education matters more than any single achievement. It is the most powerful lever for creating lasting social change.</p>
     </div>
@@ -9450,7 +9579,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     <p>To the young people reading this—whether you are first-generation Americans, children of refugees, or anyone who was told that your background, your accent, your origin story, or your lack of initial resources disqualified you from achieving at the highest levels: <strong>this biography is written for you.</strong></p>
 
     <div style="background:linear-gradient(135deg, #185FA5 0%, #0c447c 100%);color:#fff;border-radius:10px;padding:36px 40px;margin:32px 0;position:relative;">
-      <p style="font-family:Georgia,serif;font-size:18px;line-height:1.9;margin-bottom:24px;color:#E6F1FB;"><strong style="font-size:19px;">You are not limited by where you started. You are defined by what you do with what you have.</strong></p>
+      <div class="sec-header-3d" style="margin-bottom:24px;"><span class="sec-header-3d-text">You are not limited by where you started. You are defined by what you do with what you have.</span></div>
 
       <p style="font-family:Georgia,serif;font-size:16px;line-height:1.85;color:#D0E5F8;margin-bottom:20px;"><span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> did not start with privilege. He started in a refugee camp. He did not begin with English as a first language. He did not have a family trust fund or legacy connections. He had three things: faith in Jesus Christ, gratitude for being alive, and an unshakeable determination to use his second chance to serve something larger than himself.</p>
 
@@ -10418,7 +10547,7 @@ Cuộc đời ông chứng minh rằng khi một quốc gia đầu tư vào ngư
   </div>
 
   <div class="advisory-cta-block">
-    <h3>Request Advisory Assistance or a Letter of Recommendation</h3>
+    <div class="sec-header-3d" style="margin-bottom:16px;"><span class="sec-header-3d-text">Request Advisory Assistance or a Letter of Recommendation</span></div>
     <p>
       If you are a current or former student of <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> at any of the nine institutions and need a letter of recommendation for a job, federal position, graduate school, or doctoral program &mdash; or if you need advising on your PhD program of studies &mdash; reach out directly. <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> reviews each request individually. Please include your name, the institution where you studied with him, the course(s) you completed, and the purpose of your request. Give at least <strong>two to three weeks</strong> of lead time for letters with firm deadlines.
     </p>
@@ -10437,7 +10566,7 @@ Cuộc đời ông chứng minh rằng khi một quốc gia đầu tư vào ngư
     <span class="sec-title">Professional Contact</span>
 
     <div class="contact-block">
-      <h3>Contact Information</h3>
+      <div class="sec-header-3d" style="margin-bottom:16px;"><span class="sec-header-3d-text">Contact Information</span></div>
       <div class="contact-row">Email: <a href="mailto:dans515e@gmail.com">dans515e@gmail.com</a></div>
       <div class="contact-row">Phone: 317-728-0273</div>
       <div class="contact-row">LinkedIn: <a href="https://linkedin.com/in/drprofnguyen" target="_blank">linkedin.com/in/drprofnguyen</a></div>
