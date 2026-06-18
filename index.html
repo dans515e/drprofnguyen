@@ -413,6 +413,460 @@
     width: 0%; z-index: 9999; transition: width .1s linear;
   }
 
+  /* ===== STUDENT QUICK-ACCESS STICKY TAB ===== */
+  #student-tab {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 9000;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    transition: opacity .3s;
+  }
+  .student-tab-handle {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    background: linear-gradient(180deg, #0c447c 0%, #185FA5 100%);
+    color: #f5c842;
+    font-family: var(--font-ui);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 14px 8px;
+    cursor: pointer;
+    border-radius: 8px 0 0 8px;
+    box-shadow: -2px 2px 12px rgba(0,0,0,0.25);
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    outline: none;
+    transition: background .18s;
+  }
+  .student-tab-handle:hover { background: linear-gradient(180deg, #185FA5 0%, #2a7ac4 100%); }
+  .student-tab-drawer {
+    position: absolute;
+    right: 100%;
+    top: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    box-shadow: -4px 4px 20px rgba(0,0,0,0.18);
+    padding: 18px 16px;
+    min-width: 190px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .student-tab-drawer.open { display: flex; }
+  .student-tab-drawer-title {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .std-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    transition: background .15s, color .15s;
+    white-space: nowrap;
+  }
+  .std-link:hover { background: var(--navy); color: #fff; }
+  .std-link.gold { border-color: var(--gold); }
+  .std-link.gold:hover { background: var(--gold); color: #000; }
+
+  /* ===== HERO STUDENT CTA ===== */
+  .hero-student-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1.5px solid rgba(245,200,66,0.6);
+    color: #f5c842;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 10px 22px;
+    border-radius: 24px;
+    text-decoration: none;
+    margin-top: 18px;
+    transition: background .18s, border-color .18s, color .18s;
+    backdrop-filter: blur(4px);
+  }
+  .hero-student-cta:hover {
+    background: rgba(245,200,66,0.18);
+    border-color: #f5c842;
+    color: #fff;
+  }
+
+  /* ===== FAQ ACCORDION ===== */
+  .faq-wrap { margin: 28px 0; }
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+  }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 16px 20px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: background .15s;
+  }
+  .faq-q:hover { background: #f0f7ff; }
+  .faq-q[aria-expanded="true"] { background: #f0f7ff; }
+  .faq-chevron {
+    flex-shrink: 0;
+    font-size: 12px;
+    transition: transform .25s;
+  }
+  .faq-q[aria-expanded="true"] .faq-chevron { transform: rotate(180deg); }
+  .faq-a {
+    display: none;
+    padding: 0 20px 18px;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--text-mid);
+    border-top: 1px solid var(--border);
+  }
+  .faq-a.open { display: block; }
+
+  /* ===== COPY EMAIL BUTTON ===== */
+  .copy-email-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 11.5px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.10);
+    color: rgba(255,255,255,0.80);
+    border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background .15s, color .15s;
+  }
+  .copy-email-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+  .copy-email-btn.copied { background: #3B6D11; color: #fff; border-color: #3B6D11; }
+
+  /* ===== INTERACTIVE PhD CHECKLIST ===== */
+  .phd-checklist-widget {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 24px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .phd-checklist-widget h4 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .phd-checklist-widget .pcw-sub {
+    font-family: var(--font-ui);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    letter-spacing: 0.02em;
+  }
+  .pcw-phase { margin-bottom: 16px; }
+  .pcw-phase-label {
+    font-family: var(--font-ui);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy-mid);
+    margin-bottom: 8px;
+  }
+  .pcw-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0ede8;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pcw-item:last-child { border-bottom: none; }
+  .pcw-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--navy-mid);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .15s, border-color .15s;
+    font-size: 11px;
+    color: transparent;
+  }
+  .pcw-item.done .pcw-box {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+  }
+  .pcw-item.done .pcw-text { text-decoration: line-through; color: var(--text-muted); }
+  .pcw-text {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+  .pcw-progress-wrap { margin-top: 16px; }
+  .pcw-progress-bar-track {
+    height: 6px; background: #e8e8e4; border-radius: 3px; overflow: hidden;
+  }
+  .pcw-progress-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--navy), var(--gold));
+    border-radius: 3px; width: 0%; transition: width .35s ease;
+  }
+  .pcw-progress-label {
+    font-family: var(--font-ui); font-size: 11px; color: var(--text-muted);
+    margin-top: 5px;
+  }
+
+  /* ===== LEADERSHIP MULTIPLIER PANEL ===== */
+  #leadership-multiplier {
+    position: fixed;
+    top: 56px; /* sits just below the sticky nav bar */
+    left: 0;
+    z-index: 190;
+    width: 188px;
+    background: linear-gradient(170deg, rgba(6,18,36,0.97) 0%, rgba(10,30,60,0.96) 100%);
+    border-right: 1px solid rgba(201,162,39,0.18);
+    border-bottom: 1px solid rgba(201,162,39,0.18);
+    border-radius: 0 0 12px 0;
+    padding: 10px 12px 12px;
+    box-shadow: 4px 4px 24px rgba(0,0,0,0.35);
+    overflow: hidden;
+    transform-origin: top left;
+    transition: opacity .3s, transform .3s;
+  }
+  #leadership-multiplier.lm-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-8px);
+  }
+  .lm-eyebrow {
+    font-family: var(--font-ui);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(201,162,39,0.7);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .lm-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 1px;
+    background: rgba(201,162,39,0.5);
+    flex-shrink: 0;
+  }
+  /* The SVG tree canvas */
+  #lm-svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  /* Node circles */
+  .lm-node-root {
+    fill: #c9a227;
+    filter: drop-shadow(0 0 4px rgba(201,162,39,0.6));
+  }
+  .lm-node-grad {
+    fill: #185FA5;
+    filter: drop-shadow(0 0 3px rgba(24,95,165,0.5));
+  }
+  .lm-node-student {
+    fill: rgba(59,109,17,0.8);
+    filter: drop-shadow(0 0 2px rgba(59,109,17,0.5));
+  }
+  .lm-node-org {
+    fill: rgba(100,90,170,0.7);
+  }
+  /* Connector lines */
+  .lm-line {
+    stroke: rgba(201,162,39,0.25);
+    stroke-width: 0.8;
+    fill: none;
+    stroke-dasharray: 3 3;
+  }
+  .lm-line-grad {
+    stroke: rgba(24,95,165,0.35);
+    stroke-width: 0.7;
+    fill: none;
+    stroke-dasharray: 2 3;
+  }
+  /* Pulse animation on root node */
+  .lm-pulse-ring {
+    fill: none;
+    stroke: rgba(201,162,39,0.4);
+    stroke-width: 1;
+    animation: lm-pulse 2.4s ease-out infinite;
+    transform-origin: 82px 14px;
+  }
+  .lm-pulse-ring-2 {
+    animation-delay: 0.8s;
+  }
+  .lm-pulse-ring-3 {
+    animation-delay: 1.6s;
+  }
+  @keyframes lm-pulse {
+    0%   { r: 7px; opacity: 0.7; }
+    100% { r: 22px; opacity: 0; }
+  }
+  /* Cascading signal dot traveling down branches */
+  .lm-signal {
+    fill: #f5c842;
+    animation: lm-signal-drop 3s ease-in infinite;
+    opacity: 0;
+  }
+  @keyframes lm-signal-drop {
+    0%   { opacity: 0; offset-distance: 0%; }
+    10%  { opacity: 0.9; }
+    85%  { opacity: 0.5; }
+    100% { opacity: 0; offset-distance: 100%; }
+  }
+  /* Labels */
+  .lm-label-root {
+    font-family: var(--font-ui);
+    font-size: 7px;
+    font-weight: 800;
+    fill: #f5c842;
+    letter-spacing: 0.04em;
+  }
+  .lm-label-tier {
+    font-family: var(--font-ui);
+    font-size: 6.5px;
+    font-weight: 700;
+    fill: rgba(200,215,240,0.75);
+  }
+  .lm-label-count {
+    font-family: var(--font-ui);
+    font-size: 7.5px;
+    font-weight: 900;
+    fill: rgba(255,255,255,0.55);
+  }
+  /* Counter strip at bottom */
+  .lm-counter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(201,162,39,0.12);
+  }
+  .lm-counter-item {
+    text-align: center;
+    flex: 1;
+  }
+  .lm-counter-num {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 900;
+    color: #f5c842;
+    line-height: 1;
+    display: block;
+  }
+  .lm-counter-num.blue  { color: #64aaee; }
+  .lm-counter-num.green { color: #7ec855; }
+  .lm-counter-num.purple { color: #a99ce8; }
+  .lm-counter-label {
+    font-family: var(--font-ui);
+    font-size: 6px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(200,215,240,0.45);
+    display: block;
+    margin-top: 2px;
+  }
+  /* Close / collapse toggle */
+  #lm-toggle {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    z-index: 191;
+    width: 16px;
+    height: 52px;
+    background: rgba(12,68,124,0.85);
+    border: none;
+    border-right: 1px solid rgba(201,162,39,0.2);
+    border-bottom: 1px solid rgba(201,162,39,0.2);
+    border-radius: 0 0 6px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    font-family: var(--font-ui);
+    font-size: 7px;
+    font-weight: 700;
+    color: rgba(201,162,39,0.6);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background .18s, color .18s;
+    display: none; /* shown by JS after mount */
+  }
+  #lm-toggle:hover { background: rgba(12,68,124,1); color: #f5c842; }
+  @media (max-width: 860px) {
+    #leadership-multiplier { display: none; }
+    #lm-toggle { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-pulse-ring, .lm-signal { animation: none !important; opacity: 0.4; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
   /* ===== NAV ===== */
   /* ===== ENHANCED NAV ===== */
   #main-nav {
@@ -4548,7 +5002,154 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
 <div id="progress-bar"></div>
 <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top" aria-label="Back to top">↑</button>
-<!-- ── TOP ACHIEVEMENT BANNER ── -->
+
+<!-- ===== STUDENT QUICK-ACCESS STICKY TAB ===== -->
+<div id="student-tab" aria-label="Student quick access">
+  <button class="student-tab-handle" id="std-tab-toggle" aria-expanded="false" aria-controls="std-tab-drawer" title="Student resources">
+    🎓 Students
+  </button>
+  <div class="student-tab-drawer" id="std-tab-drawer" role="menu">
+    <div class="student-tab-drawer-title">Quick Access</div>
+    <a class="std-link gold" href="#lor-request" role="menuitem">✉️ Request a Letter</a>
+    <a class="std-link" href="#phd-advising" id="std-phd-link" role="menuitem">📚 PhD Advising</a>
+    <a class="std-link" href="#message" role="menuitem">💡 Career Lessons</a>
+    <a class="std-link" href="#doctoral-students" role="menuitem">🎓 11 Graduates</a>
+  </div>
+</div>
+<!-- ===== LEADERSHIP MULTIPLIER PANEL ===== -->
+<div id="leadership-multiplier" role="complementary" aria-label="Leadership multiplication chain">
+  <div class="lm-eyebrow">Leadership multiplier</div>
+  <svg id="lm-svg" viewBox="0 0 164 108" xmlns="http://www.w3.org/2000/svg">
+    <!-- Pulse rings from root -->
+    <circle class="lm-pulse-ring"            cx="82" cy="14" r="7"/>
+    <circle class="lm-pulse-ring lm-pulse-ring-2" cx="82" cy="14" r="7"/>
+    <circle class="lm-pulse-ring lm-pulse-ring-3" cx="82" cy="14" r="7"/>
+
+    <!-- ROOT → TIER 1 connector lines (root at 82,14) -->
+    <!-- 11 graduates spread at y=44, x from 12 to 152 in steps of 14 -->
+    <line class="lm-line" x1="82" y1="20" x2="12"  y2="40"/>
+    <line class="lm-line" x1="82" y1="20" x2="26"  y2="40"/>
+    <line class="lm-line" x1="82" y1="20" x2="40"  y2="40"/>
+    <line class="lm-line" x1="82" y1="20" x2="54"  y2="40"/>
+    <line class="lm-line" x1="82" y1="20" x2="68"  y2="40"/>
+    <line class="lm-line" x1="82" y1="20" x2="82"  y2="40"/>
+    <line class="lm-line" x1="82" y1="20" x2="96"  y2="40"/>
+    <line class="lm-line" x1="82" y1="20" x2="110" y2="40"/>
+    <line class="lm-line" x1="82" y1="20" x2="124" y2="40"/>
+    <line class="lm-line" x1="82" y1="20" x2="138" y2="40"/>
+    <line class="lm-line" x1="82" y1="20" x2="152" y2="40"/>
+
+    <!-- TIER 1 → TIER 2 connectors (sample 6 of 11 for clarity) -->
+    <!-- grad at x=12 → 2 students -->
+    <line class="lm-line-grad" x1="12" y1="48" x2="6"  y2="68"/>
+    <line class="lm-line-grad" x1="12" y1="48" x2="18" y2="68"/>
+    <!-- grad at x=40 → 2 students -->
+    <line class="lm-line-grad" x1="40" y1="48" x2="34" y2="68"/>
+    <line class="lm-line-grad" x1="40" y1="48" x2="46" y2="68"/>
+    <!-- grad at x=68 → 2 students -->
+    <line class="lm-line-grad" x1="68" y1="48" x2="62" y2="68"/>
+    <line class="lm-line-grad" x1="68" y1="48" x2="74" y2="68"/>
+    <!-- grad at x=96 → 2 students -->
+    <line class="lm-line-grad" x1="96" y1="48" x2="90" y2="68"/>
+    <line class="lm-line-grad" x1="96" y1="48" x2="102" y2="68"/>
+    <!-- grad at x=124 → 2 students -->
+    <line class="lm-line-grad" x1="124" y1="48" x2="118" y2="68"/>
+    <line class="lm-line-grad" x1="124" y1="48" x2="130" y2="68"/>
+    <!-- grad at x=152 → 2 students -->
+    <line class="lm-line-grad" x1="152" y1="48" x2="146" y2="68"/>
+    <line class="lm-line-grad" x1="152" y1="48" x2="158" y2="68"/>
+
+    <!-- TIER 2 → TIER 3 (org dots, sparse) -->
+    <line class="lm-line-grad" x1="6"   y1="74" x2="6"   y2="89" stroke="rgba(100,90,170,0.3)"/>
+    <line class="lm-line-grad" x1="18"  y1="74" x2="18"  y2="89" stroke="rgba(100,90,170,0.3)"/>
+    <line class="lm-line-grad" x1="34"  y1="74" x2="34"  y2="89" stroke="rgba(100,90,170,0.3)"/>
+    <line class="lm-line-grad" x1="46"  y1="74" x2="46"  y2="89" stroke="rgba(100,90,170,0.3)"/>
+    <line class="lm-line-grad" x1="62"  y1="74" x2="62"  y2="89" stroke="rgba(100,90,170,0.3)"/>
+    <line class="lm-line-grad" x1="74"  y1="74" x2="74"  y2="89" stroke="rgba(100,90,170,0.3)"/>
+    <line class="lm-line-grad" x1="90"  y1="74" x2="90"  y2="89" stroke="rgba(100,90,170,0.3)"/>
+    <line class="lm-line-grad" x1="102" y1="74" x2="102" y2="89" stroke="rgba(100,90,170,0.3)"/>
+    <line class="lm-line-grad" x1="118" y1="74" x2="118" y2="89" stroke="rgba(100,90,170,0.3)"/>
+    <line class="lm-line-grad" x1="130" y1="74" x2="130" y2="89" stroke="rgba(100,90,170,0.3)"/>
+    <line class="lm-line-grad" x1="146" y1="74" x2="146" y2="89" stroke="rgba(100,90,170,0.3)"/>
+    <line class="lm-line-grad" x1="158" y1="74" x2="158" y2="89" stroke="rgba(100,90,170,0.3)"/>
+
+    <!-- ROOT node -->
+    <circle class="lm-node-root" cx="82" cy="14" r="6"/>
+    <text class="lm-label-root" x="82" y="16.5" text-anchor="middle">DN</text>
+
+    <!-- TIER 1: 11 doctoral graduates -->
+    <circle class="lm-node-grad" cx="12"  cy="44" r="4"/>
+    <circle class="lm-node-grad" cx="26"  cy="44" r="4"/>
+    <circle class="lm-node-grad" cx="40"  cy="44" r="4"/>
+    <circle class="lm-node-grad" cx="54"  cy="44" r="4"/>
+    <circle class="lm-node-grad" cx="68"  cy="44" r="4"/>
+    <circle class="lm-node-grad" cx="82"  cy="44" r="4"/>
+    <circle class="lm-node-grad" cx="96"  cy="44" r="4"/>
+    <circle class="lm-node-grad" cx="110" cy="44" r="4"/>
+    <circle class="lm-node-grad" cx="124" cy="44" r="4"/>
+    <circle class="lm-node-grad" cx="138" cy="44" r="4"/>
+    <circle class="lm-node-grad" cx="152" cy="44" r="4"/>
+
+    <!-- TIER 2: student dots (12 visible) -->
+    <circle class="lm-node-student" cx="6"   cy="72" r="3"/>
+    <circle class="lm-node-student" cx="18"  cy="72" r="3"/>
+    <circle class="lm-node-student" cx="34"  cy="72" r="3"/>
+    <circle class="lm-node-student" cx="46"  cy="72" r="3"/>
+    <circle class="lm-node-student" cx="62"  cy="72" r="3"/>
+    <circle class="lm-node-student" cx="74"  cy="72" r="3"/>
+    <circle class="lm-node-student" cx="90"  cy="72" r="3"/>
+    <circle class="lm-node-student" cx="102" cy="72" r="3"/>
+    <circle class="lm-node-student" cx="118" cy="72" r="3"/>
+    <circle class="lm-node-student" cx="130" cy="72" r="3"/>
+    <circle class="lm-node-student" cx="146" cy="72" r="3"/>
+    <circle class="lm-node-student" cx="158" cy="72" r="3"/>
+
+    <!-- TIER 3: org dots -->
+    <circle class="lm-node-org" cx="6"   cy="93" r="2"/>
+    <circle class="lm-node-org" cx="18"  cy="93" r="2"/>
+    <circle class="lm-node-org" cx="34"  cy="93" r="2"/>
+    <circle class="lm-node-org" cx="46"  cy="93" r="2"/>
+    <circle class="lm-node-org" cx="62"  cy="93" r="2"/>
+    <circle class="lm-node-org" cx="74"  cy="93" r="2"/>
+    <circle class="lm-node-org" cx="90"  cy="93" r="2"/>
+    <circle class="lm-node-org" cx="102" cy="93" r="2"/>
+    <circle class="lm-node-org" cx="118" cy="93" r="2"/>
+    <circle class="lm-node-org" cx="130" cy="93" r="2"/>
+    <circle class="lm-node-org" cx="146" cy="93" r="2"/>
+    <circle class="lm-node-org" cx="158" cy="93" r="2"/>
+
+    <!-- Traveling signal dots (CSS path-based animation on JS-injected paths) -->
+    <!-- animated via JS below -->
+
+    <!-- Tier labels (right side) -->
+    <text class="lm-label-tier" x="164" y="16"  text-anchor="end">Leader</text>
+    <text class="lm-label-tier" x="164" y="46"  text-anchor="end">Doctoral</text>
+    <text class="lm-label-tier" x="164" y="74"  text-anchor="end">Graduates</text>
+    <text class="lm-label-tier" x="164" y="96"  text-anchor="end">Orgs</text>
+  </svg>
+
+  <!-- Counter strip -->
+  <div class="lm-counter-row">
+    <div class="lm-counter-item">
+      <span class="lm-counter-num">1</span>
+      <span class="lm-counter-label">Leader</span>
+    </div>
+    <div class="lm-counter-item">
+      <span class="lm-counter-num blue">11</span>
+      <span class="lm-counter-label">Doctorates</span>
+    </div>
+    <div class="lm-counter-item">
+      <span class="lm-counter-num green" id="lm-students-count">—</span>
+      <span class="lm-counter-label">Students</span>
+    </div>
+    <div class="lm-counter-item">
+      <span class="lm-counter-num purple">∞</span>
+      <span class="lm-counter-label">Impact</span>
+    </div>
+  </div>
+</div>
+<!-- toggle sliver (shown when panel collapses) -->
+<button id="lm-toggle" aria-label="Show leadership multiplier panel" title="Show leadership impact panel" onclick="lmToggle()">◂</button>
 <div id="top-achievement-banner">
   <span class="tab-chip">🥇 #1 Globally</span>
   <span class="tab-chip-label">Multi-Institution Simultaneity &amp; Doctoral Mentorship</span>
@@ -4643,6 +5244,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
       <div class="nav-brand-text">Dr. Daniel S.W. Nguyen <span>#1 Worldwide · 100 Dimensions</span></div>
     </a>
     <div class="nav-links" id="nav-links">
+      <a href="#student-advisory" style="color:#f5c842;border-bottom-color:#f5c842;background:rgba(245,200,66,0.08);" title="Students: request a letter or PhD advising"><span class="nav-icon">🎓</span> Students Start Here</a>
       <a href="#summary"><span class="nav-icon">👤</span> Profile <span class="nav-badge">#1</span></a>
       <a href="#origin"><span class="nav-icon">🌊</span> Origin</a>
       <a href="#top-three"><span class="nav-icon">🏆</span> Top Four</a>
@@ -4673,6 +5275,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
   </div>
   <!-- mobile dropdown -->
   <div class="nav-mobile-menu" id="nav-mobile-menu">
+    <a href="#student-advisory" style="color:#f5c842;font-weight:800;"><span class="nav-icon">🎓</span> Students Start Here →</a>
     <a href="#summary"><span class="nav-icon">👤</span> Profile <span class="nav-badge">#1</span></a>
     <a href="#origin"><span class="nav-icon">🌊</span> Origin</a>
     <a href="#top-three"><span class="nav-icon">🏆</span> Top Four</a>
@@ -4885,6 +5488,10 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
         <div class="hero-impact-num" data-count="1">#1</div>
         <div class="hero-impact-label">World Academic<br>Ranking</div>
       </div>
+    </div>
+    <!-- Student shortcut -->
+    <div style="text-align:center;margin:10px 0 4px;">
+      <a href="#student-advisory" class="hero-student-cta">🎓 Current or Former Student? Start Here →</a>
     </div>
     <div class="hero-sub-pills">
       <div class="hero-sub-pills-track">
@@ -9196,7 +9803,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
     </div>
   </section>
 
-    <section class="section" id="doctoral-students">
+    <section class="section" id="doctoral-students" style="scroll-margin-top:70px;">
     <p class="sec-label">Doctoral mentorship legacy</p>
     <span class="sec-title">Doctoral Students &mdash; Dissertation Chair &amp; Mentor</span>
 
@@ -9572,7 +10179,7 @@ em.memoir-title{animation:quoteBreath 5s ease-in-out infinite;}
 
   </section>
 
-  <section class="section" id="message">
+  <section class="section" id="message" style="scroll-margin-top:70px;">
     <p class="sec-label">Personal address</p>
     <span class="sec-title">A Message to the Next Generation — Your Potential is Real</span>
 
@@ -10470,7 +11077,7 @@ Cuộc đời ông chứng minh rằng khi một quốc gia đầu tư vào ngư
   </p>
 
   <div class="advisory-panels">
-    <div class="advisory-panel lor">
+    <div class="advisory-panel lor" id="lor-request" style="scroll-margin-top:80px;">
       <span class="advisory-panel-icon">&#128196;</span>
       <h3>Letters of Recommendation</h3>
       <p><span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> writes letters for former students seeking employment, federal positions, graduate school admissions, and professional certifications. Each letter is individually written &mdash; never templated &mdash; drawing on documented knowledge of the student's performance, character, and trajectory.</p>
@@ -10484,7 +11091,7 @@ Cuộc đời ông chứng minh rằng khi một quốc gia đầu tư vào ngư
         <li>Industry roles in cybersecurity, AI, IT management &amp; data science</li>
       </ul>
     </div>
-    <div class="advisory-panel phd">
+    <div class="advisory-panel phd" id="phd-advising" style="scroll-margin-top:80px;">
       <span class="advisory-panel-icon">&#127891;</span>
       <h3>PhD Program of Studies Advising</h3>
       <p>As a dissertation chair who has guided eleven doctoral graduates through completion, <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> provides hands-on advising to current PhD students navigating topic selection, committee formation, IRB processes, residency requirements, and the dissertation writing journey itself.</p>
@@ -10554,6 +11161,106 @@ Cuộc đời ông chứng minh rằng khi một quốc gia đầu tư vào ngư
     <div class="advisory-cta-btns">
       <a href="mailto:dans515e@gmail.com?subject=Letter%20of%20Recommendation%20Request&body=Dr.%20Nguyen%2C%0A%0AMy%20name%20is%20[Your%20Name].%20I%20was%20your%20student%20at%20[Institution]%20in%20[Course%2FYear].%0A%0AI%20am%20requesting%20a%20letter%20of%20recommendation%20for%3A%20[purpose].%0A%0ADeadline%3A%20[date]%0A%0AThank%20you." class="advisory-cta-btn primary">&#9993; Request a Letter of Recommendation</a>
       <a href="mailto:dans515e@gmail.com?subject=PhD%20Program%20Advising%20Request&body=Dr.%20Nguyen%2C%0A%0AMy%20name%20is%20[Your%20Name].%20I%20am%20currently%20in%20[program%2Finstitution].%0A%0AI%20am%20seeking%20advising%20on%3A%20[topic%20selection%2FIRB%2Fdissertation%20planning%2Fetc.].%0A%0AThank%20you." class="advisory-cta-btn secondary">&#127891; Request PhD Advising</a>
+      <button class="copy-email-btn" id="copy-email-btn" onclick="copyAdvisoryEmail()">📋 Copy Email Address</button>
+    </div>
+  </div>
+
+  <!-- FAQ ACCORDION -->
+  <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:17px;font-weight:700;color:var(--navy);margin:36px 0 8px;">Frequently Asked Questions</h3>
+  <p style="font-family:'Source Serif 4',Georgia,serif;font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">Answers to the questions most students ask before reaching out.</p>
+  <div class="faq-wrap" id="faq-wrap">
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" data-faq="0">
+        How much lead time do I need to request a letter?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-a" id="faq-0">
+        Plan on at least <strong>two to three weeks</strong> before your firm deadline. For federal job applications or doctoral program admissions with hard close dates, four weeks is ideal. Last-minute requests submitted fewer than ten days out cannot be guaranteed.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" data-faq="1">
+        What information should I include in my email?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-a" id="faq-1">
+        Include: (1) your full name, (2) the institution where you were Dr. Nguyen's student, (3) the specific course(s) and approximate year, (4) what the letter is for (job title, program name, institution), (5) the deadline, and (6) any submission instructions (e.g., upload link, mailing address, direct email). The more context you provide, the stronger and more specific the letter will be.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" data-faq="2">
+        Do current students get priority over alumni from several years ago?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-a" id="faq-2">
+        Not automatically. What matters most is the quality of the academic relationship — how clearly Dr. Nguyen can speak to your work, your character, and your potential. A student from three years ago who engaged deeply with the material will receive a stronger letter than a recent student Dr. Nguyen has little to draw on. Be honest about the context of your relationship in your request.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" data-faq="3">
+        Can Dr. Nguyen write a letter for certifications outside his listed credentials?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-a" id="faq-3">
+        Yes, for professional recommendations that speak to character, work ethic, and general professional capability — those do not require shared domain expertise. For highly technical certification endorsements in a specialty he has not directly supervised your work in, he will be transparent about the scope of what he can speak to.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" data-faq="4">
+        I didn't attend one of the nine listed institutions — can I still reach out?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-a" id="faq-4">
+        If you encountered Dr. Nguyen's work through his publications, have read his books, or have engaged with his research — reach out and describe that context. Cross-institutional advisory requests are considered individually. He cannot guarantee capacity, but will respond.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" data-faq="5">
+        What does PhD advising cover?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-a" id="faq-5">
+        PhD advising typically covers: dissertation topic selection and narrowing, committee formation strategy, IRB application guidance, methodology selection (qualitative vs. quantitative vs. mixed methods), proposal structure, defense preparation, and navigating institutional requirements. If you have a specific question, describe it in your email and he will advise accordingly.
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE PhD CHECKLIST -->
+  <div class="phd-checklist-widget" id="phd-progress-widget">
+    <h4>📋 PhD Program Progress Checklist</h4>
+    <p class="pcw-sub">Track your own milestones — checks are saved in your browser session.</p>
+
+    <div class="pcw-phase">
+      <div class="pcw-phase-label">Phase 1 — Foundation</div>
+      <div class="pcw-item" data-idx="0"><div class="pcw-box">✓</div><div class="pcw-text">Topic area identified and narrowed to a researchable problem</div></div>
+      <div class="pcw-item" data-idx="1"><div class="pcw-box">✓</div><div class="pcw-text">Literature review framework drafted (problem, gap, significance)</div></div>
+      <div class="pcw-item" data-idx="2"><div class="pcw-box">✓</div><div class="pcw-text">Dissertation committee chair identified and confirmed</div></div>
+    </div>
+
+    <div class="pcw-phase">
+      <div class="pcw-phase-label">Phase 2 — Proposal</div>
+      <div class="pcw-item" data-idx="3"><div class="pcw-box">✓</div><div class="pcw-text">Chapters 1–3 drafted (Introduction, Literature Review, Methodology)</div></div>
+      <div class="pcw-item" data-idx="4"><div class="pcw-box">✓</div><div class="pcw-text">Committee fully formed (chair + committee members)</div></div>
+      <div class="pcw-item" data-idx="5"><div class="pcw-box">✓</div><div class="pcw-text">Proposal defended and approved</div></div>
+    </div>
+
+    <div class="pcw-phase">
+      <div class="pcw-phase-label">Phase 3 — IRB & Data</div>
+      <div class="pcw-item" data-idx="6"><div class="pcw-box">✓</div><div class="pcw-text">IRB application submitted and approved</div></div>
+      <div class="pcw-item" data-idx="7"><div class="pcw-box">✓</div><div class="pcw-text">Data collection completed</div></div>
+      <div class="pcw-item" data-idx="8"><div class="pcw-box">✓</div><div class="pcw-text">Data analyzed and findings documented</div></div>
+    </div>
+
+    <div class="pcw-phase">
+      <div class="pcw-phase-label">Phase 4 — Defense</div>
+      <div class="pcw-item" data-idx="9"><div class="pcw-box">✓</div><div class="pcw-text">Chapters 4–5 completed (Findings, Discussion & Conclusions)</div></div>
+      <div class="pcw-item" data-idx="10"><div class="pcw-box">✓</div><div class="pcw-text">Defense scheduled and committee approved to proceed</div></div>
+      <div class="pcw-item" data-idx="11"><div class="pcw-box">✓</div><div class="pcw-text">Defense passed — doctoral degree conferred 🎓</div></div>
+    </div>
+
+    <div class="pcw-progress-wrap">
+      <div class="pcw-progress-bar-track"><div class="pcw-progress-bar-fill" id="pcw-bar"></div></div>
+      <div class="pcw-progress-label" id="pcw-label">0 of 12 milestones completed</div>
     </div>
   </div>
 
@@ -12689,5 +13396,234 @@ Cuộc đời ông chứng minh rằng khi một quốc gia đầu tư vào ngư
     buildDots();go(0);
     setInterval(function(){if(!document.hidden)go(idx>=maxIdx()?0:idx+1);},5000);
   })();
+</script>
+<script>
+/* ===== STUDENT STICKY TAB ===== */
+(function(){
+  var toggle = document.getElementById('std-tab-toggle');
+  var drawer = document.getElementById('std-tab-drawer');
+  if (!toggle || !drawer) return;
+  toggle.addEventListener('click', function(){
+    var open = drawer.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  // Close when clicking a link inside
+  drawer.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      drawer.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+  // Close on outside click
+  document.addEventListener('click', function(e){
+    if (!document.getElementById('student-tab').contains(e.target)){
+      drawer.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+
+/* ===== FAQ ACCORDION ===== */
+(function(){
+  var qs = document.querySelectorAll('.faq-q');
+  qs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var idx = btn.getAttribute('data-faq');
+      var answer = document.getElementById('faq-' + idx);
+      var isOpen = answer.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-a').forEach(function(a){ a.classList.remove('open'); });
+      document.querySelectorAll('.faq-q').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+      // Toggle clicked
+      if (!isOpen){
+        answer.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+})();
+
+/* ===== INTERACTIVE PhD CHECKLIST ===== */
+(function(){
+  var items = document.querySelectorAll('.pcw-item');
+  var bar   = document.getElementById('pcw-bar');
+  var label = document.getElementById('pcw-label');
+  var TOTAL = items.length;
+  var state = {};
+
+  // Try to restore from sessionStorage
+  try {
+    var saved = sessionStorage.getItem('phd_checklist');
+    if (saved) state = JSON.parse(saved);
+  } catch(e){}
+
+  function render(){
+    var done = 0;
+    items.forEach(function(item){
+      var idx = item.getAttribute('data-idx');
+      if (state[idx]){ item.classList.add('done'); done++; }
+      else { item.classList.remove('done'); }
+    });
+    var pct = Math.round(done / TOTAL * 100);
+    if (bar)   bar.style.width = pct + '%';
+    if (label) label.textContent = done + ' of ' + TOTAL + ' milestones completed (' + pct + '%)';
+  }
+
+  items.forEach(function(item){
+    item.addEventListener('click', function(){
+      var idx = item.getAttribute('data-idx');
+      state[idx] = !state[idx];
+      try { sessionStorage.setItem('phd_checklist', JSON.stringify(state)); } catch(e){}
+      render();
+    });
+    item.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); item.click(); }
+    });
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('role', 'checkbox');
+  });
+
+  render();
+})();
+
+/* ===== COPY EMAIL BUTTON ===== */
+function copyAdvisoryEmail(){
+  var email = 'dans515e@gmail.com';
+  var btn = document.getElementById('copy-email-btn');
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(email).then(function(){
+      btn.textContent = '✓ Copied!';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = '📋 Copy Email Address'; btn.classList.remove('copied'); }, 2500);
+    });
+  } else {
+    // Fallback
+    var ta = document.createElement('textarea');
+    ta.value = email;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); btn.textContent = '✓ Copied!'; btn.classList.add('copied'); setTimeout(function(){ btn.textContent = '📋 Copy Email Address'; btn.classList.remove('copied'); }, 2500); } catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+</script>
+
+<script>
+/* ===== LEADERSHIP MULTIPLIER PANEL ===== */
+(function(){
+  var panel  = document.getElementById('leadership-multiplier');
+  var toggle = document.getElementById('lm-toggle');
+  var svg    = document.getElementById('lm-svg');
+  if (!panel || !svg) return;
+
+  /* Show the collapse toggle after mount */
+  if (toggle) toggle.style.display = 'flex';
+
+  var collapsed = false;
+  window.lmToggle = function(){
+    collapsed = !collapsed;
+    panel.classList.toggle('lm-hidden', collapsed);
+    if (toggle) {
+      toggle.style.left    = collapsed ? '0' : '188px';
+      toggle.textContent   = collapsed ? '▸' : '◂';
+      toggle.setAttribute('aria-label', collapsed ? 'Show leadership multiplier panel' : 'Hide leadership multiplier panel');
+    }
+  };
+
+  /* ── Traveling signal dots ── */
+  /* Branch endpoints: root→grad→student paths */
+  var branches = [
+    { x1:82,y1:20, x2:12,  y2:40, x3:6,   y3:68 },
+    { x1:82,y1:20, x2:26,  y2:40, x3:18,  y3:68 },
+    { x1:82,y1:20, x2:40,  y2:40, x3:34,  y3:68 },
+    { x1:82,y1:20, x2:54,  y2:40, x3:46,  y3:68 },
+    { x1:82,y1:20, x2:68,  y2:40, x3:62,  y3:68 },
+    { x1:82,y1:20, x2:82,  y2:40, x3:74,  y3:68 },
+    { x1:82,y1:20, x2:96,  y2:40, x3:90,  y3:68 },
+    { x1:82,y1:20, x2:110, y2:40, x3:102, y3:68 },
+    { x1:82,y1:20, x2:124, y2:40, x3:118, y3:68 },
+    { x1:82,y1:20, x2:138, y2:40, x3:130, y3:68 },
+    { x1:82,y1:20, x2:152, y2:40, x3:158, y3:68 }
+  ];
+
+  /* Create one animated dot per branch, staggered */
+  var NS = 'http://www.w3.org/2000/svg';
+  branches.forEach(function(b, i){
+    var dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('r', '2');
+    dot.setAttribute('fill', '#f5c842');
+    dot.setAttribute('opacity', '0');
+    svg.appendChild(dot);
+
+    var delay = i * 0.27; /* stagger across branches */
+    var dur   = 2.2 + (i % 3) * 0.3;
+
+    /* Animate with WAAPI for precise control */
+    var leg1 = [
+      { cx: b.x1, cy: b.y1, opacity: 0,   offset: 0    },
+      { cx: b.x1, cy: b.y1, opacity: 0.9, offset: 0.05 },
+      { cx: b.x2, cy: b.y2, opacity: 0.7, offset: 0.42 },
+      { cx: b.x3, cy: b.y3, opacity: 0.4, offset: 0.80 },
+      { cx: b.x3, cy: b.y3, opacity: 0,   offset: 1.0  }
+    ];
+
+    if (dot.animate) {
+      /* WAAPI — set attribute each frame */
+      var start = null;
+      var animDur = dur * 1000;
+      var delayMs = delay * 1000;
+
+      function lerp(a, b, t){ return a + (b - a) * t; }
+      function easeInOut(t){ return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; }
+
+      function stepFrame(ts){
+        if (!start) start = ts;
+        var elapsed = ts - start - delayMs;
+        if (elapsed < 0){ requestAnimationFrame(stepFrame); return; }
+        var t = (elapsed % animDur) / animDur;
+        var et = easeInOut(t);
+
+        /* pick segment */
+        var cx, cy, op;
+        if (et < 0.42){
+          var seg = et / 0.42;
+          cx = lerp(b.x1, b.x2, seg);
+          cy = lerp(b.y1, b.y2, seg);
+          op = et < 0.05 ? et / 0.05 * 0.9 : 0.9 - (et - 0.05) * 0.3;
+        } else if (et < 0.80){
+          var seg = (et - 0.42) / 0.38;
+          cx = lerp(b.x2, b.x3, seg);
+          cy = lerp(b.y2, b.y3, seg);
+          op = 0.7 - (et - 0.42) * 0.75;
+        } else {
+          cx = b.x3; cy = b.y3;
+          op = Math.max(0, 0.4 - (et - 0.80) * 2);
+        }
+
+        dot.setAttribute('cx', cx.toFixed(1));
+        dot.setAttribute('cy', cy.toFixed(1));
+        dot.setAttribute('opacity', op.toFixed(2));
+        requestAnimationFrame(stepFrame);
+      }
+      requestAnimationFrame(stepFrame);
+    }
+  });
+
+  /* ── Student count ticker (counts up from 0 to 9,000+ slowly) ── */
+  var countEl = document.getElementById('lm-students-count');
+  if (countEl) {
+    var targetK = 9000;
+    var current = 0;
+    var step = 47;
+    function tickStudents(){
+      current = Math.min(current + step, targetK);
+      countEl.textContent = current >= 9000 ? '9K+' : (current >= 1000 ? (current/1000).toFixed(1) + 'K' : current);
+      if (current < targetK) setTimeout(tickStudents, 16);
+    }
+    /* Start when panel scrolls into view or immediately since it's fixed */
+    setTimeout(tickStudents, 600);
+  }
+})();
 </script>
 </html>
