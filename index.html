@@ -501,6 +501,257 @@ gtag('config', 'G-31357N2P2V');</script>
 @media (prefers-reduced-motion: reduce) {
   #vision .compare-item { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
+
+  /* ═══════════════════════════════════════════════════════
+     CONVERGENCE FRAMEWORK — DUAL PATHWAY SPLIT
+     ═══════════════════════════════════════════════════════ */
+  .convergence-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 28px 0 24px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35), 0 2px 0 rgba(201,162,39,0.2);
+    position: relative;
+    z-index: 5;
+    animation: cf-entrance 1.2s cubic-bezier(0.16,1,0.3,1) 1.0s both;
+  }
+  @keyframes cf-entrance {
+    from { opacity:0; transform:translateY(24px) scale(0.97); }
+    to   { opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  /* Central divider line with pulse */
+  .convergence-wrap::after {
+    content: '';
+    position: absolute;
+    top: 10%; bottom: 10%;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(201,162,39,0.6) 30%, rgba(255,255,255,0.9) 50%, rgba(201,162,39,0.6) 70%, transparent);
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 10;
+    animation: cf-divider-pulse 3s ease-in-out infinite;
+  }
+  @keyframes cf-divider-pulse {
+    0%,100% { opacity: 0.6; }
+    50%      { opacity: 1.0; }
+  }
+
+  /* ── LEFT PANEL — MEMOIR / PUBLIC ── */
+  .cf-left {
+    background: linear-gradient(145deg, #1a0800 0%, #3a1000 40%, #5c1e00 80%, #3a1000 100%);
+    padding: 28px 26px 26px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .cf-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 300px 200px at 80% 20%, rgba(201,162,39,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 200px 150px at 10% 80%, rgba(180,60,0,0.25) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cf-left::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #c9a227, #f5c842, #ffe566, #f5c842, #c9a227);
+    background-size: 200% 100%;
+    animation: cf-bar-sweep 3s linear infinite;
+  }
+  @keyframes cf-bar-sweep {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+  }
+
+  /* ── RIGHT PANEL — SCHOLAR / FEDERAL ── */
+  .cf-right {
+    background: linear-gradient(145deg, #030d1a 0%, #071e38 40%, #0c3a6e 80%, #071e38 100%);
+    padding: 28px 26px 26px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .cf-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 300px 200px at 20% 20%, rgba(0,200,255,0.10) 0%, transparent 70%),
+                radial-gradient(ellipse 200px 150px at 90% 80%, rgba(24,95,165,0.30) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cf-right::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #185FA5, #2a7ac4, #00e5ff, #2a7ac4, #185FA5);
+    background-size: 200% 100%;
+    animation: cf-bar-sweep-blue 3s linear infinite;
+  }
+  @keyframes cf-bar-sweep-blue {
+    from { background-position: -200% 0; }
+    to   { background-position: 200% 0; }
+  }
+
+  /* Eyebrow label */
+  .cf-eyebrow {
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .cf-eyebrow-left  { color: rgba(201,162,39,0.85); }
+  .cf-eyebrow-right { color: rgba(100,200,255,0.85); }
+  .cf-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 1.5px;
+    flex-shrink: 0;
+  }
+  .cf-eyebrow-left::before  { background: #c9a227; }
+  .cf-eyebrow-right::before { background: #2a7ac4; }
+
+  /* Panel title */
+  .cf-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(15px, 1.8vw, 19px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .cf-title-left  { color: #f5c842; text-shadow: 0 0 20px rgba(245,200,66,0.4); }
+  .cf-title-right { color: #E6F1FB; text-shadow: 0 0 20px rgba(100,200,255,0.3); }
+
+  /* Subtitle */
+  .cf-sub {
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .cf-sub-left  { color: rgba(253,246,220,0.80); }
+  .cf-sub-right { color: rgba(181,212,244,0.80); }
+
+  /* Bullet list */
+  .cf-list {
+    list-style: none;
+    padding: 0; margin: 0 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .cf-list li {
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .cf-list-left  li { color: rgba(253,246,220,0.85); }
+  .cf-list-right li { color: rgba(181,212,244,0.85); }
+  .cf-list li::before { flex-shrink: 0; margin-top: 2px; font-size: 10px; }
+  .cf-list-left  li::before { content: '✦'; color: #f5c842; }
+  .cf-list-right li::before { content: '◆'; color: #2a7ac4; }
+
+  /* CTA button */
+  .cf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 1;
+  }
+  .cf-btn:hover { transform: translateY(-2px); }
+  .cf-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    pointer-events: none;
+  }
+  .cf-btn-left {
+    background: linear-gradient(135deg, #c9a227, #f5c842);
+    color: #1a0800;
+    box-shadow: 0 4px 16px rgba(201,162,39,0.45);
+    border: 1px solid rgba(255,240,100,0.4);
+  }
+  .cf-btn-left:hover {
+    box-shadow: 0 8px 28px rgba(201,162,39,0.7);
+    color: #1a0800;
+  }
+  .cf-btn-right {
+    background: linear-gradient(135deg, #0c447c, #185FA5);
+    color: #E6F1FB;
+    box-shadow: 0 4px 16px rgba(12,68,124,0.55);
+    border: 1px solid rgba(100,180,255,0.3);
+  }
+  .cf-btn-right:hover {
+    box-shadow: 0 8px 28px rgba(24,95,165,0.7);
+    color: #fff;
+  }
+
+  /* Hover glow effect on each panel */
+  .cf-left:hover  { background: linear-gradient(145deg, #200a00 0%, #4a1500 40%, #6e2500 80%, #4a1500 100%); }
+  .cf-right:hover { background: linear-gradient(145deg, #040f20 0%, #0a2a50 40%, #0f4a88 80%, #0a2a50 100%); }
+
+  /* Connecting center badge */
+  .cf-center-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #071e38 0%, #0c447c 100%);
+    border: 2px solid rgba(201,162,39,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(201,162,39,0.5), 0 0 40px rgba(201,162,39,0.2);
+    animation: cf-badge-pulse 2.5s ease-in-out infinite;
+    font-size: 18px;
+  }
+  @keyframes cf-badge-pulse {
+    0%,100% { box-shadow: 0 0 14px rgba(201,162,39,0.5), 0 0 28px rgba(201,162,39,0.2); }
+    50%      { box-shadow: 0 0 24px rgba(201,162,39,0.9), 0 0 50px rgba(201,162,39,0.4); }
+  }
+
+  @media (max-width: 640px) {
+    .convergence-wrap {
+      grid-template-columns: 1fr;
+    }
+    .convergence-wrap::after { display: none; }
+    .cf-center-badge { display: none; }
+    .cf-left::after, .cf-right::after { height: 2px; }
+    .cf-left, .cf-right { padding: 22px 18px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1012,6 +1263,46 @@ gtag('config', 'G-31357N2P2V');</script>
 </div>
 <!-- Student shortcut -->
 <div style="text-align:center;margin:10px 0 4px;">
+
+<div class="convergence-wrap">
+
+  <!-- LEFT: MEMOIR / PUBLIC PATHWAY -->
+  <div class="cf-left">
+    <div class="cf-eyebrow cf-eyebrow-left">📖 &nbsp;For Readers, Media &amp; Public Keynotes</div>
+    <div class="cf-title cf-title-left">The Memoir &amp; Keynote Portal</div>
+    <div class="cf-sub cf-sub-left">The human story behind the #1 ranking — three boats, one prayer, one life transformed into global impact.</div>
+    <ul class="cf-list cf-list-left">
+      <li><em>Earned, Not Given</em> &mdash; available on Amazon</li>
+      <li>Three Prayers, Three Boats &mdash; the refugee memoir</li>
+      <li>Keynote speaker &middot; Faith &middot; Resilience &middot; Leadership</li>
+      <li>Media inquiries &middot; Book clubs &middot; Church &amp; nonprofit events</li>
+    </ul>
+    <a href="https://amazon.com/author/drnguyensdan2" target="_blank" rel="noopener" class="cf-btn cf-btn-left">
+      📚 Get the Book on Amazon &nbsp;&#8599;
+    </a>
+  </div>
+
+  <!-- CENTER BADGE -->
+  <div class="cf-center-badge" title="Dr. Daniel Schilling Weiss Nguyen">⚡</div>
+
+  <!-- RIGHT: SCHOLAR / FEDERAL PATHWAY -->
+  <div class="cf-right">
+    <div class="cf-eyebrow cf-eyebrow-right">🔬 &nbsp;For Academic Research &amp; Federal IT</div>
+    <div class="cf-title cf-title-right">The Scholar-Practitioner Portal</div>
+    <div class="cf-sub cf-sub-right">22+ years of federal IT leadership &amp; doctoral scholarship — AI governance, cybersecurity, and information systems research.</div>
+    <ul class="cf-list cf-list-right">
+      <li>AI &amp; Cybersecurity Governance research (180+ citations)</li>
+      <li>11 Doctoral Dissertations Chaired &mdash; AI, IS, Cybersecurity</li>
+      <li>NOAA/NLSC Acting Director &middot; DFAS $3.5M RPA savings</li>
+      <li>Google Scholar &middot; ORCID &middot; ResearchGate profiles</li>
+    </ul>
+    <a href="https://scholar.google.com/citations?user=oIXHiOsAAAAJ&hl=en" target="_blank" rel="noopener" class="cf-btn cf-btn-right">
+      🔬 View Research Portfolio &nbsp;&#8599;
+    </a>
+  </div>
+
+</div>
+
 <a href="#student-advisory" class="hero-student-cta">🎓 Current or Former Student? Start Here →</a>
 </div>
 <div class="hero-sub-pills">
