@@ -1773,50 +1773,95 @@ gtag('config', 'G-31357N2P2V');</script>
 <div class="container">
 
 <!-- ═══ EXECUTIVE BIOGRAPHY ═══ -->
+<style>
+.exec-bio-3d-card{position:relative;width:100%;border-radius:18px;background:linear-gradient(165deg,#0a2540 0%,#0c447c 45%,#114f8c 70%,#0a2540 100%);padding:28px 20px 24px;border:1.5px solid rgba(201,162,39,0.55);box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 4px 0 #07182b,0 8px 0 #051221,0 12px 0 #030c16,0 16px 0 #02070d,0 22px 36px rgba(0,0,0,.45),0 36px 60px rgba(0,0,0,.30);transform:perspective(1000px) rotateX(4deg) rotateY(-3deg);transform-style:preserve-3d;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s cubic-bezier(.22,1,.36,1);will-change:transform;overflow:hidden}
+.exec-bio-3d-card::before{content:'';position:absolute;top:0;left:-150%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.20),transparent);transform:skewX(-20deg);animation:ebc-sweep 5.5s ease-in-out infinite;pointer-events:none;z-index:2}
+@keyframes ebc-sweep{0%,100%{left:-150%}50%{left:150%}}
+.exec-bio-3d-card::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 42%);pointer-events:none;z-index:1}
+.exec-bio-3d-card:hover{box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 -1px 0 rgba(0,0,0,.28) inset,0 0 0 2px rgba(201,162,39,.5),0 6px 0 #07182b,0 10px 0 #051221,0 14px 0 #030c16,0 18px 0 #02070d,0 30px 50px rgba(0,0,0,.55),0 48px 80px rgba(0,0,0,.35)}
+.ebc-corner-badge{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f5c842,#c9a227);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:11px;color:#071e38;box-shadow:0 2px 8px rgba(0,0,0,.4),0 0 12px rgba(245,200,66,.5);z-index:4;animation:ebc-badge-pulse 3s ease-in-out infinite}
+@keyframes ebc-badge-pulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.4),0 0 12px rgba(245,200,66,.5)}50%{box-shadow:0 2px 10px rgba(0,0,0,.5),0 0 20px rgba(245,200,66,.85)}}
+.ebc-photo{position:relative;width:150px;height:150px;margin:0 auto 18px;z-index:3}
+.ebc-eyebrow{font-family:'DM Sans',Arial,sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f5c842;text-align:center;margin-bottom:14px;position:relative;z-index:3;display:flex;align-items:center;gap:8px;justify-content:center}
+.ebc-eyebrow::before,.ebc-eyebrow::after{content:'';height:1px;width:22px;background:rgba(201,162,39,.5)}
+.ebc-roles{display:flex;flex-direction:column;gap:7px;margin-bottom:18px;position:relative;z-index:3}
+.ebc-role-row{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:9px;padding:9px 11px;transition:background .2s,transform .2s,border-color .2s}
+.ebc-role-row:hover{background:rgba(255,255,255,.13);border-color:rgba(201,162,39,.4);transform:translateX(2px)}
+.ebc-role-icon{font-size:17px;flex-shrink:0;line-height:1}
+.ebc-role-text{flex:1;min-width:0}
+.ebc-role-title{font-family:'DM Sans',Arial,sans-serif;font-size:11.5px;font-weight:700;color:#fff;line-height:1.3}
+.ebc-role-sub{font-family:'DM Sans',Arial,sans-serif;font-size:9.5px;color:rgba(181,212,244,.75);line-height:1.3;margin-top:1px}
+.ebc-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,39,.45),transparent);margin:4px 0 14px;position:relative;z-index:3}
+.ebc-facts{display:flex;flex-direction:column;gap:6px;position:relative;z-index:3}
+.ebc-fact-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:8px;padding:7px 11px;transition:background .2s,border-color .2s}
+.ebc-fact-row:hover{background:rgba(201,162,39,.16);border-color:rgba(201,162,39,.45)}
+.ebc-fact-label{font-family:'DM Sans',Arial,sans-serif;font-size:10.5px;color:rgba(181,212,244,.8);font-weight:600}
+.ebc-fact-value{font-family:'DM Sans',Arial,sans-serif;font-size:11px;color:#f5c842;font-weight:700;text-align:right}
+@media(max-width:700px){.exec-bio-3d-card{transform:perspective(1000px) rotateX(2deg)}}
+@media(prefers-reduced-motion:reduce){.exec-bio-3d-card,.exec-bio-3d-card::before,.ebc-corner-badge{animation:none !important;transition:none !important;transform:none !important}}
+</style>
+
 <section class="section" id="biography" style="padding-bottom:48px;" aria-label="Executive Biography">
 <p class="sec-label ds-visible" style="opacity:1;">Executive Biography</p>
 <span class="sec-title ds-visible" style="display:block;opacity:1;margin-bottom:32px;">Dr. Daniel S.W. Nguyen, PhD, DTM</span>
 
 <div style="display:grid;grid-template-columns:1fr 3fr;gap:40px;align-items:start;max-width:860px;perspective:1600px;">
 
-  <!-- Left: photo + quick credentials -->
-  <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
-    <div style="position:relative;width:160px;height:160px;flex-shrink:0;">
+  <!-- Left: fancy 3D executive bio card -->
+  <div class="exec-bio-3d-card" id="exec-bio-3d-card">
+    <div class="ebc-corner-badge">DN</div>
+    <div class="ebc-photo">
       <div style="position:absolute;inset:-4px;border-radius:50%;background:linear-gradient(135deg,#c9a227,#f5c842,#c9a227);animation:aura-spin 6s linear infinite;filter:blur(2px);z-index:0;"></div>
       <img src="https://dans515e.github.io/drprofnguyen/DrProfNguyen.jpg"
            alt="Dr. Daniel S.W. Nguyen, PhD, DTM — Federal IT Executive, U.S. Marine Corps veteran, and Graduate Professor"
            loading="eager"
-           style="width:160px;height:160px;border-radius:50%;object-fit:cover;border:3px solid #fff;position:relative;z-index:1;display:block;">
+           style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid #fff;position:relative;z-index:1;display:block;">
     </div>
-    <div style="background:linear-gradient(135deg,#0c447c,#185FA5);border-radius:10px;padding:14px 16px;width:100%;text-align:center;border:1px solid rgba(201,162,39,0.3);">
-      <div style="font-family:'DM Sans',Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(201,162,39,0.85);margin-bottom:10px;">Current Roles</div>
-      <div style="display:flex;flex-direction:column;gap:6px;">
-        <div style="font-family:'DM Sans',Arial,sans-serif;font-size:11px;color:#E6F1FB;line-height:1.4;padding:5px 8px;background:rgba(255,255,255,0.06);border-radius:6px;">🏛️ IT Supervisor &amp; Acting Director<br><span style="color:rgba(181,212,244,0.7);font-size:10px;">NOAA — National Logistics Support Center</span></div>
-        <div style="font-family:'DM Sans',Arial,sans-serif;font-size:11px;color:#E6F1FB;line-height:1.4;padding:5px 8px;background:rgba(255,255,255,0.06);border-radius:6px;">🎓 Graduate Professor<br><span style="color:rgba(181,212,244,0.7);font-size:10px;">9 Institutions · U.S. &amp; Saudi Arabia</span></div>
-        <div style="font-family:'DM Sans',Arial,sans-serif;font-size:11px;color:#E6F1FB;line-height:1.4;padding:5px 8px;background:rgba(255,255,255,0.06);border-radius:6px;">🎤 Distinguished Toastmaster (DTM)<br><span style="color:rgba(181,212,244,0.7);font-size:10px;">Toastmasters International</span></div>
+    <div class="ebc-eyebrow">Current Roles</div>
+    <div class="ebc-roles">
+      <div class="ebc-role-row">
+        <span class="ebc-role-icon">🏛️</span>
+        <div class="ebc-role-text">
+          <div class="ebc-role-title">IT Supervisor &amp; Acting Director</div>
+          <div class="ebc-role-sub">NOAA — National Logistics Support Center</div>
+        </div>
+      </div>
+      <div class="ebc-role-row">
+        <span class="ebc-role-icon">🎓</span>
+        <div class="ebc-role-text">
+          <div class="ebc-role-title">Graduate Professor</div>
+          <div class="ebc-role-sub">9 Institutions · U.S. &amp; Saudi Arabia</div>
+        </div>
+      </div>
+      <div class="ebc-role-row">
+        <span class="ebc-role-icon">🎤</span>
+        <div class="ebc-role-text">
+          <div class="ebc-role-title">Distinguished Toastmaster (DTM)</div>
+          <div class="ebc-role-sub">Toastmasters International</div>
+        </div>
       </div>
     </div>
-    <!-- Key facts strip -->
-    <div style="width:100%;display:flex;flex-direction:column;gap:5px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;font-family:'DM Sans',Arial,sans-serif;font-size:11px;padding:5px 10px;background:#f4f3f0;border-radius:6px;border:1px solid #dedad4;">
-        <span style="color:#6b6b68;font-weight:600;">PhD</span>
-        <span style="color:#0c447c;font-weight:700;">Walden University</span>
+    <div class="ebc-divider"></div>
+    <div class="ebc-facts">
+      <div class="ebc-fact-row">
+        <span class="ebc-fact-label">PhD</span>
+        <span class="ebc-fact-value">Walden University</span>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;font-family:'DM Sans',Arial,sans-serif;font-size:11px;padding:5px 10px;background:#f4f3f0;border-radius:6px;border:1px solid #dedad4;">
-        <span style="color:#6b6b68;font-weight:600;">Federal service</span>
-        <span style="color:#0c447c;font-weight:700;">22+ years</span>
+      <div class="ebc-fact-row">
+        <span class="ebc-fact-label">Federal service</span>
+        <span class="ebc-fact-value">22+ years</span>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;font-family:'DM Sans',Arial,sans-serif;font-size:11px;padding:5px 10px;background:#f4f3f0;border-radius:6px;border:1px solid #dedad4;">
-        <span style="color:#6b6b68;font-weight:600;">Doctoral graduates</span>
-        <span style="color:#0c447c;font-weight:700;">11 mentored</span>
+      <div class="ebc-fact-row">
+        <span class="ebc-fact-label">Doctoral graduates</span>
+        <span class="ebc-fact-value">11 mentored</span>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;font-family:'DM Sans',Arial,sans-serif;font-size:11px;padding:5px 10px;background:#f4f3f0;border-radius:6px;border:1px solid #dedad4;">
-        <span style="color:#6b6b68;font-weight:600;">Books published</span>
-        <span style="color:#0c447c;font-weight:700;">26+ (EN &amp; VI)</span>
+      <div class="ebc-fact-row">
+        <span class="ebc-fact-label">Books published</span>
+        <span class="ebc-fact-value">26+ (EN &amp; VI)</span>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;font-family:'DM Sans',Arial,sans-serif;font-size:11px;padding:5px 10px;background:#f4f3f0;border-radius:6px;border:1px solid #dedad4;">
-        <span style="color:#6b6b68;font-weight:600;">Based in</span>
-        <span style="color:#0c447c;font-weight:700;">McCordsville, Indiana</span>
+      <div class="ebc-fact-row">
+        <span class="ebc-fact-label">Based in</span>
+        <span class="ebc-fact-value">McCordsville, Indiana</span>
       </div>
     </div>
   </div>
@@ -8139,6 +8184,19 @@ photoWrap.style.transform = 'perspective(600px) rotateY('+( dx*9)+'deg) rotateX(
 photoWrap.addEventListener('mouseleave', function() {
 photoWrap.style.transform = '';
 });
+}
+var ebcCard = document.getElementById('exec-bio-3d-card');
+if (ebcCard) {
+ebcCard.addEventListener('mousemove', function(e) {
+var r = ebcCard.getBoundingClientRect();
+var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+var dx = (e.clientX - cx) / (r.width / 2);
+var dy = (e.clientY - cy) / (r.height / 2);
+ebcCard.style.transform = 'perspective(1000px) rotateY(' + (dx * 8) + 'deg) rotateX(' + (-dy * 8) + 'deg) translateY(-4px) scale(1.015)';
+}, { passive: true });
+ebcCard.addEventListener('mouseleave', function() {
+ebcCard.style.transform = 'perspective(1000px) rotateX(4deg) rotateY(-3deg)';
+}, { passive: true });
 }
 var laserCursor = document.getElementById('laser-cursor');
 var lastSparkTime = 0;
