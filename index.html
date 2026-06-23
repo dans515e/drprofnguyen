@@ -2177,7 +2177,81 @@ gtag('config', 'G-31357N2P2V');</script>
 <div class="marines-block-animate" style="position:relative;background:linear-gradient(145deg,#071e38 0%,#0c2a50 55%,#0e3260 100%);border-left:5px solid #c9a227;border-radius:14px;padding:32px 36px 28px 36px;margin:32px 0;box-shadow:0 1px 0 rgba(255,255,255,0.08) inset,0 4px 0 #041020,0 7px 0 #030d1a,0 10px 0 #020a14,0 13px 0 #01070e,0 16px 0 #000508,0 20px 32px rgba(0,0,0,0.55),0 32px 60px rgba(0,0,0,0.30);transform:perspective(1000px) rotateX(1deg);transition:transform 0.3s cubic-bezier(0.22,1,0.36,1),box-shadow 0.3s cubic-bezier(0.22,1,0.36,1);overflow:hidden;" onmouseover="this.style.transform='perspective(1000px) rotateX(0deg) translateY(-6px)';this.style.boxShadow='0 1px 0 rgba(255,255,255,0.10) inset,0 5px 0 #041020,0 9px 0 #030d1a,0 13px 0 #020a14,0 17px 0 #01070e,0 21px 0 #000508,0 26px 42px rgba(0,0,0,0.60),0 40px 70px rgba(0,0,0,0.32)';" onmouseout="this.style.transform='perspective(1000px) rotateX(1deg)';this.style.boxShadow='0 1px 0 rgba(255,255,255,0.08) inset,0 4px 0 #041020,0 7px 0 #030d1a,0 10px 0 #020a14,0 13px 0 #01070e,0 16px 0 #000508,0 20px 32px rgba(0,0,0,0.55),0 32px 60px rgba(0,0,0,0.30)';">
 <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#c9a227,#f5c842,#ffe882,#f5c842,#c9a227,transparent);"></div>
 <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(160deg,rgba(255,255,255,0.04) 0%,transparent 50%);pointer-events:none;border-radius:14px;"></div>
-<div style="position:absolute;top:18px;right:24px;font-size:36px;opacity:0.10;" aria-hidden="true">🪖</div>
+<div aria-hidden="true" style="position:absolute;top:14px;right:18px;width:110px;height:110px;opacity:0.92;pointer-events:none;">
+<style>
+@keyframes ega-rotate-globe{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes ega-pulse-anchor{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.75;transform:scale(0.96)}}
+@keyframes ega-shimmer{0%{stroke-dashoffset:320}100%{stroke-dashoffset:0}}
+@keyframes ega-eagle-flap{0%,100%{transform:scaleY(1)}40%{transform:scaleY(0.88)}70%{transform:scaleY(1.06)}}
+@keyframes ega-glow-pulse{0%,100%{filter:drop-shadow(0 0 4px #c9a22755)}50%{filter:drop-shadow(0 0 10px #f5c84299)}}
+.ega-wrap{animation:ega-glow-pulse 3.5s ease-in-out infinite}
+.ega-globe-ring{transform-origin:55px 58px;animation:ega-rotate-globe 18s linear infinite}
+.ega-anchor{transform-origin:55px 72px;animation:ega-pulse-anchor 4s ease-in-out infinite}
+.ega-eagle{transform-origin:55px 30px;animation:ega-eagle-flap 5s ease-in-out infinite}
+.ega-trail{stroke-dasharray:320;animation:ega-shimmer 2.8s ease-out forwards}
+</style>
+<svg class="ega-wrap" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg" width="110" height="110">
+  <!-- Globe circle -->
+  <circle cx="55" cy="60" r="28" fill="none" stroke="#c9a227" stroke-width="1.6" opacity="0.85"/>
+  <!-- Rotating meridian ring -->
+  <g class="ega-globe-ring">
+    <ellipse cx="55" cy="60" rx="14" ry="28" fill="none" stroke="#f5c842" stroke-width="1.1" opacity="0.6"/>
+  </g>
+  <!-- Globe latitude lines -->
+  <ellipse cx="55" cy="50" rx="26" ry="6" fill="none" stroke="#c9a227" stroke-width="0.9" opacity="0.45"/>
+  <ellipse cx="55" cy="60" rx="28" ry="5" fill="none" stroke="#c9a227" stroke-width="0.9" opacity="0.45"/>
+  <ellipse cx="55" cy="70" rx="24" ry="5.5" fill="none" stroke="#c9a227" stroke-width="0.9" opacity="0.45"/>
+  <!-- Diagonal ribbon / anchor chain across globe -->
+  <path class="ega-trail" d="M32 44 Q55 58 78 72" fill="none" stroke="#ffe882" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+  <!-- Anchor -->
+  <g class="ega-anchor">
+    <!-- Anchor ring -->
+    <circle cx="55" cy="47" r="5" fill="none" stroke="#c9a227" stroke-width="2"/>
+    <!-- Anchor vertical shaft -->
+    <line x1="55" y1="52" x2="55" y2="82" stroke="#c9a227" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Anchor crossbar -->
+    <line x1="43" y1="57" x2="67" y2="57" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/>
+    <!-- Anchor flukes left -->
+    <path d="M55 82 Q44 78 43 70" fill="none" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/>
+    <!-- Anchor flukes right -->
+    <path d="M55 82 Q66 78 67 70" fill="none" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/>
+    <!-- Anchor chain curl left -->
+    <path d="M43 57 Q36 57 35 63 Q34 68 39 70" fill="none" stroke="#f5c842" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+    <!-- Anchor chain curl right -->
+    <path d="M67 57 Q74 57 75 63 Q76 68 71 70" fill="none" stroke="#f5c842" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <!-- Eagle body -->
+  <g class="ega-eagle">
+    <!-- Left wing -->
+    <path d="M55 28 Q42 18 26 22 Q34 28 40 32 Q46 34 55 34" fill="#c9a227" opacity="0.9"/>
+    <!-- Right wing -->
+    <path d="M55 28 Q68 18 84 22 Q76 28 70 32 Q64 34 55 34" fill="#c9a227" opacity="0.9"/>
+    <!-- Eagle body center -->
+    <ellipse cx="55" cy="33" rx="7" ry="8" fill="#c9a227" opacity="0.95"/>
+    <!-- Eagle head -->
+    <circle cx="55" cy="22" r="5" fill="#f5c842" opacity="0.95"/>
+    <!-- Eagle beak -->
+    <path d="M60 22 L65 25 L60 26" fill="#c9a227"/>
+    <!-- Eagle eye -->
+    <circle cx="57" cy="21" r="1.2" fill="#071e38"/>
+    <!-- Left wing feathers -->
+    <path d="M40 32 Q36 36 30 36 Q35 32 40 30" fill="#b8901c" opacity="0.7"/>
+    <path d="M35 35 Q30 40 24 39 Q30 35 36 33" fill="#b8901c" opacity="0.55"/>
+    <!-- Right wing feathers -->
+    <path d="M70 32 Q74 36 80 36 Q75 32 70 30" fill="#b8901c" opacity="0.7"/>
+    <path d="M75 35 Q80 40 86 39 Q80 35 74 33" fill="#b8901c" opacity="0.55"/>
+    <!-- Talons holding banner -->
+    <path d="M51 40 Q50 44 48 45" fill="none" stroke="#c9a227" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M59 40 Q60 44 62 45" fill="none" stroke="#c9a227" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <!-- Outer decorative ring -->
+  <circle cx="55" cy="55" r="52" fill="none" stroke="#c9a227" stroke-width="0.6" opacity="0.25"/>
+  <!-- Stars around outer ring (5 stars) -->
+  <g opacity="0.55" fill="#f5c842">
+    <polygon points="55,4 56.5,8.5 61,8.5 57.5,11 58.8,15.5 55,12.8 51.2,15.5 52.5,11 49,8.5 53.5,8.5" transform="scale(0.55) translate(45,-3)"/>
+  </g>
+</svg>
+</div>
 <div style="display:inline-block;background:linear-gradient(90deg,#c9a227,#f5c842);color:#071e38;font-family:'DM Sans',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:3px 12px;border-radius:20px;margin-bottom:14px;">1973 – 1975 · Before the Fall</div>
 <h4 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,3.5vw,27px);font-weight:900;line-height:1.25;margin:0 0 18px 0;position:relative;text-shadow:1px 1px 0 #b8a020,2px 2px 0 #a08c18,3px 3px 0 #886e10,4px 4px 0 #6e560c,5px 5px 0 #564208,6px 6px 0 #3e2e04,8px 8px 14px rgba(0,0,0,0.55),0 0 24px rgba(245,200,66,0.25);background:linear-gradient(135deg,#fff8dc 0%,#f5c842 25%,#ffd700 50%,#ffe566 65%,#f5c842 80%,#ffe08a 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">The Marines Who Came to Our Home — A Child's First Encounter With Those Who Served</h4>
 <p style="font-family:Georgia,serif;font-size:15px;color:#D0E5F8;line-height:1.85;margin:0 0 12px 0;">
