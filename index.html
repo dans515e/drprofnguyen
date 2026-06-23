@@ -1774,12 +1774,12 @@ gtag('config', 'G-31357N2P2V');</script>
 
 <!-- ═══ EXECUTIVE BIOGRAPHY ═══ -->
 <style>
-.exec-bio-3d-card{position:relative;width:100%;border-radius:18px;background:linear-gradient(165deg,#0a2540 0%,#0c447c 45%,#114f8c 70%,#0a2540 100%);padding:28px 20px 24px;border:1.5px solid rgba(201,162,39,0.55);box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 4px 0 #07182b,0 8px 0 #051221,0 12px 0 #030c16,0 16px 0 #02070d,0 22px 36px rgba(0,0,0,.45),0 36px 60px rgba(0,0,0,.30);transform:perspective(1000px) rotateX(4deg) rotateY(-3deg);transform-style:preserve-3d;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s cubic-bezier(.22,1,.36,1);will-change:transform;overflow:hidden}
+.exec-bio-3d-card{position:relative;width:100%;border-radius:18px;background:linear-gradient(165deg,#0a2540 0%,#0c447c 45%,#114f8c 70%,#0a2540 100%);padding:28px 20px 24px;border:1.5px solid rgba(201,162,39,0.55);box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 4px 0 #07182b,0 8px 0 #051221,0 12px 0 #030c16,0 16px 0 #02070d,0 22px 36px rgba(0,0,0,.45),0 36px 60px rgba(0,0,0,.30);transform:perspective(1000px) rotateX(4deg) rotateY(-3deg);transform-style:preserve-3d;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s cubic-bezier(.22,1,.36,1);will-change:transform;overflow:visible}
 .exec-bio-3d-card::before{content:'';position:absolute;top:0;left:-150%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.20),transparent);transform:skewX(-20deg);animation:ebc-sweep 5.5s ease-in-out infinite;pointer-events:none;z-index:2}
 @keyframes ebc-sweep{0%,100%{left:-150%}50%{left:150%}}
 .exec-bio-3d-card::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 42%);pointer-events:none;z-index:1}
 .exec-bio-3d-card:hover{box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 -1px 0 rgba(0,0,0,.28) inset,0 0 0 2px rgba(201,162,39,.5),0 6px 0 #07182b,0 10px 0 #051221,0 14px 0 #030c16,0 18px 0 #02070d,0 30px 50px rgba(0,0,0,.55),0 48px 80px rgba(0,0,0,.35)}
-.ebc-corner-badge{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f5c842,#c9a227);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:11px;color:#071e38;box-shadow:0 2px 8px rgba(0,0,0,.4),0 0 12px rgba(245,200,66,.5);z-index:4;animation:ebc-badge-pulse 3s ease-in-out infinite}
+.ebc-corner-badge{position:absolute;top:14px;right:14px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#eef3fc 60%,#bdd2f0 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #0c447c,0 0 0 6px rgba(12,68,124,0.25),0 0 20px rgba(12,68,124,0.45),0 2px 10px rgba(0,0,0,.5);z-index:4;animation:ebc-badge-pulse 3s ease-in-out infinite,emblemPulseRed 4s ease-in-out infinite;overflow:visible;padding:0;}
 @keyframes ebc-badge-pulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.4),0 0 12px rgba(245,200,66,.5)}50%{box-shadow:0 2px 10px rgba(0,0,0,.5),0 0 20px rgba(245,200,66,.85)}}
 .ebc-photo{position:relative;width:150px;height:150px;margin:0 auto 18px;z-index:3}
 .ebc-eyebrow{font-family:'DM Sans',Arial,sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f5c842;text-align:center;margin-bottom:14px;position:relative;z-index:3;display:flex;align-items:center;gap:8px;justify-content:center}
@@ -1809,7 +1809,32 @@ gtag('config', 'G-31357N2P2V');</script>
 
   <!-- Left: fancy 3D executive bio card -->
   <div class="exec-bio-3d-card" id="exec-bio-3d-card">
-    <div class="ebc-corner-badge">DN</div>
+    <div class="ebc-corner-badge" style="width:64px;height:64px;background:radial-gradient(circle,#eef3fc 60%,#bdd2f0 100%);box-shadow:0 0 0 3px #0c447c,0 0 0 6px rgba(12,68,124,0.25),0 0 20px rgba(12,68,124,0.45),0 2px 10px rgba(0,0,0,0.5);padding:0;overflow:visible;animation:ebc-badge-pulse 3s ease-in-out infinite,emblemPulseRed 4s ease-in-out infinite;" title="United States Marine Corps — Semper Fidelis">
+      <div class="emblem-orbit" style="inset:-8px;border-color:rgba(12,68,124,0.55);animation-direction:reverse;" aria-hidden="true"></div>
+      <svg viewBox="0 0 120 120" width="52" height="52" xmlns="http://www.w3.org/2000/svg" aria-label="United States Marine Corps emblem" style="position:relative;z-index:2;">
+        <circle cx="60" cy="60" r="56" fill="#0c447c" opacity="0.1"/>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#0c447c" stroke-width="2.5"/>
+        <circle cx="60" cy="64" r="26" fill="none" stroke="#185FA5" stroke-width="2.5"/>
+        <ellipse cx="60" cy="64" rx="14" ry="26" fill="none" stroke="#185FA5" stroke-width="1.5"/>
+        <line x1="34" y1="64" x2="86" y2="64" stroke="#185FA5" stroke-width="1.5"/>
+        <line x1="36" y1="52" x2="84" y2="52" stroke="#185FA5" stroke-width="1"/>
+        <line x1="36" y1="76" x2="84" y2="76" stroke="#185FA5" stroke-width="1"/>
+        <line x1="60" y1="44" x2="60" y2="88" stroke="#0c447c" stroke-width="4" stroke-linecap="round"/>
+        <line x1="44" y1="74" x2="76" y2="74" stroke="#0c447c" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="60" cy="44" rx="10" ry="5" fill="none" stroke="#0c447c" stroke-width="3"/>
+        <path d="M44,74 Q37,82 44,89" fill="none" stroke="#0c447c" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M76,74 Q83,82 76,89" fill="none" stroke="#0c447c" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M60,30 Q44,20 28,28 Q40,28 50,38" fill="#0c447c" opacity="0.85"/>
+        <path d="M60,30 Q76,20 92,28 Q80,28 70,38" fill="#0c447c" opacity="0.85"/>
+        <circle cx="60" cy="30" r="5" fill="#c9a227"/>
+        <text font-family="Arial" font-size="7" font-weight="700" fill="#0c447c" opacity="0.65">
+          <textPath href="#usmc-arc-ebc" startOffset="10%">U.S. MARINE CORPS · SEMPER FIDELIS ·</textPath>
+        </text>
+        <defs>
+          <path id="usmc-arc-ebc" d="M 12,60 A 48,48 0 0,1 108,60"/>
+        </defs>
+      </svg>
+    </div>
     <div class="ebc-photo">
       <div style="position:absolute;inset:-4px;border-radius:50%;background:linear-gradient(135deg,#c9a227,#f5c842,#c9a227);animation:aura-spin 6s linear infinite;filter:blur(2px);z-index:0;"></div>
       <img src="https://dans515e.github.io/drprofnguyen/DrProfNguyen.jpg"
@@ -1867,7 +1892,45 @@ gtag('config', 'G-31357N2P2V');</script>
   </div>
 
   <!-- Right: narrative biography -->
-  <div class="bio-right-card">
+  <div class="bio-right-card" style="position:relative;">
+    <!-- USMC Emblem: Eagle, Globe and Anchor -->
+    <div style="position:absolute;top:16px;right:18px;z-index:10;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;" title="United States Marine Corps">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90" width="72" height="72" style="filter:drop-shadow(0 0 8px rgba(201,162,39,0.6)) drop-shadow(0 2px 6px rgba(0,0,0,0.7));animation:usmc-emblem-pulse 3.5s ease-in-out infinite;" aria-label="USMC Eagle Globe and Anchor">
+        <style>@keyframes usmc-emblem-pulse{0%,100%{filter:drop-shadow(0 0 8px rgba(201,162,39,0.55)) drop-shadow(0 2px 6px rgba(0,0,0,0.7))}50%{filter:drop-shadow(0 0 18px rgba(201,162,39,0.95)) drop-shadow(0 2px 8px rgba(0,0,0,0.7))}}</style>
+        <!-- Globe circle -->
+        <circle cx="45" cy="52" r="24" fill="none" stroke="#c9a227" stroke-width="2.2"/>
+        <!-- Latitude lines -->
+        <ellipse cx="45" cy="52" rx="24" ry="8" fill="none" stroke="#c9a227" stroke-width="1.2" opacity="0.7"/>
+        <line x1="21" y1="52" x2="69" y2="52" stroke="#c9a227" stroke-width="1.2" opacity="0.7"/>
+        <!-- Longitude lines -->
+        <ellipse cx="45" cy="52" rx="10" ry="24" fill="none" stroke="#c9a227" stroke-width="1.2" opacity="0.7"/>
+        <ellipse cx="45" cy="52" rx="20" ry="24" fill="none" stroke="#c9a227" stroke-width="0.8" opacity="0.45"/>
+        <!-- Anchor -->
+        <line x1="45" y1="38" x2="45" y2="74" stroke="#c9a227" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="45" cy="40" r="4" fill="none" stroke="#c9a227" stroke-width="2.2"/>
+        <path d="M34 71 Q45 76 56 71" fill="none" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="34" cy="71" r="2.5" fill="#c9a227"/>
+        <circle cx="56" cy="71" r="2.5" fill="#c9a227"/>
+        <!-- Anchor crossbar -->
+        <line x1="37" y1="48" x2="53" y2="48" stroke="#c9a227" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Eagle body -->
+        <ellipse cx="45" cy="24" rx="7" ry="5" fill="#c9a227"/>
+        <!-- Eagle head -->
+        <circle cx="52" cy="19" r="4" fill="#c9a227"/>
+        <!-- Eagle beak -->
+        <path d="M56 18 L59 20 L56 21 Z" fill="#c9a227"/>
+        <!-- Eagle left wing -->
+        <path d="M38 22 Q22 12 18 18 Q26 20 35 26 Z" fill="#c9a227"/>
+        <!-- Eagle right wing -->
+        <path d="M52 22 Q64 10 70 14 Q62 18 55 26 Z" fill="#c9a227"/>
+        <!-- Eagle tail feathers -->
+        <path d="M40 28 Q45 32 50 28 Q48 35 45 36 Q42 35 40 28Z" fill="#c9a227"/>
+        <!-- Eagle talons holding globe -->
+        <path d="M41 29 Q39 35 38 38" stroke="#c9a227" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M49 29 Q51 35 52 38" stroke="#c9a227" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div style="font-family:'DM Sans',Arial,sans-serif;font-size:7.5px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#c9a227;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,0.8);line-height:1.3;">U.S. Marine Corps</div>
+    </div>
     <p style="font-family:'Source Serif 4',Georgia,serif;font-size:16.5px;color:#D0E5F8;line-height:1.9;margin-bottom:20px;">
       Dr. Daniel Schilling Weiss Nguyen was born in Hamlet 2, Huế, in the heart of Central Vietnam. In April 1975, as Communist forces closed in on Saigon, his family fled on foot — the beginning of an odyssey that would define the rest of his life. Between 1979 and 1981, he made three separate escape attempts across the South China Sea, surviving armed confrontations with Communist officials, near-capsizings in open water, and the threat of what each failure meant for his family. He arrived in the United States in 1983 speaking no English and carrying nothing. He was fourteen years old.
     </p>
