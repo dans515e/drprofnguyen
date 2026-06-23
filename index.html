@@ -1924,7 +1924,122 @@ gtag('config', 'G-31357N2P2V');</script>
 <p class="sec-label exec-sec-label">Profile overview</p>
 <span class="sec-title exec-sec-title">Executive Summary</span>
 <!-- ═══ IDENTITY RIBBON ═══ -->
-<div class="exec-ribbon" style="background:linear-gradient(135deg,#071e38 0%,#0c2d4f 60%,#0f3a66 100%);border-radius:12px;padding:28px 32px 24px;margin-bottom:28px;border-left:5px solid #c9a227;box-shadow:0 8px 32px rgba(0,0,0,0.18);">
+<div class="exec-ribbon" style="position:relative;background:linear-gradient(135deg,#071e38 0%,#0c2d4f 60%,#0f3a66 100%);border-radius:12px;padding:28px 32px 24px;margin-bottom:28px;border-left:5px solid #c9a227;box-shadow:0 8px 32px rgba(0,0,0,0.18);">
+<!-- ═══ USMC ANIMATED EMBLEM ═══ -->
+<style>
+.usmc-emblem-corner {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 88px;
+  height: 88px;
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(201,162,39,0.55)) drop-shadow(0 2px 8px rgba(0,0,0,0.7));
+}
+@keyframes usmcSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes usmcPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(201,162,39,0.5)) drop-shadow(0 2px 8px rgba(0,0,0,0.7)); }
+  50%       { filter: drop-shadow(0 0 18px rgba(245,200,66,0.9)) drop-shadow(0 0 30px rgba(255,215,0,0.5)) drop-shadow(0 2px 8px rgba(0,0,0,0.7)); }
+}
+.usmc-emblem-corner {
+  animation: usmcPulse 3s ease-in-out infinite;
+}
+.usmc-globe-ring {
+  animation: usmcSpin 18s linear infinite;
+  transform-origin: 44px 44px;
+}
+@media (max-width: 600px) {
+  .usmc-emblem-corner { width: 62px; height: 62px; top: 10px; right: 10px; }
+  .usmc-globe-ring { transform-origin: 31px 31px; }
+}
+</style>
+<svg class="usmc-emblem-corner" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg" aria-label="U.S. Marine Corps Emblem" role="img">
+  <defs>
+    <radialGradient id="usmc-gold-bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="40%" stop-color="#f5c842"/>
+      <stop offset="100%" stop-color="#a07818"/>
+    </radialGradient>
+    <radialGradient id="usmc-globe-grad" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#1a4a7a"/>
+      <stop offset="100%" stop-color="#071e38"/>
+    </radialGradient>
+    <filter id="usmc-glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer ring -->
+  <circle cx="44" cy="44" r="42" fill="none" stroke="#c9a227" stroke-width="2.2" opacity="0.85"/>
+  <circle cx="44" cy="44" r="38" fill="none" stroke="#f5c842" stroke-width="0.8" opacity="0.5"/>
+
+  <!-- Globe body -->
+  <circle cx="44" cy="46" r="22" fill="url(#usmc-globe-grad)" stroke="#c9a227" stroke-width="1.4"/>
+
+  <!-- Spinning globe latitude/longitude lines -->
+  <g class="usmc-globe-ring" stroke="#4a90d4" stroke-width="0.9" fill="none" opacity="0.75">
+    <!-- Latitude lines -->
+    <ellipse cx="44" cy="46" rx="22" ry="7"/>
+    <ellipse cx="44" cy="46" rx="22" ry="14"/>
+    <!-- Longitude arc (vertical) -->
+    <ellipse cx="44" cy="46" rx="7" ry="22"/>
+    <ellipse cx="44" cy="46" rx="14" ry="22"/>
+    <!-- Equator line -->
+    <line x1="22" y1="46" x2="66" y2="46"/>
+  </g>
+
+  <!-- Eagle body (simplified stylized eagle) -->
+  <g filter="url(#usmc-glow)">
+    <!-- Eagle wings spread -->
+    <path d="M18 30 Q26 24 32 28 Q36 22 40 25 Q42 21 44 23 Q46 21 48 25 Q52 22 56 28 Q62 24 70 30 Q64 33 58 30 Q52 27 48 30 Q46 26 44 28 Q42 26 40 30 Q36 27 30 30 Q24 33 18 30Z"
+          fill="url(#usmc-gold-bg)" stroke="#a07818" stroke-width="0.6"/>
+    <!-- Eagle head -->
+    <ellipse cx="44" cy="21" rx="5" ry="4.5" fill="#f5c842" stroke="#a07818" stroke-width="0.7"/>
+    <!-- Beak -->
+    <path d="M49 21 L52 22.5 L49 23.5Z" fill="#c9a227"/>
+    <!-- Eye -->
+    <circle cx="47" cy="20.5" r="1.1" fill="#071e38"/>
+    <!-- Eagle body connecting to globe -->
+    <path d="M40 25 Q44 29 48 25 L48 30 Q44 32 40 30Z" fill="#d4a820" opacity="0.7"/>
+  </g>
+
+  <!-- Anchor (behind globe, bottom) -->
+  <g stroke="#c9a227" stroke-width="1.8" fill="none" opacity="0.9">
+    <!-- Anchor ring at top -->
+    <circle cx="44" cy="60" r="3.5" stroke-width="1.6"/>
+    <!-- Anchor shaft -->
+    <line x1="44" y1="63" x2="44" y2="76"/>
+    <!-- Anchor crossbar -->
+    <line x1="37" y1="66" x2="51" y2="66"/>
+    <!-- Anchor flukes (bottom curves) -->
+    <path d="M44 76 Q39 74 37 71" stroke-linecap="round"/>
+    <path d="M44 76 Q49 74 51 71" stroke-linecap="round"/>
+    <!-- Anchor ring tops of flukes -->
+    <circle cx="36.5" cy="70.5" r="1.5" fill="#c9a227" stroke="none"/>
+    <circle cx="51.5" cy="70.5" r="1.5" fill="#c9a227" stroke="none"/>
+  </g>
+
+  <!-- "USMC" text arc at top -->
+  <path id="usmc-arc-top" d="M 16 44 A 28 28 0 0 1 72 44" fill="none"/>
+  <text font-family="Arial,sans-serif" font-size="7.5" font-weight="900" fill="#f5c842" letter-spacing="3" text-anchor="middle">
+    <textPath href="#usmc-arc-top" startOffset="50%">U · S · M · C</textPath>
+  </text>
+
+  <!-- Semper Fidelis text arc at bottom -->
+  <path id="usmc-arc-bot" d="M 18 50 A 28 28 0 0 0 70 50" fill="none"/>
+  <text font-family="Arial,sans-serif" font-size="5.8" font-weight="700" fill="#c9a227" letter-spacing="1.2" text-anchor="middle">
+    <textPath href="#usmc-arc-bot" startOffset="50%">SEMPER FIDELIS</textPath>
+  </text>
+
+  <!-- Decorative stars -->
+  <text x="20" y="20" font-size="7" fill="#f5c842" opacity="0.8">★</text>
+  <text x="61" y="20" font-size="7" fill="#f5c842" opacity="0.8">★</text>
+</svg>
 <div class="ribbon-flex">
 <div class="ribbon-flex-text">
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
