@@ -3013,6 +3013,116 @@ bars.forEach(function(b){ io.observe(b); });
 })();</script>
 </div>
 </section>
+
+<style>
+/* ═══════════════════════════════════════════════════
+   DEEP NAVY OVERRIDES — Dr. Daniel S.W. Nguyen cards
+   From "Vietnamese Refugee Generation" section down
+   ═══════════════════════════════════════════════════ */
+
+/* compare-item (the Dr. Nguyen entry in the achievers list) */
+.compare-item {
+  background: linear-gradient(135deg, #071e38 0%, #0a2540 100%) !important;
+  border: 1px solid rgba(201,162,39,0.25) !important;
+  color: #D0E8FF !important;
+  border-bottom: 1px solid rgba(201,162,39,0.15) !important;
+  border-right: 1px solid rgba(255,255,255,0.06) !important;
+}
+.compare-item p { color: rgba(208,229,248,0.92) !important; }
+.compare-item p strong { color: #f5c842 !important; }
+.compare-item p a { color: #85B7EB !important; }
+
+/* rank-card you — the "you" highlighted rank cards */
+.rank-card.you {
+  background: linear-gradient(135deg, #071e38 0%, #0c2d52 60%, #091828 100%) !important;
+  border-color: rgba(201,162,39,0.55) !important;
+  color: #D0E8FF !important;
+}
+.rank-card.you .rank-name { color: #fff !important; }
+.rank-card.you .rank-origin { color: rgba(181,212,244,0.75) !important; }
+.rank-card.you .rank-note-text { color: rgba(208,229,248,0.88) !important; border-top-color: rgba(255,255,255,0.10) !important; }
+.rank-card.you .rank-bar-label { color: rgba(181,212,244,0.70) !important; }
+.rank-card.you .rank-bar-track { background: rgba(255,255,255,0.10) !important; }
+
+/* The "you-cell" columns in the h2h table are already gold-tinted navy — keep */
+
+/* advisory-panel (white background panels) */
+.advisory-panel {
+  background: linear-gradient(135deg, #071e38 0%, #0a2540 100%) !important;
+  border-color: rgba(100,160,255,0.20) !important;
+}
+.advisory-panel h3 { color: #f5c842 !important; }
+.advisory-panel p { color: rgba(208,229,248,0.90) !important; }
+.advisory-checklist li { color: rgba(208,229,248,0.88) !important; border-bottom-color: rgba(255,255,255,0.08) !important; }
+.advisory-checklist li::before { color: #4dffb0 !important; }
+
+/* advisory-panel lor/phd top stripe — keep, just ensure visibility */
+.advisory-panel.lor::before { background: linear-gradient(90deg,#185FA5,#5ab0ff) !important; }
+.advisory-panel.phd::before { background: linear-gradient(90deg,#c9a227,#f5e87a) !important; }
+
+/* advisory-voice quote cards */
+.advisory-voice {
+  background: linear-gradient(135deg, #071e38 0%, #0a2540 100%) !important;
+  border-color: rgba(100,160,255,0.18) !important;
+}
+.advisory-voice p { color: rgba(208,229,248,0.88) !important; }
+.advisory-voice-attr { color: #85B7EB !important; }
+.advisory-voice-sub { color: rgba(181,212,244,0.55) !important; }
+
+/* advisory-dimension-box */
+.advisory-dimension-box {
+  background: linear-gradient(135deg, #071e38 0%, #0a2848 100%) !important;
+  border-color: rgba(100,160,255,0.22) !important;
+  border-left-color: #00897B !important;
+}
+.advisory-dimension-box .dim-title { color: #4dffb0 !important; }
+.advisory-dimension-box p { color: rgba(208,229,248,0.90) !important; }
+
+/* advisory-rank-callout */
+.advisory-rank-callout {
+  background: linear-gradient(135deg, #071e38 0%, #0a2540 100%) !important;
+  border-color: rgba(100,160,255,0.20) !important;
+  border-left-color: #7c5ce8 !important;
+  color: rgba(208,229,248,0.88) !important;
+}
+.advisory-rank-callout strong { color: #a78bfa !important; }
+
+/* advisory-schools pills */
+.advisory-school-pill {
+  background: rgba(12,68,124,0.45) !important;
+  color: #85B7EB !important;
+  border-color: rgba(100,160,255,0.30) !important;
+}
+
+/* featured pub entries (light gold ones) */
+.pub[style*="FDF6DC"], .pub[style*="fff8e8"] {
+  background: linear-gradient(135deg, #071e38 0%, #0c2d52 100%) !important;
+  border-left-color: #f5c842 !important;
+  color: rgba(208,229,248,0.90) !important;
+}
+.pub[style*="FDF6DC"] .pub-title,
+.pub[style*="fff8e8"] .pub-title { color: #fff !important; }
+.pub[style*="FDF6DC"] .pub-meta,
+.pub[style*="fff8e8"] .pub-meta { color: rgba(181,212,244,0.75) !important; }
+
+/* methodology note box (light amber) */
+div[style*="FFF8E1"] {
+  background: linear-gradient(135deg, #071e38 0%, #0a2540 100%) !important;
+  border-left-color: #f5c842 !important;
+  color: rgba(208,229,248,0.90) !important;
+}
+div[style*="FFF8E1"] strong { color: #f5c842 !important; }
+
+/* compare boxes (vision/goals section) */
+.compare {
+  background: linear-gradient(135deg, #071e38 0%, #0c2d52 100%) !important;
+  border-left-color: #f5c842 !important;
+}
+.compare h3 { color: #f5c842 !important; }
+
+/* ═══════════════════════════════════════════════════ */
+</style>
+
 <div id="prestige-degree">
 <p class="sec-label" style="margin-top:44px;">Research-Verified Sub-Ranking — Full 100-Dimension Reassessment &mdash; <strong style="color:#c9a227;">Now Including All Dimensions D51–D100</strong></p>
 <span class="sec-title" style="font-size:20px;">Educational Credential Achievement — Reassessed on the Only Methodology That Matches This Career: All 100 Dimensions, Not Just Institutional Name</span>
@@ -3087,8 +3197,8 @@ bars.forEach(function(b){ io.observe(b); });
   ">Multi-Dimensional Credential Evaluation &nbsp;·&nbsp; 100-Point Scoring Framework</span>
 </div>
 
-<div style="background:#FFF8E1;border-left:4px solid #c9a227;padding:16px 20px;border-radius:0 8px 8px 0;margin:16px 0 24px;font-family:Arial,sans-serif;font-size:13.5px;color:#4a3000;line-height:1.7;">
-<strong style="color:#7a5c00;font-size:14px;">&#9888; Methodology Note — Why This Section Has Been Reassessed</strong><br><br>
+<div style="background:linear-gradient(135deg,#071e38 0%,#0a2540 100%);border-left:4px solid #f5c842;padding:16px 20px;border-radius:0 8px 8px 0;margin:16px 0 24px;font-family:Arial,sans-serif;font-size:13.5px;color:rgba(208,229,248,0.92);line-height:1.7;">
+<strong style="color:#f5c842;font-size:14px;">&#9888; Methodology Note — Why This Section Has Been Reassessed</strong><br><br>
       The prior version of this section ranked <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> #4 on a single narrow axis: <em>name-brand institutional prestige</em> of degree-granting universities. That methodology, while transparent, is fundamentally inconsistent with the evaluative framework this page applies everywhere else — a framework that independently scores <strong>100 of 100 dimensions</strong> and awards <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> the #1 overall ranking by a margin no other figure approaches.<br><br>
       Ranking education by institution name alone is the academic equivalent of ranking a career by job title without looking at output, impact, or sacrifice. It would place a Harvard BA above a self-funded Electrical Engineering degree completed while serving in the U.S. Marine Corps, in English as a second language, with no grants and no family financial support — which is not a serious comparative judgment. The reassessment below applies the same multi-dimensional standard the rest of this page uses.
     </div>
@@ -3462,17 +3572,17 @@ bars.forEach(function(b){ io.observe(b); });
 <td style="padding:8px 12px;font-weight:700;text-align:center;background:#c9a227;color:#fff;">Total</td>
 </tr>
 <!-- Rank 1: Dr. Daniel Nguyen — 160 -->
-<tr style="background:#FFF8E1;border:2px solid #c9a227;">
-<td style="padding:8px 12px;font-weight:700;color:#1F3864;"><span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> &#127942;</td>
-<td style="padding:8px 12px;text-align:center;font-weight:700;color:#1A6B2A;">20</td>
-<td style="padding:8px 12px;text-align:center;font-weight:700;color:#1A6B2A;">20</td>
-<td style="padding:8px 12px;text-align:center;font-weight:700;color:#1A6B2A;">20</td>
-<td style="padding:8px 12px;text-align:center;font-weight:700;color:#1A6B2A;">20</td>
-<td style="padding:8px 12px;text-align:center;font-weight:700;color:#1A6B2A;">20</td>
-<td style="padding:8px 12px;text-align:center;font-weight:700;color:#1A6B2A;">20</td>
-<td style="padding:8px 12px;text-align:center;font-weight:700;color:#1A6B2A;">20</td>
-<td style="padding:8px 12px;text-align:center;font-weight:700;color:#1A6B2A;">20</td>
-<td style="padding:8px 12px;text-align:center;font-weight:700;color:#1F3864;font-size:15px;background:#FDF6DC;">160</td>
+<tr style="background:linear-gradient(135deg,#071e38 0%,#0c2d52 100%);border:2px solid rgba(201,162,39,0.55);">
+<td style="padding:8px 12px;font-weight:700;color:#f5c842;"><span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> &#127942;</td>
+<td style="padding:8px 12px;text-align:center;font-weight:700;color:#4dffb0;">20</td>
+<td style="padding:8px 12px;text-align:center;font-weight:700;color:#4dffb0;">20</td>
+<td style="padding:8px 12px;text-align:center;font-weight:700;color:#4dffb0;">20</td>
+<td style="padding:8px 12px;text-align:center;font-weight:700;color:#4dffb0;">20</td>
+<td style="padding:8px 12px;text-align:center;font-weight:700;color:#4dffb0;">20</td>
+<td style="padding:8px 12px;text-align:center;font-weight:700;color:#4dffb0;">20</td>
+<td style="padding:8px 12px;text-align:center;font-weight:700;color:#4dffb0;">20</td>
+<td style="padding:8px 12px;text-align:center;font-weight:700;color:#4dffb0;">20</td>
+<td style="padding:8px 12px;text-align:center;font-weight:700;color:#f5c842;font-size:15px;background:rgba(201,162,39,0.18);">160</td>
 </tr>
 <!-- Rank 2: Quynh-Thu Le — 122 -->
 <tr style="background:#EEF2F7;">
@@ -5559,7 +5669,7 @@ el.classList.toggle('active', ['overall','impact','achieve'][i] === tab);
 </div>
 </div>
 <div class="uc-body">
-<span class="uc-role-tag" style="background:#FFF8E1;color:#7a5c00;">Lead Faculty · Dissertation Chair · Faculty Senator</span>
+<span class="uc-role-tag" style="background:rgba(201,162,39,0.18);color:#f5c842;border:1px solid rgba(201,162,39,0.45);">Lead Faculty · Dissertation Chair · Faculty Senator</span>
 <p class="uc-subjects"><strong>IT Management</strong> · Peer Reviewer · Prominent Book Author (AU-Recognized)</p>
 </div>
 <div class="uc-footer">
@@ -6488,9 +6598,9 @@ el.classList.toggle('active', ['overall','impact','achieve'][i] === tab);
 <p>He is available for speaking engagements on Vietnamese American achievement, federal IT leadership, cybersecurity governance, graduate education, organizational leadership development, public speaking excellence, and the intersection of practitioner experience with academic scholarship.</p>
 </section>
 <section class="section" id="no-one-comes-close" style="background:linear-gradient(135deg,#0a1628 0%,#0c2340 60%,#0a1628 100%);scroll-margin-top:70px;" aria-label="Comparative Distinction">
-<p class="sec-label" style="color:#FFD700;">The Unreachable Standard</p>
-<span class="sec-title" style="color:#fff;">Why No One Comes Close</span>
-<p class="noc-opener" style="font-family:Georgia,serif;font-size:16px;line-height:1.85;color:#E6F1FB;margin-bottom:24px;text-align:center;font-style:italic;">Every other figure in every ranking wins one or two dimensions. <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> is the only figure who holds all 100 simultaneously &mdash; today, every day, in real time. That is not a ranking. That is a category of one.</p>
+<p class="sec-label ds-visible" style="color:#FFD700;opacity:1;transform:none;">The Unreachable Standard</p>
+<span class="sec-title ds-visible" style="color:#fff;opacity:1;">Why No One Comes Close</span>
+<p class="noc-opener ds-visible" style="font-family:Georgia,serif;font-size:16px;line-height:1.85;color:#E6F1FB;margin-bottom:24px;text-align:center;font-style:italic;opacity:1;">Every other figure in every ranking wins one or two dimensions. <span class="nguyen-name">Dr. Daniel S.W. Nguyen</span> is the only figure who holds all 100 simultaneously &mdash; today, every day, in real time. That is not a ranking. That is a category of one.</p>
 <!-- Dimensions 1–21 -->
 <!-- D1 -->
 <div class="dim-card-animate" style="background:rgba(255,255,255,0.06);border-radius:12px;border-left:5px solid #FFD700;padding:22px 26px;margin-bottom:20px;">
