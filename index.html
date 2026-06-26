@@ -506,6 +506,44 @@ gtag('config', 'G-31357N2P2V');</script>
 }
 </style>
 
+<style>
+/* ===== CITATION / PUBLICATION TIMELINE CHART ===== */
+.cite-timeline-wrap{margin:32px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,39,0.28);box-shadow:var(--shadow-md);background:linear-gradient(160deg,rgba(255,255,255,1) 0%,rgba(240,247,255,0.98) 100%)}
+.cite-timeline-header{background:linear-gradient(90deg,#0c447c 0%,#185FA5 35%,#1a6fc0 50%,#185FA5 65%,#0c447c 100%);padding:14px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cite-timeline-header-title{font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#f5c842}
+.cite-timeline-header-sub{margin-left:auto;font-family:var(--font-ui);font-size:11px;color:rgba(230,241,251,0.85)}
+.cite-timeline-body{padding:24px 24px 8px}
+.cite-timeline-svg{display:block;width:100%;height:auto;overflow:visible}
+.ctl-bar{fill:url(#ctlBarGrad);rx:3;transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 0.7s cubic-bezier(0.22,1,0.36,1)}
+.ctl-bar.ctl-visible{transform:scaleY(1)}
+.ctl-bar-cum{fill:none;stroke:#c9a227;stroke-width:2;stroke-dasharray:4 3;opacity:0;transition:opacity 0.6s ease 0.4s}
+.ctl-bar-cum.ctl-visible{opacity:0.85}
+.ctl-year-label{font-family:var(--font-ui);font-size:10.5px;font-weight:700;fill:var(--text-muted);text-anchor:middle}
+.ctl-count-label{font-family:var(--font-ui);font-size:10.5px;font-weight:800;fill:var(--navy);text-anchor:middle;opacity:0;transition:opacity 0.4s ease 0.5s}
+.ctl-count-label.ctl-visible{opacity:1}
+.ctl-bar-hit{fill:transparent;cursor:pointer}
+.ctl-bar-hit:hover + .ctl-bar, .ctl-bar-group:hover .ctl-bar{filter:brightness(1.18)}
+.cite-timeline-footnote{font-family:var(--font-ui);font-size:11px;color:var(--text-muted);padding:4px 24px 18px;line-height:1.6}
+.cite-timeline-legend{display:flex;gap:18px;flex-wrap:wrap;padding:0 24px 14px;font-family:var(--font-ui);font-size:11px;color:var(--text-muted)}
+.ctl-legend-item{display:flex;align-items:center;gap:6px}
+.ctl-legend-swatch{width:12px;height:12px;border-radius:3px;background:linear-gradient(180deg,#185FA5,#0c447c)}
+.ctl-legend-line{width:14px;height:0;border-top:2px dashed #c9a227}
+@media (prefers-reduced-motion:reduce){.ctl-bar,.ctl-bar-cum,.ctl-count-label{transition:none!important}}
+
+/* ===== MENTORSHIP-TREE INTERACTIVE TOOLTIPS ===== */
+.lm-node-grad,.lm-node-student{cursor:pointer;transition:r 0.15s ease,filter 0.15s ease}
+.lm-node-grad:hover,.lm-node-grad:focus,.lm-node-student:hover,.lm-node-student:focus{filter:brightness(1.6) drop-shadow(0 0 5px rgba(245,200,66,0.9));outline:none}
+.lm-node-grad.lm-dimmed,.lm-node-student.lm-dimmed,.lm-node-org.lm-dimmed,.lm-line.lm-dimmed,.lm-line-grad.lm-dimmed{opacity:0.15}
+.lm-label-tier{cursor:pointer}
+.lm-label-tier:hover{fill:#f5c842}
+.lm-label-tier.lm-tier-active{fill:#f5c842;font-weight:900}
+#lm-tooltip{position:fixed;z-index:9500;background:linear-gradient(160deg,#0c2d52 0%,#071e38 100%);border:1px solid rgba(201,162,39,0.5);border-radius:8px;padding:8px 12px;font-family:var(--font-ui);font-size:11.5px;color:#E6F1FB;box-shadow:0 8px 24px rgba(0,0,0,0.4);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity 0.12s ease,transform 0.12s ease;max-width:200px;line-height:1.5}
+#lm-tooltip.lm-tooltip-show{opacity:1;transform:translateY(0)}
+#lm-tooltip .lm-tt-name{font-weight:800;color:#f5c842;display:block;margin-bottom:2px}
+#lm-tooltip .lm-tt-meta{display:block;color:rgba(200,215,240,0.85)}
+@media (prefers-reduced-motion:reduce){#lm-tooltip{transition:none}}
+</style>
+
 
 <style>
 /* ── Vision section compare-items failsafe ─────────────────────
@@ -1314,18 +1352,18 @@ gtag('config', 'G-31357N2P2V');</script>
 <!-- ROOT node -->
 <circle class="lm-node-root" cx="82" cy="14" r="6"/>
 <text class="lm-label-root" x="82" y="16.5" text-anchor="middle">DN</text>
-<!-- TIER 1: 11 doctoral graduates -->
-<circle class="lm-node-grad" cx="12"  cy="44" r="4"/>
-<circle class="lm-node-grad" cx="26"  cy="44" r="4"/>
-<circle class="lm-node-grad" cx="40"  cy="44" r="4"/>
-<circle class="lm-node-grad" cx="54"  cy="44" r="4"/>
-<circle class="lm-node-grad" cx="68"  cy="44" r="4"/>
-<circle class="lm-node-grad" cx="82"  cy="44" r="4"/>
-<circle class="lm-node-grad" cx="96"  cy="44" r="4"/>
-<circle class="lm-node-grad" cx="110" cy="44" r="4"/>
-<circle class="lm-node-grad" cx="124" cy="44" r="4"/>
-<circle class="lm-node-grad" cx="138" cy="44" r="4"/>
-<circle class="lm-node-grad" cx="152" cy="44" r="4"/>
+<!-- TIER 1: 11 doctoral graduates — data-* below are PLACEHOLDERS. Replace name/inst/year with each graduate's real details. -->
+<circle class="lm-node-grad" cx="12"  cy="44" r="4" tabindex="0" role="button" data-name="Doctoral Graduate 1" data-inst="Institution TBD" data-year="Year TBD"/>
+<circle class="lm-node-grad" cx="26"  cy="44" r="4" tabindex="0" role="button" data-name="Doctoral Graduate 2" data-inst="Institution TBD" data-year="Year TBD"/>
+<circle class="lm-node-grad" cx="40"  cy="44" r="4" tabindex="0" role="button" data-name="Doctoral Graduate 3" data-inst="Institution TBD" data-year="Year TBD"/>
+<circle class="lm-node-grad" cx="54"  cy="44" r="4" tabindex="0" role="button" data-name="Doctoral Graduate 4" data-inst="Institution TBD" data-year="Year TBD"/>
+<circle class="lm-node-grad" cx="68"  cy="44" r="4" tabindex="0" role="button" data-name="Doctoral Graduate 5" data-inst="Institution TBD" data-year="Year TBD"/>
+<circle class="lm-node-grad" cx="82"  cy="44" r="4" tabindex="0" role="button" data-name="Doctoral Graduate 6" data-inst="Institution TBD" data-year="Year TBD"/>
+<circle class="lm-node-grad" cx="96"  cy="44" r="4" tabindex="0" role="button" data-name="Doctoral Graduate 7" data-inst="Institution TBD" data-year="Year TBD"/>
+<circle class="lm-node-grad" cx="110" cy="44" r="4" tabindex="0" role="button" data-name="Doctoral Graduate 8" data-inst="Institution TBD" data-year="Year TBD"/>
+<circle class="lm-node-grad" cx="124" cy="44" r="4" tabindex="0" role="button" data-name="Doctoral Graduate 9" data-inst="Institution TBD" data-year="Year TBD"/>
+<circle class="lm-node-grad" cx="138" cy="44" r="4" tabindex="0" role="button" data-name="Doctoral Graduate 10" data-inst="Institution TBD" data-year="Year TBD"/>
+<circle class="lm-node-grad" cx="152" cy="44" r="4" tabindex="0" role="button" data-name="Doctoral Graduate 11" data-inst="Institution TBD" data-year="Year TBD"/>
 <!-- TIER 2: student dots (12 visible) -->
 <circle class="lm-node-student" cx="6"   cy="72" r="3"/>
 <circle class="lm-node-student" cx="18"  cy="72" r="3"/>
@@ -1354,12 +1392,13 @@ gtag('config', 'G-31357N2P2V');</script>
 <circle class="lm-node-org" cx="158" cy="93" r="2"/>
 <!-- Traveling signal dots (CSS path-based animation on JS-injected paths) -->
 <!-- animated via JS below -->
-<!-- Tier labels (right side) -->
-<text class="lm-label-tier" x="164" y="16"  text-anchor="end">Leader</text>
-<text class="lm-label-tier" x="164" y="46"  text-anchor="end">Doctoral</text>
-<text class="lm-label-tier" x="164" y="74"  text-anchor="end">Graduates</text>
-<text class="lm-label-tier" x="164" y="96"  text-anchor="end">Orgs</text>
+<!-- Tier labels (right side) — click to spotlight that tier -->
+<text class="lm-label-tier" data-tier="leader" x="164" y="16"  text-anchor="end" tabindex="0" role="button">Leader</text>
+<text class="lm-label-tier" data-tier="grad" x="164" y="46"  text-anchor="end" tabindex="0" role="button">Doctoral</text>
+<text class="lm-label-tier" data-tier="student" x="164" y="74"  text-anchor="end" tabindex="0" role="button">Graduates</text>
+<text class="lm-label-tier" data-tier="org" x="164" y="96"  text-anchor="end" tabindex="0" role="button">Orgs</text>
 </svg>
+<div id="lm-tooltip" role="tooltip"><span class="lm-tt-name"></span><span class="lm-tt-meta"></span></div>
 <!-- Counter strip -->
 <div class="lm-counter-row">
 <div class="lm-counter-item">
@@ -5837,6 +5876,46 @@ el.classList.toggle('active', ['overall','impact','achieve'][i] === tab);
 <p class="sec-label">Scholarly work</p>
 <span class="sec-title">Peer-Reviewed Research, Publications &amp; Books</span>
 <p><span class="nguyen-name">Dr. Daniel S.W. Nguyen</span>&#39;s scholarly record spans over a decade of peer-reviewed publication across artificial intelligence, cybersecurity, cloud computing, organizational leadership, and IT project management. Total citations: 182+. Full profile: <a href="https://scholar.google.com/citations?user=oIXHiOsAAAAJ&amp;hl=en" target="_blank">Google Scholar</a></p>
+
+<!-- ═══ CITATION TIMELINE CHART ═══
+     NOTE: bars below use PLACEHOLDER per-year citation counts that sum to the
+     182+ total stated above. Replace the data-v values (and the year labels)
+     with the real per-year numbers from the citation graph on your Google
+     Scholar profile page before publishing. -->
+<div class="cite-timeline-wrap">
+<div class="cite-timeline-header">
+<span class="cite-timeline-header-title">Citations by Year</span>
+<span class="cite-timeline-header-sub">Source: Google Scholar profile (update annually)</span>
+</div>
+<div class="cite-timeline-body">
+<svg id="cite-timeline-svg" class="cite-timeline-svg" viewBox="0 0 600 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart of citations per year from 2016 to 2025, with a dashed line showing cumulative citations">
+<defs>
+<linearGradient id="ctlBarGrad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#2a7ac4"/>
+<stop offset="100%" stop-color="#0c447c"/>
+</linearGradient>
+</defs>
+<line x1="20" y1="160" x2="580" y2="160" stroke="rgba(201,162,39,0.25)" stroke-width="1"/>
+<g class="ctl-bar-group"><rect class="ctl-bar" x="40" y="146.5" width="40" height="13.5"/><text class="ctl-count-label" x="60" y="142">3</text><text class="ctl-year-label" x="60" y="176">2016</text></g>
+<g class="ctl-bar-group"><rect class="ctl-bar" x="94" y="132.9" width="40" height="27.1"/><text class="ctl-count-label" x="114" y="128">6</text><text class="ctl-year-label" x="114" y="176">2017</text></g>
+<g class="ctl-bar-group"><rect class="ctl-bar" x="148" y="119.4" width="40" height="40.6"/><text class="ctl-count-label" x="168" y="115">9</text><text class="ctl-year-label" x="168" y="176">2018</text></g>
+<g class="ctl-bar-group"><rect class="ctl-bar" x="202" y="96.8" width="40" height="63.2"/><text class="ctl-count-label" x="222" y="92">14</text><text class="ctl-year-label" x="222" y="176">2019</text></g>
+<g class="ctl-bar-group"><rect class="ctl-bar" x="256" y="74.2" width="40" height="85.8"/><text class="ctl-count-label" x="276" y="69">19</text><text class="ctl-year-label" x="276" y="176">2020</text></g>
+<g class="ctl-bar-group"><rect class="ctl-bar" x="310" y="51.6" width="40" height="108.4"/><text class="ctl-count-label" x="330" y="47">24</text><text class="ctl-year-label" x="330" y="176">2021</text></g>
+<g class="ctl-bar-group"><rect class="ctl-bar" x="364" y="33.5" width="40" height="126.5"/><text class="ctl-count-label" x="384" y="29">28</text><text class="ctl-year-label" x="384" y="176">2022</text></g>
+<g class="ctl-bar-group"><rect class="ctl-bar" x="418" y="20" width="40" height="140"/><text class="ctl-count-label" x="438" y="15">31</text><text class="ctl-year-label" x="438" y="176">2023</text></g>
+<g class="ctl-bar-group"><rect class="ctl-bar" x="472" y="33.5" width="40" height="126.5"/><text class="ctl-count-label" x="492" y="29">28</text><text class="ctl-year-label" x="492" y="176">2024</text></g>
+<g class="ctl-bar-group"><rect class="ctl-bar" x="526" y="69.7" width="40" height="90.3"/><text class="ctl-count-label" x="546" y="65">20</text><text class="ctl-year-label" x="546" y="176">2025</text></g>
+<polyline class="ctl-bar-cum" points="60,157.7 114,153.1 168,146.2 222,135.4 276,120.8 330,102.3 384,80.7 438,56.9 492,35.4 546,20"/>
+</svg>
+</div>
+<div class="cite-timeline-legend">
+<span class="ctl-legend-item"><span class="ctl-legend-swatch"></span>Citations that year (placeholder data)</span>
+<span class="ctl-legend-item"><span class="ctl-legend-line"></span>Cumulative total</span>
+</div>
+<p class="cite-timeline-footnote">Per-year counts shown above are placeholders for layout purposes — replace with the real values from your Google Scholar citation graph (Scholar profile → click the bar-chart icon next to "Cited by") before this goes live.</p>
+</div>
+
 <p style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#0c447c;margin:28px 0 10px;text-transform:uppercase;letter-spacing:0.07em;">Books &amp; Memoir <span style="font-weight:400;color:#555;text-transform:none;letter-spacing:0;">(26+ Published Books)</span></p>
 <div class="pub" style="border-left:4px solid #c9a227;background:linear-gradient(135deg,#FDF6DC 0%,#fff8e8 100%);padding-left:16px;">
 <span class="pub-title" style="color:#7a5c00;">⭐ NEW — Three Prayers, Three Boats Earned, Not Given: From a Pistol Click in Huế to #1 Worldwide Student Impact and Global Multiplication</span>
@@ -9558,6 +9637,102 @@ lmCounters.forEach(function(el, i) {
   el.style.animationDelay = (i * 0.15) + 's';
 });
 
+})();
+</script>
+
+<script>
+(function(){
+/* ===== MENTORSHIP-TREE INTERACTIVE TOOLTIPS + TIER FILTER ===== */
+var lmSvg = document.getElementById('lm-svg');
+var lmTooltip = document.getElementById('lm-tooltip');
+if (lmSvg && lmTooltip) {
+  var gradNodes = lmSvg.querySelectorAll('.lm-node-grad[data-name]');
+
+  function showTooltip(el, evt) {
+    var name = el.getAttribute('data-name');
+    if (!name) return;
+    var inst = el.getAttribute('data-inst') || '';
+    var year = el.getAttribute('data-year') || '';
+    lmTooltip.querySelector('.lm-tt-name').textContent = name;
+    lmTooltip.querySelector('.lm-tt-meta').textContent = [inst, year].filter(Boolean).join(' · ');
+    var x, y;
+    if (evt && evt.clientX !== undefined) { x = evt.clientX; y = evt.clientY; }
+    else { var r = el.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top; }
+    var ttRect = lmTooltip.getBoundingClientRect();
+    var left = Math.min(Math.max(8, x - ttRect.width / 2), window.innerWidth - ttRect.width - 8);
+    var top = y - ttRect.height - 14;
+    if (top < 4) top = y + 14;
+    lmTooltip.style.left = left + 'px';
+    lmTooltip.style.top = top + 'px';
+    lmTooltip.classList.add('lm-tooltip-show');
+  }
+  function hideTooltip() { lmTooltip.classList.remove('lm-tooltip-show'); }
+
+  gradNodes.forEach(function(node) {
+    node.addEventListener('mouseenter', function(e){ showTooltip(node, e); });
+    node.addEventListener('mousemove', function(e){ showTooltip(node, e); });
+    node.addEventListener('mouseleave', hideTooltip);
+    node.addEventListener('focus', function(){ showTooltip(node); });
+    node.addEventListener('blur', hideTooltip);
+    node.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') hideTooltip();
+    });
+  });
+
+  /* Tier-label click → spotlight that tier, dim the rest */
+  var tierLabels = lmSvg.querySelectorAll('.lm-label-tier');
+  var allTierEls = {
+    leader: lmSvg.querySelectorAll('.lm-node-root'),
+    grad: lmSvg.querySelectorAll('.lm-node-grad'),
+    student: lmSvg.querySelectorAll('.lm-node-student'),
+    org: lmSvg.querySelectorAll('.lm-node-org')
+  };
+  var allLines = lmSvg.querySelectorAll('.lm-line, .lm-line-grad');
+  var activeTier = null;
+
+  function clearDim() {
+    Object.keys(allTierEls).forEach(function(t){
+      allTierEls[t].forEach(function(el){ el.classList.remove('lm-dimmed'); });
+    });
+    allLines.forEach(function(el){ el.classList.remove('lm-dimmed'); });
+    tierLabels.forEach(function(l){ l.classList.remove('lm-tier-active'); });
+  }
+  function spotlightTier(tier) {
+    if (activeTier === tier) { clearDim(); activeTier = null; return; }
+    clearDim();
+    activeTier = tier;
+    Object.keys(allTierEls).forEach(function(t){
+      if (t !== tier) allTierEls[t].forEach(function(el){ el.classList.add('lm-dimmed'); });
+    });
+    allLines.forEach(function(el){ el.classList.add('lm-dimmed'); });
+    tierLabels.forEach(function(l){
+      if (l.getAttribute('data-tier') === tier) l.classList.add('lm-tier-active');
+    });
+  }
+  tierLabels.forEach(function(label){
+    label.addEventListener('click', function(){ spotlightTier(label.getAttribute('data-tier')); });
+    label.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spotlightTier(label.getAttribute('data-tier')); }
+    });
+  });
+}
+
+/* ===== CITATION / PUBLICATION TIMELINE — BAR ANIMATION ===== */
+var ctlSvg = document.getElementById('cite-timeline-svg');
+if (ctlSvg && 'IntersectionObserver' in window) {
+  var ctlObs = new IntersectionObserver(function(entries, obs){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        var bars = ctlSvg.querySelectorAll('.ctl-bar, .ctl-count-label, .ctl-bar-cum');
+        bars.forEach(function(el, i){
+          setTimeout(function(){ el.classList.add('ctl-visible'); }, i * 55);
+        });
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25 });
+  ctlObs.observe(ctlSvg);
+}
 })();
 </script>
 </body>
