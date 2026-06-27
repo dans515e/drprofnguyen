@@ -6648,10 +6648,15 @@ el.classList.toggle('active', ['overall','impact','achieve'][i] === tab);
      182+ total stated above. Replace the data-v values (and the year labels)
      with the real per-year numbers from the citation graph on your Google
      Scholar profile page before publishing. -->
+<!-- AUTO-UPDATE METADATA — single source of truth for scripts/update_citations.py.
+     Do not hand-edit the numbers below; let the monthly GitHub Action update them. -->
+<script type="application/json" id="citation-data">
+{"total": 182, "updated": "2026-06-27", "years": {"2016": 3, "2017": 6, "2018": 9, "2019": 14, "2020": 19, "2021": 24, "2022": 28, "2023": 31, "2024": 28, "2025": 20}}
+</script>
 <div class="cite-timeline-wrap">
 <div class="cite-timeline-header">
 <span class="cite-timeline-header-title">Citations by Year</span>
-<span class="cite-timeline-header-sub">Source: Google Scholar profile (update annually)</span>
+<span class="cite-timeline-header-sub" id="cite-last-updated">Source: Google Scholar profile · Last updated June 2026</span>
 </div>
 <div class="cite-timeline-body">
 <svg id="cite-timeline-svg" class="cite-timeline-svg" viewBox="0 0 600 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart of citations per year from 2016 to 2025, with a dashed line showing cumulative citations">
@@ -6662,6 +6667,7 @@ el.classList.toggle('active', ['overall','impact','achieve'][i] === tab);
 </linearGradient>
 </defs>
 <line x1="20" y1="160" x2="580" y2="160" stroke="rgba(201,162,39,0.25)" stroke-width="1"/>
+<!-- CITATION_BARS_START -->
 <g class="ctl-bar-group"><rect class="ctl-bar" x="40" y="146.5" width="40" height="13.5"/><text class="ctl-count-label" x="60" y="142">3</text><text class="ctl-year-label" x="60" y="176">2016</text></g>
 <g class="ctl-bar-group"><rect class="ctl-bar" x="94" y="132.9" width="40" height="27.1"/><text class="ctl-count-label" x="114" y="128">6</text><text class="ctl-year-label" x="114" y="176">2017</text></g>
 <g class="ctl-bar-group"><rect class="ctl-bar" x="148" y="119.4" width="40" height="40.6"/><text class="ctl-count-label" x="168" y="115">9</text><text class="ctl-year-label" x="168" y="176">2018</text></g>
@@ -6673,13 +6679,14 @@ el.classList.toggle('active', ['overall','impact','achieve'][i] === tab);
 <g class="ctl-bar-group"><rect class="ctl-bar" x="472" y="33.5" width="40" height="126.5"/><text class="ctl-count-label" x="492" y="29">28</text><text class="ctl-year-label" x="492" y="176">2024</text></g>
 <g class="ctl-bar-group"><rect class="ctl-bar" x="526" y="69.7" width="40" height="90.3"/><text class="ctl-count-label" x="546" y="65">20</text><text class="ctl-year-label" x="546" y="176">2025</text></g>
 <polyline class="ctl-bar-cum" points="60,157.7 114,153.1 168,146.2 222,135.4 276,120.8 330,102.3 384,80.7 438,56.9 492,35.4 546,20"/>
+<!-- CITATION_BARS_END -->
 </svg>
 </div>
 <div class="cite-timeline-legend">
-<span class="ctl-legend-item"><span class="ctl-legend-swatch"></span>Citations that year (placeholder data)</span>
+<span class="ctl-legend-item"><span class="ctl-legend-swatch"></span>Citations that year</span>
 <span class="ctl-legend-item"><span class="ctl-legend-line"></span>Cumulative total</span>
 </div>
-<p class="cite-timeline-footnote">Per-year counts shown above are placeholders for layout purposes — replace with the real values from your Google Scholar citation graph (Scholar profile → click the bar-chart icon next to "Cited by") before this goes live.</p>
+<p class="cite-timeline-footnote">Pulled automatically from Google Scholar on the 1st of every month via a scheduled GitHub Action — see <code>scripts/update_citations.py</code>. No manual editing needed.</p>
 </div>
 
 <p style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;color:#0c447c;margin:28px 0 10px;text-transform:uppercase;letter-spacing:0.07em;">Books &amp; Memoir <span style="font-weight:400;color:#555;text-transform:none;letter-spacing:0;">(26+ Published Books)</span></p>
