@@ -1955,34 +1955,40 @@ gtag('config', 'G-31357N2P2V');</script>
 
 <!-- ── THREE CORNER ANIMATIONS (top-right of name heading) ── -->
 <style>
-/* USA Flag */
-@keyframes flag-wave{0%,100%{transform:skewX(0deg) scaleX(1)}25%{transform:skewX(-3deg) scaleX(0.97)}75%{transform:skewX(3deg) scaleX(1.03)}}
-@keyframes flag-glow{0%,100%{filter:drop-shadow(0 0 4px rgba(178,34,34,0.5))}50%{filter:drop-shadow(0 0 10px rgba(178,34,34,0.9)) drop-shadow(0 0 18px rgba(0,0,128,0.5))}}
-/* EGA (reuse global ega-* keyframes from earlier if present, else define) */
+/* USA Flag — bigger gust, faster ripple */
+@keyframes flag-wave{0%,100%{transform:skewX(0deg) scaleX(1) scaleY(1)}20%{transform:skewX(-10deg) scaleX(0.92) scaleY(1.04)}50%{transform:skewX(5deg) scaleX(1.06) scaleY(0.96)}80%{transform:skewX(-7deg) scaleX(0.95) scaleY(1.03)}}
+@keyframes flag-glow{0%,100%{filter:drop-shadow(0 0 4px rgba(178,34,34,0.5))}50%{filter:drop-shadow(0 0 16px rgba(178,34,34,1)) drop-shadow(0 0 28px rgba(0,0,128,0.75))}}
+@keyframes flag-gust{0%,100%{transform:scale(1) rotate(0deg)}45%{transform:scale(1.09) rotate(-2deg)}55%{transform:scale(1.09) rotate(-2deg)}}
+.c-flag-svg{animation:flag-glow 2.2s ease-in-out infinite,flag-gust 3.6s ease-in-out infinite}
+/* EGA — faster spin, stronger wing flap and anchor swing */
 @keyframes corner-ega-spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-@keyframes corner-ega-anchor{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.75;transform:scale(0.94)}}
-@keyframes corner-ega-wings{0%,100%{transform:scaleY(1)}35%{transform:scaleY(0.86)}65%{transform:scaleY(1.08)}}
+@keyframes corner-ega-anchor{0%,100%{opacity:1;transform:scale(1) rotate(0deg)}30%{opacity:0.8;transform:scale(0.84) rotate(-5deg)}60%{opacity:1;transform:scale(1.12) rotate(4deg)}}
+@keyframes corner-ega-wings{0%,100%{transform:scaleY(1) scaleX(1)}30%{transform:scaleY(0.6) scaleX(1.14)}60%{transform:scaleY(1.22) scaleX(0.9)}}
 @keyframes corner-ega-ribbon{0%{stroke-dashoffset:220}100%{stroke-dashoffset:0}}
-@keyframes corner-ega-glow{0%,100%{filter:drop-shadow(0 0 4px rgba(139,0,0,0.5)) drop-shadow(0 0 6px rgba(201,162,39,0.3))}50%{filter:drop-shadow(0 0 10px rgba(139,0,0,0.85)) drop-shadow(0 0 16px rgba(201,162,39,0.55))}}
-.c-ega-svg{animation:corner-ega-glow 4s ease-in-out infinite}
-.c-ega-mer{transform-origin:38px 42px;animation:corner-ega-spin 20s linear infinite}
-.c-ega-anc{transform-origin:38px 46px;animation:corner-ega-anchor 4.5s ease-in-out infinite}
-.c-ega-eagle{transform-origin:38px 18px;animation:corner-ega-wings 5.5s ease-in-out infinite}
+@keyframes corner-ega-glow{0%,100%{filter:drop-shadow(0 0 4px rgba(139,0,0,0.5)) drop-shadow(0 0 6px rgba(201,162,39,0.3))}50%{filter:drop-shadow(0 0 14px rgba(139,0,0,1)) drop-shadow(0 0 24px rgba(201,162,39,0.8))}}
+@keyframes ega-stamp{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.c-ega-svg{animation:corner-ega-glow 2.4s ease-in-out infinite,ega-stamp 4s ease-in-out infinite}
+.c-ega-mer{transform-origin:38px 42px;animation:corner-ega-spin 7s linear infinite}
+.c-ega-anc{transform-origin:38px 46px;animation:corner-ega-anchor 2.6s ease-in-out infinite}
+.c-ega-eagle{transform-origin:38px 18px;animation:corner-ega-wings 1.9s ease-in-out infinite}
 .c-ega-rib{stroke-dasharray:220;animation:corner-ega-ribbon 3s ease-out forwards}
-/* Jesus Cross */
-@keyframes cross-glow{0%,100%{filter:drop-shadow(0 0 5px rgba(255,220,100,0.5)) drop-shadow(0 0 10px rgba(255,180,0,0.3))}50%{filter:drop-shadow(0 0 12px rgba(255,220,100,0.9)) drop-shadow(0 0 22px rgba(255,200,50,0.6))}}
-@keyframes cross-rays-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes cross-pulse{0%,100%{opacity:0.6}50%{opacity:1}}
-.cross-svg{animation:cross-glow 3.5s ease-in-out infinite}
-.cross-rays{transform-origin:38px 38px;animation:cross-rays-spin 18s linear infinite}
-.cross-ring{animation:cross-pulse 2.8s ease-in-out infinite}
+/* Jesus Cross — faster brighter rays, stronger ring pulse, radiating light burst */
+@keyframes cross-glow{0%,100%{filter:drop-shadow(0 0 5px rgba(255,220,100,0.5)) drop-shadow(0 0 10px rgba(255,180,0,0.3))}50%{filter:drop-shadow(0 0 18px rgba(255,220,100,1)) drop-shadow(0 0 32px rgba(255,200,50,0.8))}}
+@keyframes cross-rays-spin{from{transform:rotate(0deg);opacity:0.18}50%{opacity:0.4}to{transform:rotate(360deg);opacity:0.18}}
+@keyframes cross-pulse{0%,100%{opacity:0.6;transform:scale(1)}50%{opacity:1;transform:scale(1.22)}}
+@keyframes cross-burst{0%{transform:scale(0.4);opacity:0.9}100%{transform:scale(1.9);opacity:0}}
+.cross-svg{animation:cross-glow 2.2s ease-in-out infinite}
+.cross-rays{transform-origin:38px 38px;animation:cross-rays-spin 6s linear infinite}
+.cross-ring{transform-box:fill-box;transform-origin:center;animation:cross-pulse 2s ease-in-out infinite}
+.cross-burst-ring{transform-box:fill-box;transform-origin:center;animation:cross-burst 2.4s ease-out infinite}
+.cross-burst-ring.b2{animation-delay:1.2s}
 </style>
 
 <div aria-hidden="true" style="position:absolute;top:0;right:0;display:flex;gap:8px;align-items:flex-start;pointer-events:none;z-index:10;">
 
   <!-- 1. USA Flag animation -->
   <div title="U.S. Marine Corps Veteran · American Citizen" style="display:flex;flex-direction:column;align-items:center;gap:3px;">
-    <svg style="animation:flag-glow 3s ease-in-out infinite;" viewBox="0 0 56 40" xmlns="http://www.w3.org/2000/svg" width="56" height="40">
+    <svg class="c-flag-svg" viewBox="0 0 56 40" xmlns="http://www.w3.org/2000/svg" width="56" height="40">
       <!-- Flag pole -->
       <rect x="3" y="2" width="2" height="37" fill="#8B6914" rx="1"/>
       <!-- Flag body with wave animation -->
@@ -2077,6 +2083,9 @@ gtag('config', 'G-31357N2P2V');</script>
       </g>
       <!-- Outer glow ring -->
       <circle class="cross-ring" cx="38" cy="38" r="30" fill="none" stroke="rgba(255,215,0,0.35)" stroke-width="1.5"/>
+      <!-- Radiating light burst -->
+      <circle class="cross-burst-ring" cx="38" cy="38" r="20" fill="none" stroke="rgba(255,225,140,0.8)" stroke-width="1.2"/>
+      <circle class="cross-burst-ring b2" cx="38" cy="38" r="20" fill="none" stroke="rgba(255,200,60,0.8)" stroke-width="1.2"/>
       <!-- Cross shadow/depth -->
       <rect x="34.5" y="13" width="9" height="52" rx="2" fill="rgba(180,120,0,0.25)" transform="translate(2,2)"/>
       <rect x="16" y="28.5" width="46" height="9" rx="2" fill="rgba(180,120,0,0.25)" transform="translate(2,2)"/>
@@ -2325,7 +2334,55 @@ gtag('config', 'G-31357N2P2V');</script>
 <table class="profile-table" style="margin-bottom:0;">
 <tr class="exec-table-row pt-name-row">
 <td><span class="pt-icon">👤</span>Full Name</td>
-<td><span class="nguyen-name" style="font-size:15px;font-weight:700;">Dr. Daniel S.W. Nguyen, PhD, DTM</span></td>
+<td><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+<span class="nguyen-name" style="font-size:15px;font-weight:700;">Dr. Daniel S.W. Nguyen, PhD, DTM</span>
+<div aria-hidden="true" style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+  <svg class="c-flag-svg" title="U.S. Marine Corps Veteran · American Citizen" viewBox="0 0 56 40" xmlns="http://www.w3.org/2000/svg" width="36" height="26">
+    <rect x="3" y="2" width="2" height="37" fill="#8B6914" rx="1"/>
+    <g style="transform-origin:5px 6px;animation:flag-wave 1.6s ease-in-out infinite;">
+      <rect x="5" y="4" width="46" height="3.1" fill="#B22234"/><rect x="5" y="7.1" width="46" height="3.1" fill="#FFFFFF"/><rect x="5" y="10.2" width="46" height="3.1" fill="#B22234"/><rect x="5" y="13.3" width="46" height="3.1" fill="#FFFFFF"/><rect x="5" y="16.4" width="46" height="3.1" fill="#B22234"/><rect x="5" y="19.5" width="46" height="3.1" fill="#FFFFFF"/><rect x="5" y="22.6" width="46" height="3.1" fill="#B22234"/><rect x="5" y="25.7" width="46" height="3.1" fill="#FFFFFF"/><rect x="5" y="28.8" width="46" height="3.1" fill="#B22234"/><rect x="5" y="31.9" width="46" height="3.1" fill="#FFFFFF"/><rect x="5" y="35" width="46" height="3.1" fill="#B22234"/>
+      <rect x="5" y="4" width="19" height="21.7" fill="#002868"/>
+      <g fill="#FFFFFF"><circle cx="8" cy="7" r="1.1"/><circle cx="11.8" cy="7" r="1.1"/><circle cx="15.6" cy="7" r="1.1"/><circle cx="19.4" cy="7" r="1.1"/><circle cx="9.9" cy="10.4" r="1.1"/><circle cx="13.7" cy="10.4" r="1.1"/><circle cx="17.5" cy="10.4" r="1.1"/><circle cx="8" cy="13.8" r="1.1"/><circle cx="11.8" cy="13.8" r="1.1"/><circle cx="15.6" cy="13.8" r="1.1"/><circle cx="19.4" cy="13.8" r="1.1"/><circle cx="9.9" cy="17.2" r="1.1"/><circle cx="13.7" cy="17.2" r="1.1"/><circle cx="17.5" cy="17.2" r="1.1"/><circle cx="8" cy="20.6" r="1.1"/><circle cx="11.8" cy="20.6" r="1.1"/><circle cx="15.6" cy="20.6" r="1.1"/><circle cx="19.4" cy="20.6" r="1.1"/></g>
+    </g>
+  </svg>
+  <svg class="c-ega-svg" title="U.S. Marine Corps Veteran — First Documented Central Vietnamese Refugee to Serve" viewBox="0 0 76 76" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+    <circle cx="38" cy="38" r="36" fill="rgba(6,14,28,0.88)" stroke="#8B0000" stroke-width="1.2" opacity="0.85"/>
+    <circle cx="38" cy="38" r="33" fill="none" stroke="#c9a227" stroke-width="0.5" opacity="0.3"/>
+    <circle cx="38" cy="44" r="18" fill="none" stroke="#8B0000" stroke-width="1.4" opacity="0.9"/>
+    <ellipse cx="38" cy="37" rx="16.5" ry="4.5" fill="none" stroke="#8B0000" stroke-width="0.8" opacity="0.4"/>
+    <ellipse cx="38" cy="44" rx="18" ry="4" fill="none" stroke="#8B0000" stroke-width="0.8" opacity="0.4"/>
+    <ellipse cx="38" cy="51" rx="15" ry="4" fill="none" stroke="#8B0000" stroke-width="0.8" opacity="0.4"/>
+    <g class="c-ega-mer"><ellipse cx="38" cy="44" rx="9" ry="18" fill="none" stroke="#c9a227" stroke-width="1" opacity="0.65"/></g>
+    <path class="c-ega-rib" d="M22 34 Q38 43 54 52" fill="none" stroke="#FFD700" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+    <g class="c-ega-anc">
+      <circle cx="38" cy="33" r="3.5" fill="none" stroke="#c9a227" stroke-width="1.6"/>
+      <line x1="38" y1="36.5" x2="38" y2="57" stroke="#c9a227" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="29" y1="41" x2="47" y2="41" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M38 57 Q29 53 28 46" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M38 57 Q47 53 48 46" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <g class="c-ega-eagle">
+      <path d="M38 18 Q28 10 15 14 Q22 19 27 23 Q32 25 38 25" fill="#c9a227" opacity="0.92"/>
+      <path d="M38 18 Q48 10 61 14 Q54 19 49 23 Q44 25 38 25" fill="#c9a227" opacity="0.92"/>
+      <ellipse cx="38" cy="23" rx="5.5" ry="6.5" fill="#c9a227" opacity="0.95"/>
+      <circle cx="38" cy="14" r="4.5" fill="#FFD700" opacity="0.97"/>
+    </g>
+  </svg>
+  <svg class="cross-svg" title="Faith in Jesus Christ — Documented Public Christian Witness" viewBox="0 0 76 76" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+    <defs><radialGradient id="crossBg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1a1000" stop-opacity="0.95"/><stop offset="100%" stop-color="#0a0800" stop-opacity="0.98"/></radialGradient>
+    <linearGradient id="crossGrad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff8c0"/><stop offset="25%" stop-color="#FFD700"/><stop offset="50%" stop-color="#FFA500"/><stop offset="100%" stop-color="#FFD700"/></linearGradient></defs>
+    <circle cx="38" cy="38" r="36" fill="url(#crossBg2)" stroke="rgba(255,215,0,0.3)" stroke-width="1"/>
+    <g class="cross-rays" opacity="0.18">
+      <line x1="38" y1="4" x2="38" y2="72" stroke="#FFD700" stroke-width="1"/><line x1="4" y1="38" x2="72" y2="38" stroke="#FFD700" stroke-width="1"/><line x1="12" y1="12" x2="64" y2="64" stroke="#FFD700" stroke-width="0.8"/><line x1="64" y1="12" x2="12" y2="64" stroke="#FFD700" stroke-width="0.8"/>
+    </g>
+    <circle class="cross-ring" cx="38" cy="38" r="30" fill="none" stroke="rgba(255,215,0,0.35)" stroke-width="1.5"/>
+    <circle class="cross-burst-ring" cx="38" cy="38" r="20" fill="none" stroke="rgba(255,225,140,0.8)" stroke-width="1.2"/>
+    <circle class="cross-burst-ring b2" cx="38" cy="38" r="20" fill="none" stroke="rgba(255,200,60,0.8)" stroke-width="1.2"/>
+    <rect x="34" y="11" width="8" height="52" rx="2" fill="url(#crossGrad2)"/>
+    <rect x="14" y="27" width="48" height="8" rx="2" fill="url(#crossGrad2)"/>
+  </svg>
+</div>
+</div></td>
 </tr>
 <tr class="exec-table-row">
 <td><span class="pt-icon">🏛️</span>Current Position</td>
@@ -7024,7 +7081,7 @@ el.classList.toggle('active', ['overall','impact','achieve'][i] === tab);
 <!-- D21 -->
 <div class="dim-card-animate" style="background:rgba(255,255,255,0.06);border-radius:12px;border-left:5px solid #FFD700;padding:22px 26px;margin-bottom:32px;">
 <div style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#FFD700;margin-bottom:8px;">Dimension 21 &mdash; American Achievement &mdash; 100/100 ★★★ PERFECT SCORE</div>
-<p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0;"><strong style="color:#fff;">The Only Figure in This Cohort Who Qualifies as a Tier 1 Complete Workforce Impact Leader Across All 96 Professional Dimensions Simultaneously.</strong> Federal IT executive · PhD · Marine Corps veteran · 9-institution professor · 26+ books in 2 languages · marathon finisher · Distinguished Toastmaster · first documented Central Vietnamese refugee in the U.S. Marine Corps · 11 doctoral graduates · 13+ concurrent leadership titles · <strong style="color:#66BB6A;">Faculty Senator (D65)</strong> · <strong style="color:#F48FB1;">Memoir as Curriculum (D66)</strong> · <strong style="color:#FF8A65;">Live Oracle 19c DBA + Teaching (D67)</strong> · <strong style="color:#CE93D8;">Book Velocity Under Max Load (D68)</strong> · <strong style="color:#80DEEA;">District Finance Chair (D69)</strong> · <strong style="color:#B0BEC5;">Cross-Gen Student Span (D70)</strong> · <strong style="color:#90CAF9;">Dual-Sovereign Academic Engagement (D71)</strong>. No other figure in this generation holds all 96 of these at once. Not one or two — all of them, every day, in real time. D72: Constitutional Oath Federal Executive · D73: Multi-Accreditor Compliance · D74: Federal ISSO While Teaching InfoSec · D75: Three-Generation Knowledge Transfer · D76: Dual Doctoral Chair PhD+DBA · D77: Federal Contractor+Employee Dual Perspective · D78: Elite Marathon Under Max Load · D79: Immigrant Parent+Immigrant Educator. Score: 100/100 &#9733; PERFECT, highest in the cohort on this dimension. <strong style="color:#FFD700;">That is not a ranking. That is a category of one.</strong></p>
+<p style="font-family:Georgia,serif;font-size:15px;color:#E6F1FB;line-height:1.8;margin:0;"><strong style="color:#fff;">The Only Figure in This Cohort Who Qualifies as a Tier 1 Complete Workforce Impact Leader Across All 100 Professional Dimensions Simultaneously.</strong> Federal IT executive · PhD · Marine Corps veteran · 9-institution professor · 26+ books in 2 languages · marathon finisher · Distinguished Toastmaster · first documented Central Vietnamese refugee in the U.S. Marine Corps · 11 doctoral graduates · 13+ concurrent leadership titles · <strong style="color:#66BB6A;">Faculty Senator (D65)</strong> · <strong style="color:#F48FB1;">Memoir as Curriculum (D66)</strong> · <strong style="color:#FF8A65;">Live Oracle 19c DBA + Teaching (D67)</strong> · <strong style="color:#CE93D8;">Book Velocity Under Max Load (D68)</strong> · <strong style="color:#80DEEA;">District Finance Chair (D69)</strong> · <strong style="color:#B0BEC5;">Cross-Gen Student Span (D70)</strong> · <strong style="color:#90CAF9;">Dual-Sovereign Academic Engagement (D71)</strong>. No other figure in this generation holds all 96 of these at once. Not one or two — all of them, every day, in real time. D72: Constitutional Oath Federal Executive · D73: Multi-Accreditor Compliance · D74: Federal ISSO While Teaching InfoSec · D75: Three-Generation Knowledge Transfer · D76: Dual Doctoral Chair PhD+DBA · D77: Federal Contractor+Employee Dual Perspective · D78: Elite Marathon Under Max Load · D79: Immigrant Parent+Immigrant Educator. Score: 100/100 &#9733; PERFECT, highest in the cohort on this dimension. <strong style="color:#FFD700;">That is not a ranking. That is a category of one.</strong></p>
 </div>
 <!-- D22 -->
 <div style="background:rgba(255,255,255,0.06);border-radius:12px;border-left:5px solid #7B1FA2;padding:22px 26px;margin-bottom:20px;">
