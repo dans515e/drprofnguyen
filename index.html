@@ -2380,6 +2380,170 @@ gtag('config', 'G-31357N2P2V');</script>
 </script>
 <!-- ── END JULY 4TH ── -->
 
+<!-- ── MAY 15TH BIRTHDAY (Dr. Dan's Birthday — May 15) ── -->
+<canvas id="may15-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9499;" aria-hidden="true"></canvas>
+<style>
+#may15-banner{position:fixed;top:90px;left:50%;transform:translateX(-50%);z-index:9598;background:linear-gradient(135deg,#6A0DAD 0%,#C9A227 45%,#FF69B4 100%);border:2px solid #FFD700;border-radius:30px;padding:6px 22px;display:flex;align-items:center;gap:10px;box-shadow:0 0 24px rgba(255,105,180,0.65);animation:may15-banner-drop 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.5s both,may15-banner-pulse 3s ease-in-out 2s infinite}
+@keyframes may15-banner-drop{from{opacity:0;transform:translateX(-50%) translateY(-30px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes may15-banner-pulse{0%,100%{box-shadow:0 0 20px rgba(255,105,180,0.5)}50%{box-shadow:0 0 40px rgba(255,215,0,0.9),0 0 60px rgba(106,13,173,0.6)}}
+#may15-banner span{font-family:Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#FFD700;text-shadow:0 0 8px rgba(255,215,0,0.8)}
+#may15-close{background:none;border:1px solid rgba(255,215,0,0.4);color:rgba(255,215,0,0.7);font-size:10px;border-radius:50%;width:18px;height:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;pointer-events:auto;flex-shrink:0}
+</style>
+<div id="may15-banner" role="banner" aria-label="Happy Birthday Dr. Dan">
+  <span>🎂 Happy 15th of May 🎈</span>
+  <button id="may15-close" onclick="document.getElementById('may15-banner').remove();document.getElementById('may15-canvas').remove();" aria-label="Close">✕</button>
+</div>
+<script>
+(function(){
+  var canvas=document.getElementById('may15-canvas');
+  if(!canvas)return;
+  var ctx=canvas.getContext('2d');
+  var W=canvas.width=window.innerWidth;
+  var H=canvas.height=window.innerHeight;
+  window.addEventListener('resize',function(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;});
+  var confetti=[];
+  var balloons=[];
+  // Birthday confetti colors — gold, pink, purple, navy (Dr. Dan's colors)
+  var colors=['#FFD700','#C9A227','#FF69B4','#FF80AB','#6A0DAD','#AB47BC','#0C447C','#42A5F5','#FF6B6B','#FFFFFF','#7FFF00','#FF8C00'];
+  // Confetti shapes
+  function spawnConfetti(){
+    for(var i=0;i<6;i++){
+      var c={
+        x:Math.random()*W,
+        y:-10,
+        vx:(Math.random()-0.5)*3,
+        vy:Math.random()*3+1.5,
+        rot:Math.random()*360,
+        rotV:(Math.random()-0.5)*6,
+        size:Math.random()*8+5,
+        color:colors[Math.floor(Math.random()*colors.length)],
+        shape:Math.floor(Math.random()*3), // 0=rect, 1=circle, 2=star
+        life:1,
+        drift:Math.sin(Math.random()*Math.PI*2),
+        driftV:Math.random()*0.05+0.02
+      };
+      confetti.push(c);
+    }
+  }
+  // Balloon emitter — rises from bottom
+  function Balloon(x){
+    this.x=x||Math.random()*W*0.8+W*0.1;
+    this.y=H+40;
+    this.vy=-(Math.random()*1.5+0.8);
+    this.vx=(Math.random()-0.5)*0.8;
+    this.color=colors[Math.floor(Math.random()*colors.length)];
+    this.size=Math.random()*22+18;
+    this.wobble=Math.random()*Math.PI*2;
+    this.wobbleV=Math.random()*0.04+0.02;
+    this.life=1;
+    this.trail=[];
+  }
+  Balloon.prototype.update=function(){
+    this.wobble+=this.wobbleV;
+    this.x+=Math.sin(this.wobble)*0.8+this.vx;
+    this.y+=this.vy;
+    this.life-=0.003;
+    return this.life>0&&this.y>-60;
+  };
+  Balloon.prototype.draw=function(){
+    ctx.save();
+    ctx.globalAlpha=this.life*0.85;
+    // Balloon body
+    ctx.beginPath();
+    ctx.ellipse(this.x,this.y,this.size*0.75,this.size,0,0,Math.PI*2);
+    ctx.fillStyle=this.color;
+    ctx.shadowColor=this.color;
+    ctx.shadowBlur=10;
+    ctx.fill();
+    // Highlight
+    ctx.beginPath();
+    ctx.ellipse(this.x-this.size*0.22,this.y-this.size*0.28,this.size*0.22,this.size*0.30,Math.PI/6,0,Math.PI*2);
+    ctx.fillStyle='rgba(255,255,255,0.35)';
+    ctx.shadowBlur=0;
+    ctx.fill();
+    // String
+    ctx.beginPath();
+    ctx.moveTo(this.x,this.y+this.size);
+    ctx.quadraticCurveTo(this.x+8,this.y+this.size+18,this.x+2,this.y+this.size+36);
+    ctx.strokeStyle='rgba(255,255,255,0.4)';
+    ctx.lineWidth=1;
+    ctx.stroke();
+    ctx.restore();
+  };
+  // Sparkle burst from random points
+  var sparks=[];
+  function spawnSpark(){
+    var x=Math.random()*W*0.9+W*0.05;
+    var y=Math.random()*H*0.7;
+    var col=colors[Math.floor(Math.random()*colors.length)];
+    for(var i=0;i<20;i++){
+      var angle=Math.random()*Math.PI*2;
+      var speed=Math.random()*4+1;
+      sparks.push({x:x,y:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,color:col,life:1,size:Math.random()*3+1,gravity:0.05});
+    }
+  }
+  setInterval(spawnConfetti,120);
+  setInterval(function(){balloons.push(new Balloon());},1200);
+  setInterval(spawnSpark,1800);
+  // Seed initial balloons
+  for(var i=0;i<5;i++){setTimeout(function(){balloons.push(new Balloon());},i*300);}
+  function drawStar(x,y,r,c){
+    ctx.save();
+    ctx.fillStyle=c;
+    ctx.shadowColor=c;
+    ctx.shadowBlur=6;
+    ctx.beginPath();
+    for(var i=0;i<5;i++){
+      var a=Math.PI/2+i*(Math.PI*2/5);
+      var a2=a+Math.PI/5;
+      if(i===0)ctx.moveTo(x+Math.cos(a)*r,y-Math.sin(a)*r);
+      else ctx.lineTo(x+Math.cos(a)*r,y-Math.sin(a)*r);
+      ctx.lineTo(x+Math.cos(a2)*(r*0.42),y-Math.sin(a2)*(r*0.42));
+    }
+    ctx.closePath();ctx.fill();ctx.restore();
+  }
+  function animate(){
+    ctx.clearRect(0,0,W,H);
+    // Confetti
+    confetti=confetti.filter(function(c){
+      c.x+=c.vx+Math.sin(c.wobble||0)*0.5;
+      if(!c.wobble)c.wobble=0;
+      c.wobble+=(c.driftV||0.03);
+      c.y+=c.vy;
+      c.rot+=c.rotV;
+      c.vy+=0.04;
+      c.life-=0.004;
+      ctx.save();
+      ctx.globalAlpha=c.life*0.92;
+      ctx.translate(c.x,c.y);
+      ctx.rotate(c.rot*Math.PI/180);
+      ctx.fillStyle=c.color;
+      ctx.shadowColor=c.color;
+      ctx.shadowBlur=3;
+      if(c.shape===0){ctx.fillRect(-c.size/2,-c.size/4,c.size,c.size/2);}
+      else if(c.shape===1){ctx.beginPath();ctx.arc(0,0,c.size/2,0,Math.PI*2);ctx.fill();}
+      else{drawStar(0,0,c.size/2,c.color);}
+      ctx.restore();
+      return c.life>0&&c.y<H+30;
+    });
+    // Balloons
+    balloons=balloons.filter(function(b){b.draw();return b.update();});
+    // Sparks
+    sparks=sparks.filter(function(s){
+      s.x+=s.vx;s.y+=s.vy;s.vy+=s.gravity;s.vx*=0.97;s.life-=0.022;
+      ctx.save();ctx.globalAlpha=s.life*0.9;ctx.fillStyle=s.color;ctx.shadowColor=s.color;ctx.shadowBlur=5;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.size,0,Math.PI*2);ctx.fill();ctx.restore();
+      return s.life>0;
+    });
+    if(document.getElementById('may15-canvas'))requestAnimationFrame(animate);
+  }
+  animate();
+  // Auto-stop after 90 seconds
+  setTimeout(function(){var c=document.getElementById('may15-canvas');var b=document.getElementById('may15-banner');if(c)c.remove();if(b)b.remove();},90000);
+})();
+</script>
+<!-- ── END MAY 15TH ── -->
+
 <!-- ── PROFILE TABLE ── -->
 <div class="profile-table-3d-wrap">
 <!-- Gold shimmer header bar -->
