@@ -1,9 +1,11 @@
-name: Monthly Citation Auto-Update
+name: Monthly Citation & Publication Auto-Update
 
-# Updates index.html with Dr. Nguyen's latest Google Scholar citation count
-# and per-year citation chart, then commits the change so GitHub Pages
-# redeploys automatically. No server required — this runs entirely on
-# GitHub's free Actions runners.
+# Keeps index.html in sync with Dr. Nguyen's live Google Scholar profile:
+#   - citation total + per-year chart
+#   - any new books or peer-reviewed articles, auto-classified and inserted
+#     into the right section
+# Commits the change so GitHub Pages redeploys automatically. No server
+# required — this runs entirely on GitHub's free Actions runners.
 
 on:
   schedule:
@@ -29,7 +31,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r scripts/requirements.txt
 
-      - name: Run citation updater
+      - name: Run citation & publication updater
         env:
           # Override here (or as a repo Actions variable) if the Scholar
           # profile ID ever changes.
@@ -39,11 +41,11 @@ jobs:
       - name: Commit and push if changed
         run: |
           if git diff --quiet -- index.html; then
-            echo "No citation changes — nothing to commit."
+            echo "No citation or publication changes — nothing to commit."
             exit 0
           fi
           git config user.name "citation-bot"
           git config user.email "actions@users.noreply.github.com"
           git add index.html
-          git commit -m "chore: monthly citation auto-update [skip ci]"
+          git commit -m "chore: monthly citation & publication auto-update [skip ci]"
           git push
